@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-23T18:25:03.888214+00:00",
+  "generated_at_utc": "2026-11-30T19:29:02.994569+00:00",
   "input": {
     "source_path": "/home/runner/work/jakeberv.github.io/jakeberv.github.io/data/impact/exports/news_mentions_clean.json",
     "news_mentions_rows_input": 345,
@@ -14,12 +14,12 @@
   },
   "source": {
     "source": "tranco_api",
-    "list_id": "8PW6V",
-    "download_url": "https://tranco-list.eu/download/8PW6V/1000000",
-    "created_on": "2026-11-22T22:00:01.668735",
-    "retrieved_at_utc": "2026-11-23T18:21:46.120086+00:00",
+    "list_id": "648JX",
+    "download_url": "https://tranco-list.eu/download/648JX/1000000",
+    "created_on": "2026-11-29T22:00:01.887327",
+    "retrieved_at_utc": "2026-11-30T19:25:40.054679+00:00",
     "cache_hit": false,
-    "zip_path": "/home/runner/work/jakeberv.github.io/jakeberv.github.io/data/impact/reach/.cache/tranco_top1m_8PW6V.csv.zip",
+    "zip_path": "/home/runner/work/jakeberv.github.io/jakeberv.github.io/data/impact/reach/.cache/tranco_top1m_648JX.csv.zip",
     "ranked_domains": 131
   },
   "coverage": {
@@ -41,12 +41,12 @@
     "mentions_assigned_snapshot": 302,
     "mentions_ranked_at_date": 283,
     "ranked_coverage_rate": 0.9371,
-    "median_abs_snapshot_offset_days": 36,
-    "max_abs_snapshot_offset_days": 1588,
-    "earliest_snapshot_date": "2019-02-18",
-    "latest_snapshot_date": "2025-05-13",
+    "median_abs_snapshot_offset_days": 35,
+    "max_abs_snapshot_offset_days": 1589,
+    "earliest_snapshot_date": "2019-02-19",
+    "latest_snapshot_date": "2025-05-17",
     "unresolved_period_keys": [],
-    "date_api_lookups_attempted": 209,
+    "date_api_lookups_attempted": 211,
     "date_api_lookup_cap": 250,
     "date_api_lookup_cap_hit": false,
     "date_api_delay_ms": 250
