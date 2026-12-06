@@ -4,20 +4,20 @@
   "email_domain": "@umich.edu",
   "h_index": 13,
   "i10_index": 15,
-  "citations": 2946,
+  "citations": 2951,
   "cites_per_year": {
-    "2015": 14,
+    "2015": 13,
     "2016": 109,
     "2017": 211,
-    "2018": 224,
+    "2018": 225,
     "2019": 281,
     "2020": 318,
-    "2021": 316,
-    "2022": 322,
+    "2021": 317,
+    "2022": 321,
     "2023": 264,
     "2024": 274,
-    "2025": 258,
-    "2026": 291
+    "2025": 260,
+    "2026": 294
   },
   "interests": [
     "Speciation",
@@ -78,14 +78,14 @@
       "scholar_id": "-X2HGoYAAAAJ"
     },
     {
-      "name": "Teresa J. Feo",
-      "affiliation": "Smithsonian National Museum of Natural History",
-      "scholar_id": "KC_7qOMAAAAJ"
-    },
-    {
       "name": "David Fouhey",
       "affiliation": "New York University",
       "scholar_id": "FLcpd34AAAAJ"
+    },
+    {
+      "name": "Teresa J. Feo",
+      "affiliation": "Smithsonian National Museum of Natural History",
+      "scholar_id": "KC_7qOMAAAAJ"
     },
     {
       "name": "Stephen A. Smith",
@@ -143,6 +143,11 @@
       "scholar_id": "Vi0LoiAAAAAJ"
     },
     {
+      "name": "Charlotte M Probst",
+      "affiliation": "PhD student, University of Michigan",
+      "scholar_id": "dRvjW1sAAAAJ"
+    },
+    {
       "name": "Alan Fecchio",
       "affiliation": "Universidade Estadual Paulista (UNESP Jaboticabal)",
       "scholar_id": "FgGcYjEAAAAJ"
@@ -191,11 +196,6 @@
       "name": "Daniel González Acuña",
       "affiliation": "Universidad de Concepción",
       "scholar_id": "eYoZV6cAAAAJ"
-    },
-    {
-      "name": "Charlotte M Probst",
-      "affiliation": "PhD student, University of Michigan",
-      "scholar_id": "dRvjW1sAAAAJ"
     },
     {
       "name": "Leonardo Campagna",
@@ -278,6 +278,16 @@
       "scholar_id": "To56C4YAAAAJ"
     },
     {
+      "name": "Brett W. Benz",
+      "affiliation": "Bird Division Collection Manager, University of Michigan Museum of Zoology",
+      "scholar_id": "kPUMlmgAAAAJ"
+    },
+    {
+      "name": "Bruce O'Brien",
+      "affiliation": "Research Technician",
+      "scholar_id": "bU-hJ1iFchAC"
+    },
+    {
       "name": "Alexandre Aleixo",
       "affiliation": "Instituto Tecnológico Vale",
       "scholar_id": "XpyI2wYAAAAJ"
@@ -301,16 +311,6 @@
       "name": "Valentina Gómez-Bahamón",
       "affiliation": "Virginia Tech",
       "scholar_id": "QCVlwlsAAAAJ"
-    },
-    {
-      "name": "Brett W. Benz",
-      "affiliation": "Bird Division Collection Manager, University of Michigan Museum of Zoology",
-      "scholar_id": "kPUMlmgAAAAJ"
-    },
-    {
-      "name": "Bruce O'Brien",
-      "affiliation": "Research Technician",
-      "scholar_id": "bU-hJ1iFchAC"
     },
     {
       "name": "Jacob M. Musser",
@@ -659,6 +659,6 @@
       "url": "https://www.academia.edu/download/39047832/Prum_et_al._2015_Nature.pdf"
     }
   ],
-  "generated_at": 1795930240,
+  "generated_at": 1796539056,
   "proxy_mode": "free"
 }
