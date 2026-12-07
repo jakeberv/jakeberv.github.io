@@ -19,7 +19,7 @@
     "last_mention_date": "2021-10-15T18:43:11",
     "latest_tranco_rank": 1,
     "latest_reach_score": 100.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "news.google.com",
@@ -41,7 +41,7 @@
     "last_mention_date": "2022-11-26T17:10:01",
     "latest_tranco_rank": 1,
     "latest_reach_score": 100.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "in.news.yahoo.com",
@@ -63,7 +63,7 @@
     "last_mention_date": "2018-05-25T09:36:04",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ca.news.yahoo.com",
@@ -85,7 +85,7 @@
     "last_mention_date": "2018-05-24T18:20:22",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "news.yahoo.com",
@@ -107,7 +107,7 @@
     "last_mention_date": "2015-10-07T17:10:59",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "yahoo.com",
@@ -129,7 +129,7 @@
     "last_mention_date": "2018-05-25T18:35:17",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "uk.news.yahoo.com",
@@ -151,7 +151,7 @@
     "last_mention_date": "2023-12-19T16:53:46",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "msn.com",
@@ -171,9 +171,9 @@
     "top_outlet_mentions": 6,
     "first_mention_date": "2018-05-25T12:53:52",
     "last_mention_date": "2023-12-20T20:34:55",
-    "latest_tranco_rank": 99,
-    "latest_reach_score": 66.74,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 103,
+    "latest_reach_score": 66.45,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ca.finance.yahoo.com",
@@ -195,7 +195,7 @@
     "last_mention_date": "2023-07-12T12:53:00",
     "latest_tranco_rank": 72,
     "latest_reach_score": 69.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nytimes.com",
@@ -215,21 +215,21 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2020-03-18T21:27:31",
     "last_mention_date": "2020-03-18T21:27:31",
-    "latest_tranco_rank": 154,
-    "latest_reach_score": 63.54,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 157,
+    "latest_reach_score": 63.4,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "medium.com",
     "mentions": 1,
     "ranked_mentions": 1,
     "rank_coverage_rate": 1.0,
-    "mean_reach_score_at_date": 70.01,
-    "median_reach_score_at_date": 70.01,
-    "mean_tranco_rank_at_date": 63,
-    "median_tranco_rank_at_date": 63,
-    "best_tranco_rank_at_date": 63,
-    "worst_tranco_rank_at_date": 63,
+    "mean_reach_score_at_date": 70.13,
+    "median_reach_score_at_date": 70.13,
+    "mean_tranco_rank_at_date": 62,
+    "median_tranco_rank_at_date": 62,
+    "best_tranco_rank_at_date": 62,
+    "worst_tranco_rank_at_date": 62,
     "primary_match_type": "exact",
     "unique_snapshot_periods": 1,
     "unique_tranco_lists": 1,
@@ -237,9 +237,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-06-30T12:36:07",
     "last_mention_date": "2021-06-30T12:36:07",
-    "latest_tranco_rank": 202,
-    "latest_reach_score": 61.58,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 204,
+    "latest_reach_score": 61.51,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "cnn.com",
@@ -259,9 +259,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:03:52",
     "last_mention_date": "2018-05-24T15:03:52",
-    "latest_tranco_rank": 161,
-    "latest_reach_score": 63.22,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 159,
+    "latest_reach_score": 63.31,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "businessinsider.com",
@@ -281,9 +281,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2015-10-07T17:10:59",
     "last_mention_date": "2023-07-12T12:53:00",
-    "latest_tranco_rank": 496,
-    "latest_reach_score": 55.08,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 501,
+    "latest_reach_score": 55.0,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "news.cornell.edu",
@@ -303,9 +303,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2017-09-21T16:09:02",
     "last_mention_date": "2021-10-11T14:10:00",
-    "latest_tranco_rank": 543,
-    "latest_reach_score": 54.42,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 540,
+    "latest_reach_score": 54.46,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "arstechnica.com",
@@ -325,9 +325,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-08T16:23:15",
     "last_mention_date": "2015-10-08T16:23:15",
-    "latest_tranco_rank": 1852,
-    "latest_reach_score": 45.54,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1873,
+    "latest_reach_score": 45.46,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "news.umich.edu",
@@ -347,9 +347,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-11T13:50:02",
     "last_mention_date": "2021-10-11T13:50:02",
-    "latest_tranco_rank": 1025,
-    "latest_reach_score": 49.82,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1039,
+    "latest_reach_score": 49.72,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "actualidad.rt.com",
@@ -369,9 +369,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-27T13:12:41",
     "last_mention_date": "2018-05-27T13:12:41",
-    "latest_tranco_rank": 2836,
-    "latest_reach_score": 42.45,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2890,
+    "latest_reach_score": 42.32,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "economictimes.indiatimes.com",
@@ -393,7 +393,7 @@
     "last_mention_date": "2023-12-29T05:34:53",
     "latest_tranco_rank": 511,
     "latest_reach_score": 54.86,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "news.yale.edu",
@@ -413,9 +413,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-05-24T15:45:27",
     "last_mention_date": "2021-10-11T14:00:38",
-    "latest_tranco_rank": 1106,
-    "latest_reach_score": 49.27,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1128,
+    "latest_reach_score": 49.13,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "theatlantic.com",
@@ -435,9 +435,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T11:00:00",
     "last_mention_date": "2018-05-24T11:00:00",
-    "latest_tranco_rank": 1065,
-    "latest_reach_score": 49.54,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1077,
+    "latest_reach_score": 49.46,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "cam.ac.uk",
@@ -457,9 +457,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-14T12:10:32",
     "last_mention_date": "2021-10-14T12:10:32",
-    "latest_tranco_rank": 1525,
-    "latest_reach_score": 46.95,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1517,
+    "latest_reach_score": 46.98,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "breitbart.com",
@@ -479,9 +479,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2017-09-21T17:00:22",
     "last_mention_date": "2017-09-21T17:00:22",
-    "latest_tranco_rank": 5370,
-    "latest_reach_score": 37.83,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 5394,
+    "latest_reach_score": 37.8,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "animals.howstuffworks.com",
@@ -501,9 +501,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-06-06T18:00:05",
     "last_mention_date": "2018-06-06T18:00:05",
-    "latest_tranco_rank": 3004,
-    "latest_reach_score": 42.04,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3009,
+    "latest_reach_score": 42.03,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencemag.org",
@@ -523,9 +523,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:05:00",
     "last_mention_date": "2018-05-24T15:05:00",
-    "latest_tranco_rank": 1993,
-    "latest_reach_score": 45.01,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2102,
+    "latest_reach_score": 44.62,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencedaily.com",
@@ -545,9 +545,9 @@
     "top_outlet_mentions": 6,
     "first_mention_date": "2014-10-14T19:26:37",
     "last_mention_date": "2021-11-17T15:01:31",
-    "latest_tranco_rank": 1844,
-    "latest_reach_score": 45.57,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1865,
+    "latest_reach_score": 45.49,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nypost.com",
@@ -567,9 +567,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-28T15:16:52",
     "last_mention_date": "2018-05-28T15:16:52",
-    "latest_tranco_rank": 1077,
-    "latest_reach_score": 49.46,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1096,
+    "latest_reach_score": 49.34,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ria.ru",
@@ -589,9 +589,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:34:05",
     "last_mention_date": "2018-05-24T15:34:05",
-    "latest_tranco_rank": 2681,
-    "latest_reach_score": 42.86,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2663,
+    "latest_reach_score": 42.91,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "theconversation.com",
@@ -611,9 +611,9 @@
     "top_outlet_mentions": 9,
     "first_mention_date": "2018-05-24T15:08:08",
     "last_mention_date": "2024-02-15T05:11:12",
-    "latest_tranco_rank": 1209,
-    "latest_reach_score": 48.63,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1221,
+    "latest_reach_score": 48.55,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencealert.com",
@@ -633,9 +633,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2018-05-25T03:38:55",
     "last_mention_date": "2022-11-25T06:16:58",
-    "latest_tranco_rank": 5632,
-    "latest_reach_score": 37.49,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 5572,
+    "latest_reach_score": 37.57,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "phys.org",
@@ -655,9 +655,9 @@
     "top_outlet_mentions": 11,
     "first_mention_date": "2014-10-14T19:19:16",
     "last_mention_date": "2023-12-20T18:19:09",
-    "latest_tranco_rank": 2940,
-    "latest_reach_score": 42.19,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2932,
+    "latest_reach_score": 42.21,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "smithsonianmag.com",
@@ -677,9 +677,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-04-20T15:05:28",
     "last_mention_date": "2018-05-24T15:13:09",
-    "latest_tranco_rank": 2733,
-    "latest_reach_score": 42.72,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2724,
+    "latest_reach_score": 42.75,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "philly.com",
@@ -699,9 +699,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-07T17:00:01",
     "last_mention_date": "2015-10-07T17:00:01",
-    "latest_tranco_rank": 13302,
-    "latest_reach_score": 31.27,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 13532,
+    "latest_reach_score": 31.14,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "welt.de",
@@ -721,9 +721,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-28T07:21:40",
     "last_mention_date": "2018-05-28T07:21:40",
-    "latest_tranco_rank": 778,
-    "latest_reach_score": 51.82,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 786,
+    "latest_reach_score": 51.74,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "gazeta.ru",
@@ -743,9 +743,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T16:33:54",
     "last_mention_date": "2018-05-25T16:33:54",
-    "latest_tranco_rank": 6789,
-    "latest_reach_score": 36.14,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 6721,
+    "latest_reach_score": 36.21,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ibtimes.com",
@@ -765,9 +765,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:00:02",
     "last_mention_date": "2018-05-24T15:00:02",
-    "latest_tranco_rank": 5845,
-    "latest_reach_score": 37.22,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 5840,
+    "latest_reach_score": 37.23,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "home.bt.com",
@@ -787,9 +787,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T17:51:25",
     "last_mention_date": "2018-05-24T17:51:25",
-    "latest_tranco_rank": 3543,
-    "latest_reach_score": 40.84,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3478,
+    "latest_reach_score": 40.98,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "upi.com",
@@ -809,9 +809,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2017-09-21T16:47:35",
     "last_mention_date": "2017-09-21T16:47:35",
-    "latest_tranco_rank": 5334,
-    "latest_reach_score": 37.88,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 5304,
+    "latest_reach_score": 37.92,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "voanews.com",
@@ -831,9 +831,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-07T22:22:09",
     "last_mention_date": "2015-10-07T22:22:09",
-    "latest_tranco_rank": 3818,
-    "latest_reach_score": 40.3,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3769,
+    "latest_reach_score": 40.4,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "eurekalert.org",
@@ -853,9 +853,9 @@
     "top_outlet_mentions": 7,
     "first_mention_date": "2014-10-14T04:00:00",
     "last_mention_date": "2021-11-17T14:09:24",
-    "latest_tranco_rank": 3965,
-    "latest_reach_score": 40.03,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3898,
+    "latest_reach_score": 40.15,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "popsci.com",
@@ -875,9 +875,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2019-09-17T12:57:24",
     "last_mention_date": "2022-10-26T15:30:00",
-    "latest_tranco_rank": 4673,
-    "latest_reach_score": 38.84,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 4599,
+    "latest_reach_score": 38.96,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "inquisitr.com",
@@ -897,9 +897,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-27T11:38:48",
     "last_mention_date": "2018-05-27T11:38:48",
-    "latest_tranco_rank": 18635,
-    "latest_reach_score": 28.83,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 18542,
+    "latest_reach_score": 28.86,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "en.farsnews.com",
@@ -919,9 +919,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-27T08:42:48",
     "last_mention_date": "2018-05-27T08:42:48",
-    "latest_tranco_rank": 61191,
-    "latest_reach_score": 20.22,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 60526,
+    "latest_reach_score": 20.3,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "elconfidencial.com",
@@ -941,9 +941,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:00:00",
     "last_mention_date": "2018-05-24T15:00:00",
-    "latest_tranco_rank": 1164,
-    "latest_reach_score": 48.9,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1167,
+    "latest_reach_score": 48.88,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "business-standard.com",
@@ -963,9 +963,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T00:00:00",
     "last_mention_date": "2018-05-25T00:00:00",
-    "latest_tranco_rank": 3890,
-    "latest_reach_score": 40.17,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3827,
+    "latest_reach_score": 40.29,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "businessinsider.com.au",
@@ -985,9 +985,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2019-02-27T16:08:39",
     "last_mention_date": "2019-02-27T16:08:39",
-    "latest_tranco_rank": 24713,
-    "latest_reach_score": 26.78,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 24910,
+    "latest_reach_score": 26.73,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "techtimes.com",
@@ -1007,9 +1007,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-09T10:06:28",
     "last_mention_date": "2015-10-09T10:06:28",
-    "latest_tranco_rank": 11384,
-    "latest_reach_score": 32.4,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 11570,
+    "latest_reach_score": 32.28,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "yle.fi",
@@ -1029,9 +1029,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-05-26T13:29:20",
     "last_mention_date": "2018-10-02T18:34:02",
-    "latest_tranco_rank": 3312,
-    "latest_reach_score": 41.33,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3262,
+    "latest_reach_score": 41.44,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "firstpost.com",
@@ -1051,9 +1051,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2015-10-07T19:15:56",
     "last_mention_date": "2022-11-25T07:59:21",
-    "latest_tranco_rank": 9431,
-    "latest_reach_score": 33.76,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 9579,
+    "latest_reach_score": 33.64,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "arcamax.com",
@@ -1073,9 +1073,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T00:24:48",
     "last_mention_date": "2018-05-25T00:24:48",
-    "latest_tranco_rank": 38205,
-    "latest_reach_score": 23.63,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 37953,
+    "latest_reach_score": 23.68,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "azfamily.com",
@@ -1095,9 +1095,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:02:00",
     "last_mention_date": "2018-05-24T15:02:00",
-    "latest_tranco_rank": 20107,
-    "latest_reach_score": 28.28,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 20061,
+    "latest_reach_score": 28.29,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "rte.ie",
@@ -1117,9 +1117,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T06:54:50",
     "last_mention_date": "2022-11-25T06:54:50",
-    "latest_tranco_rank": 3828,
-    "latest_reach_score": 40.28,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3757,
+    "latest_reach_score": 40.42,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencenews.org",
@@ -1139,9 +1139,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T21:44:51",
     "last_mention_date": "2018-05-24T21:44:51",
-    "latest_tranco_rank": 8342,
+    "latest_tranco_rank": 8339,
     "latest_reach_score": 34.65,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "blogs.discovermagazine.com",
@@ -1161,9 +1161,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:00:15",
     "last_mention_date": "2018-05-24T15:00:15",
-    "latest_tranco_rank": 8215,
-    "latest_reach_score": 34.76,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 8274,
+    "latest_reach_score": 34.7,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "derstandard.at",
@@ -1183,9 +1183,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T16:06:37",
     "last_mention_date": "2018-05-24T16:06:37",
-    "latest_tranco_rank": 4121,
-    "latest_reach_score": 39.75,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 4071,
+    "latest_reach_score": 39.84,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "trust.org",
@@ -1205,9 +1205,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-07T17:00:00",
     "last_mention_date": "2015-10-07T17:00:00",
-    "latest_tranco_rank": 23772,
-    "latest_reach_score": 27.07,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 24067,
+    "latest_reach_score": 26.98,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "tagesspiegel.de",
@@ -1227,9 +1227,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:47:07",
     "last_mention_date": "2018-05-24T15:47:07",
-    "latest_tranco_rank": 3324,
-    "latest_reach_score": 41.31,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 3266,
+    "latest_reach_score": 41.43,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "inverse.com",
@@ -1249,9 +1249,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2018-05-24T15:00:00",
     "last_mention_date": "2022-12-04T20:00:25",
-    "latest_tranco_rank": 10770,
-    "latest_reach_score": 32.8,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 11008,
+    "latest_reach_score": 32.64,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "businessinsider.in",
@@ -1271,9 +1271,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2023-07-12T12:54:00",
     "last_mention_date": "2023-07-12T12:54:00",
-    "latest_tranco_rank": 18816,
-    "latest_reach_score": 28.76,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 18862,
+    "latest_reach_score": 28.74,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "svt.se",
@@ -1293,9 +1293,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T18:52:10",
     "last_mention_date": "2018-05-24T18:52:10",
-    "latest_tranco_rank": 5488,
-    "latest_reach_score": 37.68,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 5829,
+    "latest_reach_score": 37.24,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "europapress.es",
@@ -1315,9 +1315,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:40:46",
     "last_mention_date": "2018-05-24T15:40:46",
-    "latest_tranco_rank": 4913,
-    "latest_reach_score": 38.48,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 4493,
+    "latest_reach_score": 39.12,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "minnpost.com",
@@ -1337,9 +1337,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-31T13:38:25",
     "last_mention_date": "2018-05-31T13:38:25",
-    "latest_tranco_rank": 32910,
-    "latest_reach_score": 24.71,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 32876,
+    "latest_reach_score": 24.72,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "newsbreak.com",
@@ -1359,9 +1359,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-10-26T15:30:00",
     "last_mention_date": "2022-10-26T15:30:00",
-    "latest_tranco_rank": 2740,
-    "latest_reach_score": 42.7,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 2729,
+    "latest_reach_score": 42.73,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "rawstory.com",
@@ -1381,9 +1381,9 @@
     "top_outlet_mentions": 8,
     "first_mention_date": "2022-11-25T03:37:42",
     "last_mention_date": "2023-12-27T12:52:43",
-    "latest_tranco_rank": 8677,
-    "latest_reach_score": 34.36,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 8744,
+    "latest_reach_score": 34.3,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "iflscience.com",
@@ -1403,9 +1403,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2023-12-22T11:53:09",
     "last_mention_date": "2023-12-22T11:53:09",
-    "latest_tranco_rank": 13175,
-    "latest_reach_score": 31.34,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 13351,
+    "latest_reach_score": 31.24,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "irishexaminer.com",
@@ -1425,9 +1425,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:00:00",
     "last_mention_date": "2018-05-24T15:00:00",
-    "latest_tranco_rank": 13467,
-    "latest_reach_score": 31.18,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 13621,
+    "latest_reach_score": 31.1,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "deccanherald.com",
@@ -1447,9 +1447,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T06:58:47",
     "last_mention_date": "2022-11-25T06:58:47",
-    "latest_tranco_rank": 8390,
-    "latest_reach_score": 34.6,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 8463,
+    "latest_reach_score": 34.54,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "interestingengineering.com",
@@ -1469,9 +1469,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2020-03-21T01:40:34",
     "last_mention_date": "2022-11-27T08:47:32",
-    "latest_tranco_rank": 10296,
-    "latest_reach_score": 33.12,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 10318,
+    "latest_reach_score": 33.11,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "guokr.com",
@@ -1491,9 +1491,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2019-09-14T03:47:09",
     "last_mention_date": "2019-09-14T03:47:09",
-    "latest_tranco_rank": 69193,
-    "latest_reach_score": 19.33,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 69095,
+    "latest_reach_score": 19.34,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "timesofmalta.com",
@@ -1513,9 +1513,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-07-01T11:41:14",
     "last_mention_date": "2018-07-01T11:41:14",
-    "latest_tranco_rank": 20124,
-    "latest_reach_score": 28.27,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 20527,
+    "latest_reach_score": 28.13,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "futura-sciences.com",
@@ -1535,9 +1535,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T14:53:00",
     "last_mention_date": "2018-05-25T14:53:00",
-    "latest_tranco_rank": 8091,
-    "latest_reach_score": 34.87,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 8036,
+    "latest_reach_score": 34.92,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "newswise.com",
@@ -1557,9 +1557,9 @@
     "top_outlet_mentions": 4,
     "first_mention_date": "2015-10-12T20:05:00",
     "last_mention_date": "2021-11-17T00:00:00",
-    "latest_tranco_rank": 18840,
-    "latest_reach_score": 28.75,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 18784,
+    "latest_reach_score": 28.77,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "the-scientist.com",
@@ -1579,9 +1579,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T20:35:50",
     "last_mention_date": "2018-05-24T20:35:50",
-    "latest_tranco_rank": 16891,
-    "latest_reach_score": 29.54,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 16937,
+    "latest_reach_score": 29.52,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "theprint.in",
@@ -1601,9 +1601,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T04:30:35",
     "last_mention_date": "2022-11-25T04:30:35",
-    "latest_tranco_rank": 12858,
-    "latest_reach_score": 31.51,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 13004,
+    "latest_reach_score": 31.43,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "meteored.com.ar",
@@ -1623,9 +1623,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2024-08-14T18:29:55",
     "last_mention_date": "2024-08-14T18:29:55",
-    "latest_tranco_rank": 2329,
-    "latest_reach_score": 43.88,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 1955,
+    "latest_reach_score": 45.15,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "radionz.co.nz",
@@ -1645,9 +1645,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T07:37:39",
     "last_mention_date": "2018-05-25T07:37:39",
-    "latest_tranco_rank": 48078,
-    "latest_reach_score": 21.97,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 47837,
+    "latest_reach_score": 22.0,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "thefreelibrary.com",
@@ -1667,9 +1667,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-29T00:00:00",
     "last_mention_date": "2022-11-29T00:00:00",
-    "latest_tranco_rank": 16671,
-    "latest_reach_score": 29.63,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 16727,
+    "latest_reach_score": 29.61,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "taipeitimes.com",
@@ -1689,9 +1689,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-06-02T18:44:33",
     "last_mention_date": "2018-06-02T18:44:33",
-    "latest_tranco_rank": 16104,
-    "latest_reach_score": 29.88,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 15788,
+    "latest_reach_score": 30.03,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sott.net",
@@ -1711,9 +1711,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-28T18:25:00",
     "last_mention_date": "2018-05-28T18:25:00",
-    "latest_tranco_rank": 36880,
-    "latest_reach_score": 23.89,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 37139,
+    "latest_reach_score": 23.84,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "canaltech.com.br",
@@ -1733,9 +1733,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-13T12:10:58",
     "last_mention_date": "2021-10-13T12:10:58",
-    "latest_tranco_rank": 32214,
-    "latest_reach_score": 24.87,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 31664,
+    "latest_reach_score": 24.99,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "timescolonist.com",
@@ -1755,9 +1755,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-27T12:40:00",
     "last_mention_date": "2018-05-27T12:40:00",
-    "latest_tranco_rank": 33588,
-    "latest_reach_score": 24.56,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 33646,
+    "latest_reach_score": 24.55,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "muyinteresante.es",
@@ -1777,9 +1777,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-14T19:53:03",
     "last_mention_date": "2021-10-14T19:53:03",
-    "latest_tranco_rank": 83457,
-    "latest_reach_score": 17.98,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 84565,
+    "latest_reach_score": 17.88,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "latestly.com",
@@ -1799,9 +1799,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T04:20:14",
     "last_mention_date": "2022-11-25T04:20:14",
-    "latest_tranco_rank": 30937,
-    "latest_reach_score": 25.16,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 31290,
+    "latest_reach_score": 25.08,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "futurity.org",
@@ -1821,9 +1821,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2015-10-08T15:42:52",
     "last_mention_date": "2021-11-03T17:55:49",
-    "latest_tranco_rank": 38125,
-    "latest_reach_score": 23.65,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 38171,
+    "latest_reach_score": 23.64,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "es.paperblog.com",
@@ -1843,9 +1843,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-28T04:59:00",
     "last_mention_date": "2018-05-28T04:59:00",
-    "latest_tranco_rank": 42269,
-    "latest_reach_score": 22.9,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 43301,
+    "latest_reach_score": 22.73,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "scitechdaily.com",
@@ -1865,9 +1865,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-05-25T17:57:33",
     "last_mention_date": "2021-10-17T14:57:59",
-    "latest_tranco_rank": 14022,
-    "latest_reach_score": 30.89,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 14197,
+    "latest_reach_score": 30.8,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "heraldmailmedia.com",
@@ -1887,9 +1887,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T23:09:00",
     "last_mention_date": "2018-05-24T23:09:00",
-    "latest_tranco_rank": 86334,
-    "latest_reach_score": 17.73,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 84836,
+    "latest_reach_score": 17.86,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "demorgen.be",
@@ -1909,9 +1909,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-29T09:08:25",
     "last_mention_date": "2018-05-29T09:08:25",
-    "latest_tranco_rank": 13861,
-    "latest_reach_score": 30.97,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 13908,
+    "latest_reach_score": 30.95,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "devdiscourse.com",
@@ -1931,9 +1931,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2022-11-25T04:19:11",
     "last_mention_date": "2023-12-20T06:46:15",
-    "latest_tranco_rank": 31909,
-    "latest_reach_score": 24.93,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 31449,
+    "latest_reach_score": 25.04,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "laboratoryequipment.com",
@@ -1953,9 +1953,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2017-09-22T13:37:02",
     "last_mention_date": "2017-09-22T13:37:02",
-    "latest_tranco_rank": 303816,
-    "latest_reach_score": 8.62,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 302795,
+    "latest_reach_score": 8.65,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sci-news.com",
@@ -1975,9 +1975,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2014-10-21T10:01:02",
     "last_mention_date": "2017-09-22T10:46:25",
-    "latest_tranco_rank": 95244,
-    "latest_reach_score": 17.02,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 95782,
+    "latest_reach_score": 16.98,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "spacedaily.com",
@@ -1997,9 +1997,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-30T14:45:39",
     "last_mention_date": "2018-05-30T14:45:39",
-    "latest_tranco_rank": 15030,
-    "latest_reach_score": 30.38,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 23305,
+    "latest_reach_score": 27.21,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "miragenews.com",
@@ -2019,9 +2019,9 @@
     "top_outlet_mentions": 4,
     "first_mention_date": "2021-10-11T14:09:36",
     "last_mention_date": "2021-11-17T14:08:13",
-    "latest_tranco_rank": 34003,
-    "latest_reach_score": 24.47,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 33725,
+    "latest_reach_score": 24.53,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "businessinsider.nl",
@@ -2041,9 +2041,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2023-07-12T12:53:00",
     "last_mention_date": "2023-07-12T12:53:00",
-    "latest_tranco_rank": 55640,
-    "latest_reach_score": 20.91,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 55103,
+    "latest_reach_score": 20.98,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "theeagle.com",
@@ -2063,9 +2063,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T23:09:00",
     "last_mention_date": "2018-05-24T23:09:00",
-    "latest_tranco_rank": 109201,
-    "latest_reach_score": 16.03,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 110586,
+    "latest_reach_score": 15.94,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "newkerala.com",
@@ -2085,9 +2085,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T11:44:53",
     "last_mention_date": "2018-05-25T11:44:53",
-    "latest_tranco_rank": 68221,
-    "latest_reach_score": 19.43,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 66717,
+    "latest_reach_score": 19.6,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "businessinsider.sg",
@@ -2107,9 +2107,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2019-02-27T16:08:39",
     "last_mention_date": "2019-02-27T16:08:39",
-    "latest_tranco_rank": 150597,
-    "latest_reach_score": 13.7,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 149830,
+    "latest_reach_score": 13.74,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "enn.com",
@@ -2129,9 +2129,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-11-17T19:48:28",
     "last_mention_date": "2021-11-17T19:48:28",
-    "latest_tranco_rank": 91554,
-    "latest_reach_score": 17.31,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 90120,
+    "latest_reach_score": 17.42,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "siasat.com",
@@ -2151,9 +2151,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-26T06:52:08",
     "last_mention_date": "2018-05-26T06:52:08",
-    "latest_tranco_rank": 30613,
-    "latest_reach_score": 25.23,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 31112,
+    "latest_reach_score": 25.12,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencetimes.com",
@@ -2173,9 +2173,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-26T04:01:20",
     "last_mention_date": "2022-11-26T04:01:20",
-    "latest_tranco_rank": 60199,
-    "latest_reach_score": 20.34,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 60362,
+    "latest_reach_score": 20.32,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nkj.ru",
@@ -2195,9 +2195,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-29T05:04:00",
     "last_mention_date": "2018-05-29T05:04:00",
-    "latest_tranco_rank": 53513,
-    "latest_reach_score": 21.19,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 52017,
+    "latest_reach_score": 21.4,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "insidescience.org",
@@ -2217,9 +2217,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T14:56:05",
     "last_mention_date": "2018-05-24T14:56:05",
-    "latest_tranco_rank": 136021,
-    "latest_reach_score": 14.44,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 137187,
+    "latest_reach_score": 14.38,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "naked-science.ru",
@@ -2239,9 +2239,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2018-05-25T06:27:30",
     "last_mention_date": "2021-10-14T09:55:49",
-    "latest_tranco_rank": 35618,
-    "latest_reach_score": 24.14,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 34836,
+    "latest_reach_score": 24.3,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "actionnewsnow.com",
@@ -2261,9 +2261,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T00:00:00",
     "last_mention_date": "2018-05-24T00:00:00",
-    "latest_tranco_rank": 150400,
-    "latest_reach_score": 13.71,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 147579,
+    "latest_reach_score": 13.85,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ct.moreover.com",
@@ -2283,9 +2283,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2024-02-23T14:45:00",
     "last_mention_date": "2025-05-25T01:32:00",
-    "latest_tranco_rank": 69685,
-    "latest_reach_score": 19.28,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 69444,
+    "latest_reach_score": 19.31,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "zap.aeiou.pt",
@@ -2305,9 +2305,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-05-26T09:00:15",
     "last_mention_date": "2024-08-03T20:30:00",
-    "latest_tranco_rank": 81388,
-    "latest_reach_score": 18.16,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 77676,
+    "latest_reach_score": 18.5,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "astrobio.net",
@@ -2327,9 +2327,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2017-09-24T13:05:46",
     "last_mention_date": "2018-05-29T11:57:06",
-    "latest_tranco_rank": 173128,
-    "latest_reach_score": 12.69,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 172998,
+    "latest_reach_score": 12.7,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "agenciasinc.es",
@@ -2349,9 +2349,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-07T17:00:02",
     "last_mention_date": "2015-10-07T17:00:02",
-    "latest_tranco_rank": 60205,
-    "latest_reach_score": 20.34,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 60545,
+    "latest_reach_score": 20.3,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "daijiworld.com",
@@ -2371,9 +2371,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T09:42:34",
     "last_mention_date": "2018-05-25T09:42:34",
-    "latest_tranco_rank": 41718,
-    "latest_reach_score": 22.99,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 41395,
+    "latest_reach_score": 23.05,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "theobjective.com",
@@ -2393,9 +2393,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-12-04T02:30:00",
     "last_mention_date": "2022-12-04T02:30:00",
-    "latest_tranco_rank": 7497,
-    "latest_reach_score": 35.42,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 7468,
+    "latest_reach_score": 35.45,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "wissenschaft.de",
@@ -2415,9 +2415,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:00:37",
     "last_mention_date": "2018-05-24T15:00:37",
-    "latest_tranco_rank": 50698,
+    "latest_tranco_rank": 50725,
     "latest_reach_score": 21.58,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "hirado.hu",
@@ -2437,9 +2437,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-13T10:33:00",
     "last_mention_date": "2015-10-13T10:33:00",
-    "latest_tranco_rank": 106427,
-    "latest_reach_score": 16.22,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 111987,
+    "latest_reach_score": 15.85,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "scienceworldreport.com",
@@ -2459,9 +2459,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-10-13T19:40:08",
     "last_mention_date": "2015-10-13T19:40:08",
-    "latest_tranco_rank": 268952,
-    "latest_reach_score": 9.51,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 275303,
+    "latest_reach_score": 9.34,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nationalgeographic.it",
@@ -2481,9 +2481,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T10:46:25",
     "last_mention_date": "2018-05-25T10:46:25",
-    "latest_tranco_rank": 112101,
-    "latest_reach_score": 15.84,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 114691,
+    "latest_reach_score": 15.67,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "1tv.ge",
@@ -2503,9 +2503,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T10:28:30",
     "last_mention_date": "2022-11-25T10:28:30",
-    "latest_tranco_rank": 49537,
-    "latest_reach_score": 21.75,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 48930,
+    "latest_reach_score": 21.84,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "labmanager.com",
@@ -2525,9 +2525,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2018-05-25T04:00:00",
     "last_mention_date": "2021-11-17T17:10:43",
-    "latest_tranco_rank": 123264,
-    "latest_reach_score": 15.15,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 125917,
+    "latest_reach_score": 15.0,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "longroom.com",
@@ -2549,19 +2549,19 @@
     "last_mention_date": "2018-05-24T19:15:53",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "evolutionnews.org",
     "mentions": 1,
     "ranked_mentions": 1,
     "rank_coverage_rate": 1.0,
-    "mean_reach_score_at_date": 17.26,
-    "median_reach_score_at_date": 17.26,
-    "mean_tranco_rank_at_date": 92093,
-    "median_tranco_rank_at_date": 92093,
-    "best_tranco_rank_at_date": 92093,
-    "worst_tranco_rank_at_date": 92093,
+    "mean_reach_score_at_date": 17.28,
+    "median_reach_score_at_date": 17.28,
+    "mean_tranco_rank_at_date": 91861,
+    "median_tranco_rank_at_date": 91861,
+    "best_tranco_rank_at_date": 91861,
+    "worst_tranco_rank_at_date": 91861,
     "primary_match_type": "exact",
     "unique_snapshot_periods": 1,
     "unique_tranco_lists": 1,
@@ -2569,9 +2569,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-08-19T13:47:00",
     "last_mention_date": "2022-08-19T13:47:00",
-    "latest_tranco_rank": 193957,
-    "latest_reach_score": 11.87,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 199104,
+    "latest_reach_score": 11.68,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sg.hu",
@@ -2591,9 +2591,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-29T16:07:28",
     "last_mention_date": "2018-05-29T16:07:28",
-    "latest_tranco_rank": 300463,
-    "latest_reach_score": 8.7,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 303125,
+    "latest_reach_score": 8.64,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "pnn.de",
@@ -2613,9 +2613,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T15:47:07",
     "last_mention_date": "2018-05-24T15:47:07",
-    "latest_tranco_rank": 160660,
-    "latest_reach_score": 13.23,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 157210,
+    "latest_reach_score": 13.39,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "todayuknews.com",
@@ -2635,9 +2635,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-26T22:24:01",
     "last_mention_date": "2022-11-26T22:24:01",
-    "latest_tranco_rank": 950384,
-    "latest_reach_score": 0.37,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 987772,
+    "latest_reach_score": 0.09,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "technology.org",
@@ -2657,9 +2657,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2015-02-13T13:24:39",
     "last_mention_date": "2015-02-13T13:24:39",
-    "latest_tranco_rank": 68910,
-    "latest_reach_score": 19.36,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 66992,
+    "latest_reach_score": 19.57,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sci.news",
@@ -2679,9 +2679,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2024-08-02T20:24:47",
     "last_mention_date": "2024-08-02T20:24:47",
-    "latest_tranco_rank": 68871,
-    "latest_reach_score": 19.37,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 72250,
+    "latest_reach_score": 19.02,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "vervetimes.com",
@@ -2701,9 +2701,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-25T05:33:41",
     "last_mention_date": "2022-11-25T05:33:41",
-    "latest_tranco_rank": 604095,
-    "latest_reach_score": 3.65,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 666236,
+    "latest_reach_score": 2.94,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "technologytimes.pk",
@@ -2725,7 +2725,7 @@
     "last_mention_date": "2021-10-12T19:06:21",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "ebiotrade.com",
@@ -2745,9 +2745,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-15T04:24:12",
     "last_mention_date": "2021-10-15T04:24:12",
-    "latest_tranco_rank": 175761,
-    "latest_reach_score": 12.58,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 170828,
+    "latest_reach_score": 12.79,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "sciencenewsline.com",
@@ -2767,9 +2767,9 @@
     "top_outlet_mentions": 3,
     "first_mention_date": "2015-02-12T17:11:00",
     "last_mention_date": "2017-09-22T15:40:00",
-    "latest_tranco_rank": 625134,
-    "latest_reach_score": 3.4,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 626191,
+    "latest_reach_score": 3.39,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "scientias.nl",
@@ -2789,9 +2789,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-24T16:54:46",
     "last_mention_date": "2018-05-24T16:54:46",
-    "latest_tranco_rank": 98679,
-    "latest_reach_score": 16.76,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 98223,
+    "latest_reach_score": 16.8,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "scienmag.com",
@@ -2811,9 +2811,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2021-11-17T14:10:29",
     "last_mention_date": "2024-07-31T18:20:19",
-    "latest_tranco_rank": 79301,
-    "latest_reach_score": 18.35,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 89260,
+    "latest_reach_score": 17.49,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "greenreport.it",
@@ -2833,9 +2833,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T09:00:05",
     "last_mention_date": "2018-05-25T09:00:05",
-    "latest_tranco_rank": 164007,
-    "latest_reach_score": 13.09,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 163705,
+    "latest_reach_score": 13.1,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "kopalniawiedzy.pl",
@@ -2855,9 +2855,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-12T11:34:19",
     "last_mention_date": "2021-10-12T11:34:19",
-    "latest_tranco_rank": 478410,
-    "latest_reach_score": 5.34,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 546594,
+    "latest_reach_score": 4.37,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "southafricatoday.net",
@@ -2877,9 +2877,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2022-11-30T18:38:20",
     "last_mention_date": "2022-11-30T18:38:20",
-    "latest_tranco_rank": 461168,
-    "latest_reach_score": 5.6,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 463159,
+    "latest_reach_score": 5.57,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "healthmedicinet.com",
@@ -2899,9 +2899,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2014-10-15T06:23:58",
     "last_mention_date": "2014-10-15T06:23:58",
-    "latest_tranco_rank": 378952,
-    "latest_reach_score": 7.02,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 375419,
+    "latest_reach_score": 7.09,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "canindia.com",
@@ -2921,9 +2921,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2018-05-25T09:36:00",
     "last_mention_date": "2018-05-25T09:36:00",
-    "latest_tranco_rank": 691766,
-    "latest_reach_score": 2.67,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 885657,
+    "latest_reach_score": 0.88,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "illvet.se",
@@ -2943,9 +2943,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2024-08-05T15:14:43",
     "last_mention_date": "2024-08-05T15:14:43",
-    "latest_tranco_rank": 163470,
-    "latest_reach_score": 13.11,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 163079,
+    "latest_reach_score": 13.13,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "bioengineer.org",
@@ -2965,9 +2965,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-11-17T14:12:37",
     "last_mention_date": "2021-11-17T14:12:37",
-    "latest_tranco_rank": 66608,
-    "latest_reach_score": 19.61,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 60305,
+    "latest_reach_score": 20.33,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "trueviralnews.com",
@@ -2987,9 +2987,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2021-10-11T18:38:02",
     "last_mention_date": "2021-10-11T18:38:02",
-    "latest_tranco_rank": 979091,
-    "latest_reach_score": 0.15,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 0,
+    "latest_reach_score": 0.0,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "uktimenews.com",
@@ -3011,7 +3011,7 @@
     "last_mention_date": "2022-11-25T05:02:03",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nouvelles-du-monde.com",
@@ -3031,9 +3031,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2024-02-15T05:51:07",
     "last_mention_date": "2024-02-15T05:51:07",
-    "latest_tranco_rank": 419102,
-    "latest_reach_score": 6.29,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 428582,
+    "latest_reach_score": 6.13,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "foreignaffairs.co.nz",
@@ -3053,9 +3053,9 @@
     "top_outlet_mentions": 2,
     "first_mention_date": "2019-09-13T12:29:43",
     "last_mention_date": "2020-07-20T13:52:52",
-    "latest_tranco_rank": 610637,
-    "latest_reach_score": 3.57,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 606698,
+    "latest_reach_score": 3.62,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "cikavosti.com",
@@ -3077,7 +3077,7 @@
     "last_mention_date": "2024-08-15T16:34:27",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nach-welt.com",
@@ -3099,7 +3099,7 @@
     "last_mention_date": "2022-11-27T04:02:21",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "w2.technobahn.com",
@@ -3121,7 +3121,7 @@
     "last_mention_date": "2015-02-12T17:11:00",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "dclm.es",
@@ -3143,7 +3143,7 @@
     "last_mention_date": "2022-12-04T12:11:46",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "myscience.org",
@@ -3163,9 +3163,9 @@
     "top_outlet_mentions": 1,
     "first_mention_date": "2017-09-21T07:00:06",
     "last_mention_date": "2017-09-21T07:00:06",
-    "latest_tranco_rank": 533561,
-    "latest_reach_score": 4.55,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_rank": 516154,
+    "latest_reach_score": 4.79,
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "journalbreak.com",
@@ -3187,7 +3187,7 @@
     "last_mention_date": "2022-11-27T01:08:20",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "torontotelegraph.com",
@@ -3209,7 +3209,7 @@
     "last_mention_date": "2023-12-19T18:39:17",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "us.alertbreakingnews.com",
@@ -3231,7 +3231,7 @@
     "last_mention_date": "2022-10-27T18:44:19",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "bilbao24horas.com",
@@ -3253,7 +3253,7 @@
     "last_mention_date": "2022-12-04T08:03:51",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "cambiopolitico.com",
@@ -3275,7 +3275,7 @@
     "last_mention_date": "2022-12-01T22:11:33",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "chitchatpost.com",
@@ -3297,7 +3297,7 @@
     "last_mention_date": "2024-08-14T01:05:52",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "elportaluco.com",
@@ -3319,7 +3319,7 @@
     "last_mention_date": "2022-12-04T05:41:01",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "free-mail.co.za",
@@ -3341,7 +3341,7 @@
     "last_mention_date": "2023-12-20T01:00:19",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "madriddigital24horas.com",
@@ -3363,7 +3363,7 @@
     "last_mention_date": "2022-12-04T11:09:48",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "mandarinian.news",
@@ -3385,7 +3385,7 @@
     "last_mention_date": "2025-05-10T22:13:28",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "newslanes.com",
@@ -3407,7 +3407,7 @@
     "last_mention_date": "2022-11-25T06:24:20",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "nipponese.news",
@@ -3429,7 +3429,7 @@
     "last_mention_date": "2024-08-18T10:03:01",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "noticiasdelatierra.com",
@@ -3451,7 +3451,7 @@
     "last_mention_date": "2024-04-08T15:39:30",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "presseraum.at",
@@ -3473,7 +3473,7 @@
     "last_mention_date": "2022-11-25T13:18:01",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   },
   {
     "domain": "swifttelecast.com",
@@ -3495,6 +3495,6 @@
     "last_mention_date": "2022-11-26T17:13:24",
     "latest_tranco_rank": 0,
     "latest_reach_score": 0.0,
-    "latest_tranco_list_id": "648JX"
+    "latest_tranco_list_id": "8PN5V"
   }
 ]
