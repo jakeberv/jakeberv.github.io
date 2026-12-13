@@ -4,20 +4,20 @@
   "email_domain": "@umich.edu",
   "h_index": 13,
   "i10_index": 15,
-  "citations": 2951,
+  "citations": 2962,
   "cites_per_year": {
     "2015": 13,
     "2016": 109,
     "2017": 211,
     "2018": 225,
-    "2019": 281,
+    "2019": 282,
     "2020": 318,
     "2021": 317,
     "2022": 321,
     "2023": 264,
     "2024": 274,
     "2025": 260,
-    "2026": 294
+    "2026": 299
   },
   "interests": [
     "Speciation",
@@ -73,14 +73,14 @@
       "scholar_id": "aEmILscAAAAJ"
     },
     {
-      "name": "Camila C. Ribas",
-      "affiliation": "Instituto Nacional de Pesquisas da Amazônia & American Museum of Natural History",
-      "scholar_id": "-X2HGoYAAAAJ"
-    },
-    {
       "name": "David Fouhey",
       "affiliation": "New York University",
       "scholar_id": "FLcpd34AAAAJ"
+    },
+    {
+      "name": "Camila C. Ribas",
+      "affiliation": "Instituto Nacional de Pesquisas da Amazônia & American Museum of Natural History",
+      "scholar_id": "-X2HGoYAAAAJ"
     },
     {
       "name": "Teresa J. Feo",
@@ -659,6 +659,6 @@
       "url": "https://www.academia.edu/download/39047832/Prum_et_al._2015_Nature.pdf"
     }
   ],
-  "generated_at": 1796539056,
+  "generated_at": 1797164023,
   "proxy_mode": "free"
 }
