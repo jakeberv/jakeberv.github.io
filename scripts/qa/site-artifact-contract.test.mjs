@@ -102,6 +102,8 @@ test("the site validator preserves Scholar workflow source while excluding it fr
   const workflowDirectory = path.join(repositoryRoot, ".github/workflows");
   const qaDirectory = path.join(repositoryRoot, "scripts/qa");
   await Promise.all([
+    mkdir(path.join(repositoryRoot, "_news")),
+    mkdir(path.join(repositoryRoot, "_publications")),
     mkdir(siteDirectory, { recursive: true }),
     mkdir(workflowDirectory, { recursive: true }),
     mkdir(qaDirectory, { recursive: true }),
@@ -114,6 +116,7 @@ test("the site validator preserves Scholar workflow source while excluding it fr
       "steps:\n  - run: python fetch_scholar_metrics.py\n",
       "utf8",
     ),
+    writeFile(path.join(qaDirectory, "expected-search-routes.txt"), "Pages index.html\n"),
     writeFile(path.join(qaDirectory, "expected-html-routes.txt"), "index.html\n", "utf8"),
   ]);
 

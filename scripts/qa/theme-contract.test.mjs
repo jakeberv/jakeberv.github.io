@@ -1,3 +1,4 @@
+import { siteRoutes } from "../site-routes.mjs";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -124,19 +125,15 @@ test("the light-first runtime does not consult system color preference", async (
 });
 
 test("the reusable artifact validator tolerates CRLF route manifests", async () => {
-  const artifactContract = await source("scripts/qa/site-artifact-contract.mjs");
+  const artifactContract = await source("scripts/site-routes.mjs");
 
   assert.match(artifactContract, /\.split\(\/\\r\?\\n\/\)/);
 });
 
-test("the route contract contains only the 226 intended public HTML routes", async () => {
-  const [themeMatrix, manifestSource] = await Promise.all([
-    source("scripts/qa/theme-build-matrix.mjs"),
-    source("scripts/qa/expected-html-routes.txt"),
-  ]);
-  const routes = manifestSource.trim().split(/\r?\n/);
-
-  assert.equal(routes.length, 226);
+test("the route contract excludes internal HTML routes", async () => {
+  const themeMatrix = await source("scripts/qa/theme-build-matrix.mjs");
+  const { html: routes } = siteRoutes();
+  assert.ok(routes.includes("index.html"));
   assert.equal(routes.some((route) => /^(?:AGENTS|agents|docs\/superpowers)\//.test(route)), false);
   assert.doesNotMatch(themeMatrix, /canonicalizeRoute/);
   assert.match(themeMatrix, /validateSiteArtifact/);

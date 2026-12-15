@@ -198,6 +198,12 @@ if ! command -v npm >/dev/null 2>&1; then
   exit 1
 fi
 
+if [[ ! -f "$ROOT_DIR/node_modules/yaml/package.json" ]]; then
+  echo "Run npm ci before previewing to install the YAML parser."
+  exit 1
+fi
+SITE_DATE="$(node scripts/site-routes.mjs --date)"
+export SITE_DATE
 echo "Generating publications interdisciplinarity braid stats ..."
 npm run build:publication-stats
 
@@ -273,6 +279,13 @@ cleanup_temp_configs() {
   fi
 }
 trap cleanup_temp_configs EXIT
+
+DATE_CONFIG_BASE="$(mktemp "${TMPDIR:-/tmp}/site-dates.XXXXXX")"
+DATE_CONFIG="${DATE_CONFIG_BASE}.yml"
+mv "$DATE_CONFIG_BASE" "$DATE_CONFIG"
+TEMP_CONFIGS+=("$DATE_CONFIG")
+node scripts/site-routes.mjs --config > "$DATE_CONFIG"
+CONFIG_FILES="$CONFIG_FILES,$DATE_CONFIG"
 
 if [[ -n "$THEME" ]]; then
   THEME_CONFIG_BASE="$(mktemp "${TMPDIR:-/tmp}/academicpages-theme.XXXXXX")"

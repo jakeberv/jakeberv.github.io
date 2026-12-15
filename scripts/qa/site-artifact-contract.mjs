@@ -1,3 +1,4 @@
+import { siteRoutes } from "../site-routes.mjs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -43,10 +44,6 @@ const developmentExtensions = new Set([
   ".rds",
   ".rproj",
 ]);
-
-export function parseRouteManifest(source) {
-  return source.trim().split(/\r?\n/).filter(Boolean);
-}
 
 export function normalizeArtifactPath(filePath) {
   return filePath.split(path.sep).join("/");
@@ -133,14 +130,11 @@ async function validateScholarSource(repositoryRoot) {
 export async function validateSiteArtifact({
   repositoryRoot = defaultRepositoryRoot,
   siteDirectory = path.join(repositoryRoot, "_site"),
-  manifestPath = path.join(repositoryRoot, "scripts/qa/expected-html-routes.txt"),
+  expectedRoutes = siteRoutes(repositoryRoot).html,
 } = {}) {
   await validateScholarSource(repositoryRoot);
-  const [files, manifestSource] = await Promise.all([
-    collectFiles(siteDirectory),
-    readFile(manifestPath, "utf8"),
-  ]);
-  return validateArtifactInventory({ files, expectedRoutes: parseRouteManifest(manifestSource) });
+  const files = await collectFiles(siteDirectory);
+  return validateArtifactInventory({ files, expectedRoutes });
 }
 
 async function main() {

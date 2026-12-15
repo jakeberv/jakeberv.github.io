@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "fs";
+import { collectionEntries, siteDate } from "./site-routes.mjs";
 import path from "path";
 
 const ROOT = process.cwd();
@@ -217,17 +218,6 @@ function countryName(code) {
   return regionDisplayNames.of(code) || code;
 }
 
-function normalizeDate(rawDate, fallbackFromFilename) {
-  const fromField = rawDate ? String(rawDate) : "";
-  const fromFieldMatch = fromField.match(/^(\d{4}-\d{2}-\d{2})/);
-  if (fromFieldMatch) return fromFieldMatch[1];
-
-  const fromFilenameMatch = fallbackFromFilename.match(/^(\d{4}-\d{2}-\d{2})/);
-  if (fromFilenameMatch) return fromFilenameMatch[1];
-
-  return "1900-01-01";
-}
-
 function cleanText(value) {
   return String(value)
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
@@ -273,7 +263,7 @@ function buildExcerpt(body) {
 
 function parseArguments(argv) {
   const options = {
-    asOf: new Date().toISOString().slice(0, 10),
+    asOf: process.env.SITE_DATE || siteDate(),
     fixedAsOf: false,
     careerOutput: OUT_FILE,
     talkmapOutput: TALKMAP_OUT_FILE,
@@ -312,15 +302,9 @@ function main() {
   }
 
   const options = parseArguments(process.argv.slice(2));
-  const files = fs
-    .readdirSync(NEWS_DIR)
-    .filter((file) => file.endsWith(".md"))
-    .sort();
-
   const entries = [];
-  for (const file of files) {
-    const fullPath = path.join(NEWS_DIR, file);
-    const raw = fs.readFileSync(fullPath, "utf8");
+  for (const { file, raw, date, eligible, url } of collectionEntries(ROOT, "_news", options.asOf)) {
+    if (!eligible) continue;
     const parsed = parseFrontMatter(raw);
     if (!parsed) continue;
 
@@ -330,14 +314,12 @@ function main() {
     const geo = parseGeoBlock(geoBlock);
     const id = file.replace(/\.md$/, "");
     const title = parseScalar(parsed.frontMatter, "title") || id;
-    const date = normalizeDate(parseScalar(parsed.frontMatter, "date"), file);
-    if (date > options.asOf) continue;
     const year = Number(date.slice(0, 4));
 
     entries.push({
       id,
       title,
-      url: `/news/${id}/`,
+      url,
       date,
       year: Number.isFinite(year) ? year : 1900,
       scope: geo.scope,

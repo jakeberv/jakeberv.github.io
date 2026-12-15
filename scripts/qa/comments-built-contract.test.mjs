@@ -1,3 +1,4 @@
+import { siteRoutes } from "../site-routes.mjs";
 import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -39,7 +40,7 @@ test("missing production output reports the required build step", async () => {
 test("default production output contains no comment provider surface", async () => {
   await requireSiteDirectory(siteDirectory);
   const files = await htmlFiles(siteDirectory);
-  assert.equal(files.length, 226);
+  assert.deepEqual(files.sort(), siteRoutes().html.map(route => path.join(siteDirectory, route)));
   const forbidden = [
     /id=["']disqus_thread["']/i,
     /id=["']discourse-comments["']/i,

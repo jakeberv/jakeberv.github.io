@@ -3,13 +3,12 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { validateBuiltSearch } from "./qa/search-built-contract.mjs";
-import { parseRouteManifest } from "./qa/site-artifact-contract.mjs";
+import { siteRoutes } from "./site-routes.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteDirectory = path.join(repositoryRoot, "_site");
 const outputDirectory = path.join(siteDirectory, "pagefind");
 const temporaryDirectory = path.join(siteDirectory, `.pagefind-${process.pid}-${Date.now()}`);
-const searchManifestPath = path.join(repositoryRoot, "scripts/qa/expected-search-routes.txt");
 
 function requireNoErrors(errors, context) {
   if (!errors?.length) return;
@@ -45,8 +44,7 @@ export async function buildSearch() {
     index = created.index;
     if (!index) throw new Error("Pagefind did not return an index instance.");
 
-    const expectedRoutes = parseRouteManifest(await readFile(searchManifestPath, "utf8"));
-    let indexedPages = 0;
+    const { search: expectedRoutes } = siteRoutes();
     for (const route of expectedRoutes) {
       const content = await readFile(path.join(siteDirectory, route), "utf8");
       const url = route === "index.html"
@@ -55,10 +53,6 @@ export async function buildSearch() {
       const added = await index.addHTMLFile({ content, url });
       requireNoErrors(added.errors, `Pagefind could not index ${route}`);
       if (!added.file) throw new Error(`Pagefind did not return an indexed file for ${route}.`);
-      indexedPages += 1;
-    }
-    if (indexedPages !== 215) {
-      throw new Error(`Pagefind indexed ${indexedPages} documents; expected 215.`);
     }
 
     const written = await index.writeFiles({ outputPath: temporaryDirectory });

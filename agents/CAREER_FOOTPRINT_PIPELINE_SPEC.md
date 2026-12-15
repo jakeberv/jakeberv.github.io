@@ -63,14 +63,14 @@ Equivalent one-command path:
 
 - Workflow: `.github/workflows/deploy_site.yml`
 - Steps:
-  1. checkout `master`
-  2. setup node
+  1. check out the event revision
+  2. set up Node, run `npm ci`, and freeze `SITE_DATE` in the site time zone
   3. validate geo front matter
   4. validate publication tags
   5. validate publication method tags
-  6. generate `career_footprint.json`
+  6. generate career and talk maps from eligible news only, excluding unpublished and future entries
   7. Jekyll build
-  8. upload + deploy GitHub Pages artifact
+  8. upload and deploy the validated Pages artifact only on non-PR runs for `master`
 
 ## Operational Notes
 

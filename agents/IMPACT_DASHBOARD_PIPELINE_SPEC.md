@@ -92,7 +92,7 @@ Deploy hook:
 - Runs publication metadata validation before data generation/build:
   - `node scripts/qa/validate-publication-tags.mjs`
   - `node scripts/qa/validate-publication-method-tags.mjs`
-- Runs `python3 scripts/build-impact-dashboard-data.py` before Jekyll build.
+- Runs `python3 scripts/build-impact-dashboard-data.py` before Jekyll build. Publication records marked unpublished or dated after `SITE_DATE` are excluded. Standalone runs use the current Chicago date.
 - Verifies committed reach datasets exist before Jekyll build.
 
 Reach refresh hook:

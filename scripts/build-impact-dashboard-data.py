@@ -20,6 +20,7 @@ import csv
 import difflib
 import io
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -28,6 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 from urllib.parse import unquote, urlparse
 
 
@@ -372,6 +374,7 @@ def load_publications(publications_dir: Path) -> Tuple[List[Publication], Dict[s
     pub_by_id: Dict[str, Publication] = {}
     doi_index: Dict[str, Publication] = {}
 
+    as_of = os.environ.get("SITE_DATE") or datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
     for md in sorted(publications_dir.glob("*.md")):
         fm = parse_front_matter(md)
         if not fm:
@@ -381,6 +384,8 @@ def load_publications(publications_dir: Path) -> Tuple[List[Publication], Dict[s
         doi = normalize_doi(fm.get("doi", "") or fm.get("link", ""))
         permalink = clean_free_text(fm.get("permalink", ""))
         date = clean_free_text(fm.get("date", ""))
+        if date > as_of or fm.get("published", "").lower() == "false":
+            continue
         year = year_from_text(date)
         venue = clean_free_text(fm.get("venue", ""))
         pub_type = clean_free_text(fm.get("type", ""))
