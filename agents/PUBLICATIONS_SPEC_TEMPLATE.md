@@ -49,6 +49,7 @@ Recommended (but historically used in many files):
 Publication pages use `_includes/publication-metadata.html` to emit Highwire citation tags and Schema.org JSON-LD. The ordered `authors` list supplies one tag and one structured entry per author. Mark group names in `organization_authors` using the exact same spelling. Contribution asterisks belong only in the visible byline.
 
 - `date` controls site release and sorting. Set `citation_date` to a quoted year or ISO date when the bibliographic date differs. Keep existing permalinks.
+- Jekyll normally omits the date prefix from Atom entry IDs. If another record shares the same filename suffix, set a unique, stable `slug` on the newer record while preserving its permalink.
 - Store the entire ordered byline, including consortium names. For very large collaborations, `authors_display_limit` sets the number of names shown before “et al.” on the list. It does not shorten citation metadata.
 - Journal articles can carry `volume`, `issue`, and either `first_page` and `last_page` or `article_number`. Store these as strings to retain letters and zeroes. Chapters can include `book_title`. A thesis uses `venue` as its institution.
 - Use `link` for the record or publisher, `paperurl` for a PDF endpoint and `free_access_url` for an alternative reading link. Omit unavailable fields.

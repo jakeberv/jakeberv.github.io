@@ -1,4 +1,5 @@
 ---
+sitemap: false
 layout: archive
 title: "Collaborators"
 permalink: /collaborators/

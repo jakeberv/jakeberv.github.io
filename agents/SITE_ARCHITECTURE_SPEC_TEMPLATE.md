@@ -180,8 +180,8 @@ Notes:
 ## 8) SEO and metadata
 - Global metadata source:
 - Structured data includes:
-- Feed behavior:
-- Robots/sitemap behavior:
+- The source template at `feed.xml` owns the original Atom address and combines the 20 newest eligible news and publication records. IDs follow the collection feeds. `jekyll-feed` skips existing files and continues to generate `/feed/news.xml` and `/feed/publications.xml`. Advertise all three in the page head and footer.
+- Keep `jekyll-sitemap` generation enabled. Exclude HTML redirects, the error page and unused `/code/`, `/collaborators/`, `/posts/` and `/talks-archive/` pages with `sitemap: false`. Revisit that setting when adding public content to those routes. Preserve the existing public paths.
 
 ## 9) Operational checks
 - Local build passes:

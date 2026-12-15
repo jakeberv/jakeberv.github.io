@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }} — News and publications</title>
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <link rel="self" type="application/atom+xml" href="{{ page.url | absolute_url | xml_escape }}" />
+  <link rel="alternate" type="text/html" href="{{ '/' | absolute_url | xml_escape }}" />
+  <author><name>{{ site.author.name | default: site.name | xml_escape }}</name></author>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  {% assign entries = site.news | concat: site.publications | where_exp: "item", "item.date <= site.time" | sort: "date" | reverse %}
+  {% for item in entries limit: 20 %}
+    <entry>
+      <id>{{ item.id | absolute_url | xml_escape }}</id>
+      <title>{{ item.title | strip_html | normalize_whitespace | xml_escape }}</title>
+      <link rel="alternate" type="text/html" href="{{ item.url | absolute_url | xml_escape }}" />
+      <category term="{{ item.collection | xml_escape }}" />
+      <published>{{ item.date | date_to_xmlschema }}</published>
+      <updated>{{ item.modified | default: item.last_modified_at | default: item.date | date_to_xmlschema }}</updated>
+      <summary type="html">{{ item.abstract | default: item.excerpt | default: item.title | markdownify | strip_html | normalize_whitespace | truncatewords: 65, "…" | escape_once | xml_escape }}</summary>
+    </entry>
+  {% endfor %}
+</feed>
