@@ -32,7 +32,9 @@ No special branching workflow is required unless explicitly chosen for a task.
 
 Successful Scholar and impact reach refreshes on `master` trigger a deployment check. The same check runs daily at 06:37 UTC to pick up dated entries and recover missed updates. It compares the current revision and eligible routes with the digest at `/deployment-version.txt`. A match skips the build. A missing or unreachable digest triggers a normal validated build. To force a rebuild, run **Build and Deploy Site** manually on `master`.
 
-Add news and publication Markdown files with a `YYYY-MM-DD` front matter date. The build includes entries from midnight in the site's time zone (America/Chicago), on the next successful deployment. Use `published: false` to withhold an entry or `search: false` to omit its page from search. Keep publication permalinks stable. No count or manifest edits are needed for these collections.
+Add news and publication Markdown files with a `YYYY-MM-DD` front matter date. The build includes entries from midnight in the site's time zone (America/Chicago), on the next successful deployment. Use `published: false` to withhold an entry or `search: false` to omit its page from search. Use `search_type` to override a news or publication category with News, Publications, Research, Software, Talks, Teaching, or Pages. Keep publication permalinks stable. No count or manifest edits are needed for these collections.
+
+To check publication visibility in the impact dashboard, run `npm ci` and then `./scripts/local_preview.command --with-data --full-build`. Fast preview reuses saved data. The impact builder uses the same publication dates and YAML flags as the site. Profile-wide Scholar totals remain unchanged. Withholding a page does not make its source files private.
 
 ## Local Development (Optional)
 
@@ -283,7 +285,8 @@ Default invocation:
 
 Source notes:
 
-- Uses `data/impact/exports/news_mentions_clean.json` (or CSV fallback) as outlet-domain input.
+- Uses `data/impact/exports/news_mentions_clean.json` (or CSV fallback) as outlet-domain input. Regenerate it with `python3 scripts/build-impact-dashboard-data.py` before a manual refresh. The scheduled workflow generates fresh inputs in temporary storage.
+- Pages builds and full data previews reapply saved ranks to eligible mentions without contacting Tranco. Rankings for new domains or periods may be missing until the next reach refresh.
 - Uses Tranco top-domain ranking as a free reach proxy (with local cache fallback under `data/impact/reach/.cache/`).
 
 ## LLM/Bot Collaboration

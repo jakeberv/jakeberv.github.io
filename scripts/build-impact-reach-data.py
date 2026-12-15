@@ -1089,6 +1089,27 @@ def build_metadata(
     }
 
 
+def read_snapshot(directory: Path, name: str):
+    return json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def snapshot_history(directory: Path, period_keys: List[str]) -> Tuple[Dict, Dict]:
+    # Reuse only ranks and period metadata. The current dashboard export
+    # supplies every mention, publication identity, and count.
+    periods = {}
+    ranks = {}
+    for row in read_snapshot(directory, "tranco_snapshots_used"):
+        key = row["period_key"]
+        if key in period_keys:
+            periods[key] = dict(row, list_id=row["tranco_list_id"], created_on=row["tranco_list_created_on"])
+    for key in period_keys:
+        periods.setdefault(key, {"status": "unavailable"})
+    for row in read_snapshot(directory, "time_adjusted_mentions_reach"):
+        if row["tranco_list_id"] and row["matched_domain"] and row["tranco_rank_at_date"]:
+            ranks.setdefault(row["tranco_list_id"], {})[row["matched_domain"]] = row["tranco_rank_at_date"]
+    return periods, ranks
+
+
 def main(argv: Optional[Iterable[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Build outlet reach proxy data from Tranco")
     parser.add_argument(
@@ -1115,6 +1136,11 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         "--cache-dir",
         default="",
         help="Cache directory for Tranco files (default: <out-dir>/.cache)",
+    )
+    parser.add_argument(
+        "--snapshot-dir",
+        type=Path,
+        help="Rebuild from saved reach ranks only, without API calls or cache writes",
     )
     parser.add_argument("--timeout", type=int, default=30, help="Network timeout in seconds (default: 30)")
     parser.add_argument("--force-download", action="store_true", help="Force re-download even if cached files exist")
@@ -1175,15 +1201,26 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     domain_stats = aggregate_news_domains(mentions)
 
     wanted_domains = collect_wanted_rank_domains(domain_stats.keys())
-    cache_index = load_cache_index(cache_dir)
+    if args.snapshot_dir:
+        saved = read_snapshot(args.snapshot_dir, "reach_metadata")
+        source_meta = saved["source"]
+        args.historical_granularity = saved["time_adjusted"]["granularity"]
+        latest_rank_map = {
+            row["matched_domain"]: row["tranco_rank"]
+            for row in read_snapshot(args.snapshot_dir, "outlet_reach")
+            if row["matched_domain"] and row["tranco_rank"]
+        }
+        warnings = ["Using saved Tranco ranks. New domains or periods may lack coverage until the next refresh."]
+    else:
+        cache_index = load_cache_index(cache_dir)
 
-    latest_rank_map, source_meta, warnings, cache_index = resolve_latest_rank_data(
-        cache_index=cache_index,
-        cache_dir=cache_dir,
-        timeout=args.timeout,
-        force_download=args.force_download,
-        wanted_domains=wanted_domains,
-    )
+        latest_rank_map, source_meta, warnings, cache_index = resolve_latest_rank_data(
+            cache_index=cache_index,
+            cache_dir=cache_dir,
+            timeout=args.timeout,
+            force_download=args.force_download,
+            wanted_domains=wanted_domains,
+        )
 
     latest_rows = build_outlet_reach_rows(domain_stats=domain_stats, rank_by_domain=latest_rank_map, source_meta=source_meta)
     latest_by_domain = {r["domain"]: r for r in latest_rows}
@@ -1212,7 +1249,6 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     if not args.disable_time_adjusted:
         dated_mentions = [m for m in mentions if m.get("mention_dt") is not None]
         period_keys = sorted({period_key_for_date(m["mention_dt"], args.historical_granularity) for m in dated_mentions})
-        date_lookup = cache_index.get("date_lookup", {}) if isinstance(cache_index.get("date_lookup", {}), dict) else {}
         date_api_controls = {
             "calls_made": 0,
             "max_calls": max(0, int(args.historical_max_date_lookups)),
@@ -1221,47 +1257,51 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             "cap_warning_emitted": False,
         }
 
-        period_map = resolve_period_snapshots(
-            period_keys=period_keys,
-            granularity=args.historical_granularity,
-            date_lookup=date_lookup,
-            timeout=args.timeout,
-            max_window_days=max(0, int(args.historical_window_days)),
-            warnings=warnings,
-            date_api_controls=date_api_controls,
-        )
-        cache_index["date_lookup"] = date_lookup
-
-        rank_maps_by_list_id: Dict[str, Dict[str, int]] = {}
-        snapshot_cache_info: Dict[str, Dict] = {}
-
-        unique_list_meta: Dict[str, Dict] = {}
-        for row in period_map.values():
-            if row.get("status") != "ok":
-                continue
-            list_id = str(row.get("list_id", "")).strip()
-            if not list_id:
-                continue
-            if list_id not in unique_list_meta:
-                unique_list_meta[list_id] = {
-                    "list_id": list_id,
-                    "download_url": row.get("download_url", ""),
-                    "created_on": row.get("created_on", ""),
-                    "source": "tranco_api_date",
-                }
-
-        for list_id, meta in unique_list_meta.items():
-            rank_map, info, err = resolve_rank_map_for_meta(
-                meta=meta,
-                cache_dir=cache_dir,
+        if args.snapshot_dir:
+            period_map, rank_maps_by_list_id = snapshot_history(args.snapshot_dir, period_keys)
+        else:
+            date_lookup = cache_index.get("date_lookup", {}) if isinstance(cache_index.get("date_lookup", {}), dict) else {}
+            period_map = resolve_period_snapshots(
+                period_keys=period_keys,
+                granularity=args.historical_granularity,
+                date_lookup=date_lookup,
                 timeout=args.timeout,
-                force_download=args.force_download,
-                wanted_domains=wanted_domains,
+                max_window_days=max(0, int(args.historical_window_days)),
+                warnings=warnings,
+                date_api_controls=date_api_controls,
             )
-            if err:
-                warnings.append(f"Historical Tranco fetch failed for {list_id}: {err}")
-            rank_maps_by_list_id[list_id] = rank_map
-            snapshot_cache_info[list_id] = info
+            cache_index["date_lookup"] = date_lookup
+
+            rank_maps_by_list_id: Dict[str, Dict[str, int]] = {}
+            snapshot_cache_info: Dict[str, Dict] = {}
+
+            unique_list_meta: Dict[str, Dict] = {}
+            for row in period_map.values():
+                if row.get("status") != "ok":
+                    continue
+                list_id = str(row.get("list_id", "")).strip()
+                if not list_id:
+                    continue
+                if list_id not in unique_list_meta:
+                    unique_list_meta[list_id] = {
+                        "list_id": list_id,
+                        "download_url": row.get("download_url", ""),
+                        "created_on": row.get("created_on", ""),
+                        "source": "tranco_api_date",
+                    }
+
+            for list_id, meta in unique_list_meta.items():
+                rank_map, info, err = resolve_rank_map_for_meta(
+                    meta=meta,
+                    cache_dir=cache_dir,
+                    timeout=args.timeout,
+                    force_download=args.force_download,
+                    wanted_domains=wanted_domains,
+                )
+                if err:
+                    warnings.append(f"Historical Tranco fetch failed for {list_id}: {err}")
+                rank_maps_by_list_id[list_id] = rank_map
+                snapshot_cache_info[list_id] = info
 
         time_adjusted_mentions_rows, mention_time_summary = build_time_adjusted_mentions_rows(
             mentions=dated_mentions,
@@ -1320,9 +1360,9 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         time_adjusted_summary=time_adjusted_summary,
     )
 
-    # Persist cache index updates.
-    cache_index["updated_at_utc"] = now_utc_iso()
-    save_cache_index(cache_dir=cache_dir, payload=cache_index)
+    if not args.snapshot_dir:
+        cache_index["updated_at_utc"] = now_utc_iso()
+        save_cache_index(cache_dir=cache_dir, payload=cache_index)
 
     out_latest_json = out_dir / "outlet_reach.json"
     out_latest_csv = out_dir / "outlet_reach.csv"

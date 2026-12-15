@@ -64,7 +64,6 @@ jobs:
         run: |
           export SITE_DATE="$(node scripts/site-routes.mjs --date)"
           echo "SITE_DATE=$SITE_DATE" >> "$GITHUB_ENV"
-          node scripts/site-routes.mjs --config > "$RUNNER_TEMP/site-dates.yml"
 
       - name: Run browser asset and theme contract tests
         run: npm test
@@ -90,6 +89,9 @@ jobs:
       - name: Generate impact dashboard data
         run: python3 scripts/build-impact-dashboard-data.py --repo-root "$GITHUB_WORKSPACE" --out-dir "$GITHUB_WORKSPACE/data/impact"
 
+      - name: Exclude withheld pages and their raw Altmetric files
+        run: node scripts/site-routes.mjs --config data/impact/exports/mentions_all_clean.json > "$RUNNER_TEMP/site-dates.yml"
+
       - name: Verify committed impact reach data
         run: |
           test -f data/impact/reach/outlet_reach.json
@@ -109,6 +111,9 @@ jobs:
 
       - name: Build site
         run: bundle exec jekyll build --safe --config _config.yml,"$RUNNER_TEMP/site-dates.yml"
+
+      - name: Apply saved reach ranks to eligible news mentions
+        run: python3 scripts/build-impact-reach-data.py --snapshot-dir data/impact/reach --out-dir _site/data/impact/reach
 
       - name: Build Pagefind search index
         run: npm run build:search
