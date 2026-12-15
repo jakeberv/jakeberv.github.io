@@ -354,10 +354,25 @@ class PublicationRegistry:
         if doi in self.withheld_dois:
             return True
         key = normalize_text(title)
-        # Scholar can list corrections separately, including a title followed
-        # by an en dash and CORRIGENDUM. Match the complete base title only.
-        base = re.sub(r"^(?:correction|corrigendum|erratum)(?: to)? | (?:correction|corrigendum|erratum)$", "", key)
-        return key in self.withheld_titles or base in self.withheld_titles
+        if key in self.withheld_titles:
+            return True
+
+        # Compare complete titles before removing optional Scholar metadata.
+        # A trailing year can be part of the paper's actual title.
+        base = re.sub(
+            r"^(?:peer review report for|(?:correction|corrigendum|erratum)(?: to)?) "
+            r"| (?:correction|corrigendum|erratum)$",
+            "", key,
+        )
+        if base == key:
+            return False
+        if base in self.withheld_titles:
+            return True
+        if key.startswith("peer review report for "):
+            base = re.sub(r" version \d+ peer review .*$", "", base)
+        elif re.search(r"\(\d{4}\)$", title):
+            base = base.rsplit(" ", 1)[0]
+        return base in self.withheld_titles
 
 
 def load_publications(repo_root: Path) -> PublicationRegistry:
@@ -435,19 +450,6 @@ def match_scholar_to_publications(
         if registry.excludes(s_doi, s_title):
             continue
         s_citations = int(item.get("citations", 0) or 0)
-
-        if s_citations <= 1 and any(p.search(s_title_norm) for p in NON_RESEARCH_TITLE_PATTERNS):
-            ignored_non_research.append(
-                {
-                    "title": s_title,
-                    "year": item.get("year", ""),
-                    "citations": s_citations,
-                    "venue": clean_free_text(item.get("venue", "")),
-                    "url": s_url,
-                    "reason": "non_research_output",
-                }
-            )
-            continue
 
         candidates = pubs_by_title.get(s_title_norm, [])
 
@@ -528,6 +530,19 @@ def match_scholar_to_publications(
                     match_method = "fuzzy_seq_title"
 
         if chosen and chosen in registry.withheld:
+            continue
+
+        if s_citations <= 1 and any(p.search(s_title_norm) for p in NON_RESEARCH_TITLE_PATTERNS):
+            ignored_non_research.append(
+                {
+                    "title": s_title,
+                    "year": item.get("year", ""),
+                    "citations": s_citations,
+                    "venue": clean_free_text(item.get("venue", "")),
+                    "url": s_url,
+                    "reason": "non_research_output",
+                }
+            )
             continue
 
         record = {

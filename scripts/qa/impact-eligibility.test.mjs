@@ -87,6 +87,43 @@ test("Scholar filters before matching and reconciliation while preserving profil
   assert.deepEqual(report.scholar_ignored_non_research, []);
 });
 
+test("Scholar review reports stay out of reconciliation until the reviewed paper is public", t => {
+  const { paper, write, read, build } = fixture(t);
+  const title = "Rates of change in time and space";
+  paper("reviewed", title, "date: 2026-05-01");
+  const reports = [
+    { title: "Peer review report for: " + title, citations: 0, url: "https://example.org/review" },
+    { title: "Peer Review Report For: " + title + " [version 1; peer review: 1 approved]", citations: 1,
+      url: "https://example.org/versioned" },
+  ];
+  const unrelated = { title: "Peer review report for: A separate subject", citations: 0 };
+  write("_data/scholar_metrics.json", JSON.stringify({ publications: [...reports, unrelated] }));
+  build();
+  const before = read("impact_reconciliation.json");
+  assert.deepEqual(before.scholar_ignored_non_research.map(p => p.title), [unrelated.title]);
+  assert.deepEqual(before.scholar_unmatched, []);
+  assert.doesNotMatch(JSON.stringify(before), /example\.org|Rates of change/);
+  build("2026-05-01");
+  assert.deepEqual(read("impact_reconciliation.json").scholar_ignored_non_research.map(p => p.title),
+    [...reports, unrelated].map(p => p.title));
+});
+
+test("Scholar checks withheld matches before classifying low-citation corrections", t => {
+  const { paper, write, read, build } = fixture(t);
+  paper("corrected", "Rates of change in time and space", "date: 2026-01-01\npublished: false");
+  write("_data/scholar_metrics.json", JSON.stringify({ publications: [
+    { title: "Corrigendum: Rates of change in time and space (2026)", citations: 0, url: "https://example.org/correction" },
+    { title: "Erratum: Rates of change in time and space revisited", citations: 1, url: "https://example.org/erratum" },
+    { title: "Correction to: Hidden study (2025)", citations: 0, url: "https://example.org/short" },
+    { title: "Correction to: Public study", citations: 1 },
+  ] }));
+  build();
+  const report = read("impact_reconciliation.json");
+  assert.deepEqual(report.scholar_ignored_non_research.map(p => p.title), ["Correction to: Public study"]);
+  assert.deepEqual(report.scholar_unmatched, []);
+  assert.doesNotMatch(JSON.stringify(report), /example\.org|Rates of change|Hidden study/);
+});
+
 test("a fuzzy Scholar match cannot reappear in reconciliation when withheld", t => {
   const { paper, write, read, build } = fixture(t);
   paper("variant", "Rates of change in time and space", "date: 2026-05-01");
