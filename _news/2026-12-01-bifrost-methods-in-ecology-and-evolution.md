@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-04-14-Berv_et_al_2026
 title: "Publication: bifrost in Methods in Ecology and Evolution"
 date: 2026-12-01
 pinned: true

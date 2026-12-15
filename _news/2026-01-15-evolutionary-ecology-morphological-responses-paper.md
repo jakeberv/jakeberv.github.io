@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-01-12-Weeks_et_al_2026
 title: "Publication: Morphological Responses to Climate Change"
 date: 2026-01-15
 layout: archive

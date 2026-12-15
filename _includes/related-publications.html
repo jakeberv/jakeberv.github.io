@@ -1,0 +1,13 @@
+{% if page.related_publications %}
+  {% assign available = site.publications | where_exp: "item", "item.date <= site.time" | where_exp: "item", "page.related_publications contains item.url" | sort: "date" | reverse %}
+  {% if available.size > 0 %}
+    <aside class="publication-relations" data-pagefind-ignore>
+      <h2>Related publication{% if available.size > 1 %}s{% endif %}</h2>
+      <ul>
+        {% for item in available %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title | strip_html | escape_once }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+{% endif %}

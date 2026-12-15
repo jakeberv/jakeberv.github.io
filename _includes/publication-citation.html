@@ -1,0 +1,14 @@
+{%- assign year = page.date | date: "%Y" -%}
+{%- assign year = page.citation_date | default: year | slice: 0, 4 -%}
+{%- assign limit = page.authors_display_limit | default: page.authors.size -%}
+{%- assign names = page.authors | slice: 0, limit -%}
+{%- assign ending = page.title | strip_html | slice: -1 -%}
+<h2>Recommended citation</h2>
+<p class="publication-citation" data-pagefind-ignore>
+  {{ names | join: ", " | escape_once }}{% if page.authors.size > limit %}, et al.{% for group in page.organization_authors %}, {{ group | escape_once }}{% endfor %}{% endif %}
+  ({{ year }}). {{ page.title | strip_html | escape_once }}{% unless ".?!" contains ending %}.{% endunless %}
+  {% if page.type == "chapter" %}In {% if page.editors %}{{ page.editors | join: " & " | escape_once }} (Eds.),{% endif %} <i>{{ page.book_title | escape_once }}</i>. {% endif %}
+  {% if page.type == "thesis" %}PhD dissertation. {% elsif page.type == "preprint" %}Preprint. {% endif %}
+  <i>{{ page.venue | escape_once }}</i>{% if page.volume %}, {{ page.volume }}{% endif %}{% if page.issue %}({{ page.issue }}){% endif %}{% if page.first_page %}, {{ page.first_page }}–{{ page.last_page }}{% elsif page.article_number %}, {{ page.article_number }}{% endif %}{% if page.version %}, version {{ page.version }}{% endif %}.
+  {% if page.doi %}https://doi.org/{{ page.doi | escape_once }}{% elsif page.link %}{{ page.link | escape_once }}{% endif %}
+</p>

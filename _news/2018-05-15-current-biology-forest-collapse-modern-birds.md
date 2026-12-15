@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2018-05-24-Field_et_al_2018
 title: "Publication: End-Cretaceous Forest Collapse and Modern Birds"
 date: 2018-05-15
 layout: archive

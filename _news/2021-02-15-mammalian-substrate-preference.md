@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2021-10-11-Hughes_et_al_2021
 title: "Publication: Mammalian Substrate Preference Across the K–Pg"
 date: 2021-02-15
 layout: archive

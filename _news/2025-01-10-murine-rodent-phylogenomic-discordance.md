@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2023-08-28-Thomas_et_al_2023
 title: "Publication: Phylogenomic Discordance in Murine Rodents"
 date: 2025-01-10
 layout: archive

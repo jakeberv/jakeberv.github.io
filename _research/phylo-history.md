@@ -1,4 +1,9 @@
 ---
+related_publications:
+  - /publication/2015-10-07-Prum_Berv_et_al_2015
+  - /publication/2018-01-01-Berv_Field_2018
+  - /publication/2024-08-02-Berv_et_al_2024
+  - /publication/2025-04-29-Weiss_et_al_2025
 title: "Phylogeny"
 layout: single-portfolio
 excerpt: "<img src='/images/research/haeckel_humm.jpg' alt='Ernst Haeckel Hummingbirds Plate #99'>"
@@ -65,7 +70,7 @@ header:
   <p>In one flagship example, we investigated relationships among modern bird families and estimated a new timescale of avian diversification (<a href="https://jakeberv.com/publication/2015-10-07-Prum_Berv_et_al_2015">Prum, Berv, et al. 2015, <em>Nature</em></a>). We leveraged target-capture DNA sequencing to infer nine super-ordinal groups of modern birds and advanced approaches for <a href="https://academic.oup.com/sysbio/article/68/1/145/5043533">phylogenetic experimental design</a>, including phylogenetic informativeness metrics for improving study power.</p>
 
   <p class="phylo-actions">
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Prum_Berv_et_al_2015.pdf">Download Paper</a>
+    <a class="btn--research" href="/files/pdf/papers/Prum_Berv_et_al_2015.pdf">Download Paper</a>
     <a class="btn--research" href="/files/pdf/research/23.5x70-poster.pdf">Download Poster</a>
   </p>
 
@@ -127,7 +132,7 @@ header:
 
   <p class="phylo-actions">
     <a class="btn--research" href="https://doi.org/10.1126/sciadv.adp0114">Read in Science Advances</a>
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_et_al_2024.pdf">Download PDF</a>
+    <a class="btn--research" href="/files/pdf/papers/Berv_et_al_2024.pdf">Download PDF</a>
     <a class="btn--research" href="/software/">Janus software card</a>
     <a class="btn--research" href="https://git.sr.ht/~hms/janus">Janus repository</a>
   </p>
@@ -146,7 +151,7 @@ header:
 
   <p class="phylo-actions">
     <a class="btn--research" href="https://academic.oup.com/evolut/article/79/7/1334/8121435">Read in Evolution</a>
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Weiss_Berv_2025.pdf">Download PDF</a>
+    <a class="btn--research" href="/files/pdf/papers/Weiss_Berv_2025.pdf">Download PDF</a>
     <a class="btn--research" href="https://github.com/jakeberv/deep_sea_evolution">Data + code</a>
   </p>
 

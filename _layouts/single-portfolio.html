@@ -49,6 +49,7 @@ layout: default
 
       <section class="page__content" itemprop="text"{% if page.search != false %} data-pagefind-body{% endif %}>
         {{ content }}
+    {% include related-publications.html %}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 

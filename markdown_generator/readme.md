@@ -27,20 +27,29 @@ Exit status `0` means validation or generation succeeded, `2` identifies input, 
 CSV and TSV headers may appear in any order. The required columns are:
 
 ```text
-pub_date,title,venue,citation,url_slug,type,tags,authors,abstract,method_families,method_tags,method_tag_confidence
+pub_date,title,venue,url_slug,type,tags,authors,abstract,method_families,method_tags,method_tag_confidence
 ```
 
 Optional columns are:
 
 ```text
-excerpt,paper_url,link,slides_url,bibtex_url,doi,github,featured,student_authors,category
+excerpt,paper_url,link,slides_url,bibtex_url,doi,github,featured,student_authors,equal_contrib,shared_first,corresponding_author,organization_authors,category,citation_date,volume,issue,first_page,last_page,article_number,book_title,publisher,editors,version
 ```
 
-Use exact `YYYY-MM-DD` dates and slugs containing only letters, digits, `_`, and `-`. Separate `tags`, `authors`, `student_authors`, `method_families`, and `method_tags` with `|`. `featured` accepts only `true` or `false`; it defaults to `false`. `category` defaults to `manuscripts`.
+Use an exact `YYYY-MM-DD` for `pub_date` and slugs containing only letters, digits, `_`, and `-`. Separate authors, editors, author role lists, tags, method families and method tags with `|`. Use the exact author names in role lists. Set `shared_first` to `true` only when `equal_contrib` lists at least two leading authors in byline order and the paper credits shared first authorship. Leave it blank or use `false` for ordinary equal contribution. `featured` accepts only `true` or `false` and defaults to `false`. `category` defaults to `manuscripts`.
 
 The snake-case input fields `slides_url` and `bibtex_url` render as `slidesurl` and `bibtexurl` in generated front matter, matching the supported AcademicPages publication action contract.
 
 Publication checks stage the rendered Markdown temporarily and run the repository's canonical publication and research-method validators. A successful check therefore means the generated records satisfy the same taxonomy policies enforced during deployment.
+
+### Migrating a citation column
+
+Keep the original spreadsheet as a reference. Work on a copy. Both commands stop before writing if a `citation` cell still contains text. The generator identifies the affected rows and leaves the original wording available for manual review.
+
+1. Keep the site release date in `pub_date`. If the bibliographic date differs, put its year or full ISO date in `citation_date`.
+2. Copy the volume and issue into separate columns. Supply either `first_page` and `last_page` together or `article_number`. Format columns as text to preserve leading zeroes and letter prefixes.
+3. Chapters require `book_title`. Include the issuing `publisher` for a complete BibTeX entry. For example, enter `Pittman, M.|Xu, X.` in `editors`. Use `version` for a cited software release.
+4. Check the authors, title, venue and DOI against the original. Clear the migrated `citation` cells or remove the column. Run `check`, generate into a staging directory and compare the result with the original before replacing any files.
 
 ## Talk schema
 

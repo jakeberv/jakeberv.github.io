@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2025-09-17-Strauch_et_al_2025
 title: "Publication: Cetacean Mandibular Symphysis Diversity"
 date: 2025-03-01
 layout: archive

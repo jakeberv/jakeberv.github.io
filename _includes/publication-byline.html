@@ -1,0 +1,19 @@
+{%- assign paper = include.paper -%}
+{%- assign limit = paper.authors_display_limit | default: paper.authors.size -%}
+<p class="pub-entry__authors">
+  {%- for author in paper.authors limit:limit -%}
+    {%- assign family = author | split: "," | first -%}
+    <span class="pub-author">{% if family == "Berv" %}<strong>{{ author | escape_once }}</strong>{% else %}{{ author | escape_once }}{% endif %}{% if paper.student_authors contains author %}<sup class="pub-author-mark">†</sup>{% endif %}{% if paper.equal_contrib contains author %}<sup class="pub-author-mark">*</sup>{% endif %}{% if paper.corresponding_author contains author %}<sup class="pub-author-mark">‡</sup>{% endif %}</span>{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+  {%- if limit < paper.authors.size -%}, et al.{% for group in paper.organization_authors %}, {{ group | escape_once }}{% endfor %}{% endif %}
+</p>
+{% if paper.student_authors or paper.equal_contrib or paper.corresponding_author %}
+  <div class="pub-entry__contrib" role="note" aria-label="Author contribution notes">
+    {% if paper.student_authors %}<span>† Student advisee{% if paper.student_authors.size > 1 %}s{% endif %} · {{ paper.student_authors | join: "; " | escape_once }}</span>{% endif %}
+    {% if paper.equal_contrib %}<span>* {% if paper.shared_first %}Shared first authorship{% else %}Equal contribution{% endif %} · {{ paper.equal_contrib | join: "; " | escape_once }}</span>{% endif %}
+    {% if paper.corresponding_author %}<span>‡ Corresponding author{% if paper.corresponding_author.size > 1 %}s{% endif %} · {{ paper.corresponding_author | join: "; " | escape_once }}</span>{% endif %}
+  </div>
+{% endif %}
+{% if include.full and limit < paper.authors.size %}
+  <details><summary>Full author list</summary><p>{{ paper.authors | join: "; " | escape_once }}</p></details>
+{% endif %}

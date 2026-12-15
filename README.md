@@ -103,9 +103,11 @@ Phase 8 provides dependency-free, validation-first Python generators for future 
 
 Inputs may be UTF-8 CSV or TSV with headers in any order. Pipe-delimited fields represent publication tags, authors, student authors, method families, and method tags. Full schemas and exit-code behavior are documented in `markdown_generator/readme.md`.
 
-Run `npm run audit:publications` to compare public records with Crossref on demand. It reports suggested changes without editing files. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and how to review results.
+The read-only [Audit Publications workflow](.github/workflows/audit_publications.yaml) checks public records and external links on the first of each month at 13:23 UTC. In GitHub Actions, open **Audit Publications** to read the job summary or select **Run workflow** for an on-demand check. The audit runs independently of Pages.
 
-Publication inputs may include `slides_url` and `bibtex_url`; generated front matter uses the AcademicPages-compatible `slidesurl` and `bibtexurl` keys. Existing publication records remain unchanged, and the actions render only when those fields are populated.
+Run `npm run audit:publications` locally to compare records with Crossref and DataCite. Use `npm run --silent audit:publications -- --maintenance --summary` for the same report as GitHub Actions. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and detailed JSON.
+
+Publication lists and detail pages share annotated bylines and resource links. Jekyll generates the citation and a downloadable BibTeX entry from the same metadata. Imported slides_url and bibtex_url map to slidesurl and bibtexurl. Supplied BibTeX links override generation.
 
 The generator directory is development-only and excluded from `_site`, including its historical notebooks, spreadsheet, sample inputs, and BibTeX script. The artifact checks reject unexpected HTML routes and internal documentation.
 

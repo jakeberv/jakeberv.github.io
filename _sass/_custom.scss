@@ -3234,3 +3234,33 @@
     margin-top: 0;
   }
 }
+
+.pub-entry__contrib > span {
+  display: block;
+  margin-top: .2em;
+}
+
+.publication-detail {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  .pub-entry__authors { margin: .85rem 0 .3rem; }
+  .pub-entry__contrib, .publication-venue, details {
+    color: var(--site-text-muted);
+    font-size: .8rem;
+  }
+  .publication-venue { margin: .8rem 0; }
+  .publication-actions {
+    display: flex;
+    gap: .55rem 1rem;
+    flex-wrap: wrap;
+    border-block: 1px solid var(--site-border-subtle);
+    padding: .7rem 0;
+    font-size: .8rem;
+  }
+  .pub-action { text-underline-offset: .18em; }
+}
+.publication-citation {
+  user-select: all;
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+}

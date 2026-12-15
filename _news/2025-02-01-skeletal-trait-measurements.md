@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2025-05-28-Weeks_et_al_2025
 title: "Publication: Skeletal Trait Measurements for Bird Species"
 date: 2025-02-01
 layout: archive

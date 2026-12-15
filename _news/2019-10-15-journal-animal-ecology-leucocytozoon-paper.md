@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2019-09-30-Fecchio_et_al_2019
 title: "Publication: Leucocytozoon Diversity in Journal of Animal Ecology"
 date: 2019-10-15
 layout: archive

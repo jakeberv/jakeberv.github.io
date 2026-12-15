@@ -1,4 +1,10 @@
 ---
+related_publications:
+  - /publication/2014-09-16-Berv_Prum_2014
+  - /publication/2018-01-01-Berv_Field_2018
+  - /publication/2018-03-01-Clark_et_al_2018
+  - /publication/2021-05-18-Berv_et_al_2021
+  - /publication/2024-11-14-Rivero-Vega_et_al_2024
 title: "Phenotype"
 layout: single-portfolio
 excerpt: "<img src='/images/research/Haeckle-Demonema-header-web.jpg' alt='Haeckle-Demonema'>"
@@ -76,7 +82,7 @@ header:
 
   <div class="phenotype-split">
     <figure class="phenotype-figure phenotype-figure--panel">
-      <a href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_Prum_2014.pdf">
+      <a href="/files/pdf/papers/Berv_Prum_2014.pdf">
         <img src="/images/research/CircleTree-LOO-PR.png" alt="Phylogenetic distribution of sexual dichromatism across Neotropical Cotingas" />
       </a>
       <figcaption>Phylogenetic distribution of sexual dichromatism across Neotropical Cotingas.</figcaption>
@@ -84,7 +90,7 @@ header:
     <div class="phenotype-copy">
       <p>To test Darwin's (1871) hypothesis that stronger sexual selection under polygynous breeding systems promotes color dimorphism, we estimated and analyzed a new phylogenetic hypothesis for Neotropical Cotingas, a diverse clade of suboscine passerines known for elaborate plumage.</p>
       <p class="phenotype-actions">
-        <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_Prum_2014.pdf">Download Paper</a>
+        <a class="btn--research" href="/files/pdf/papers/Berv_Prum_2014.pdf">Download Paper</a>
       </p>
     </div>
   </div>
@@ -95,7 +101,7 @@ header:
 
   <div class="phenotype-split">
     <figure class="phenotype-figure phenotype-figure--panel">
-      <a href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Clark_et_al_2018.pdf">
+      <a href="/files/pdf/papers/Clark_et_al_2018.pdf">
         <img src="/images/research/bee-hummingbird.png" alt="Bee hummingbird feathers adapted for tonal sound production" />
       </a>
       <figcaption>"Bee" hummingbirds have highly modified feathers that produce tonal sounds when air passes over them at the right speed.</figcaption>
@@ -103,7 +109,7 @@ header:
     <div class="phenotype-copy">
       <p>Phenotypic traits with complex physical bases often have complex evolutionary histories. Males in the bee hummingbird clade court females with tail-feather sounds produced during display dives. In this study, I used stochastic-process models to rank alternative evolutionary scenarios.</p>
       <p class="phenotype-actions">
-        <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Clark_et_al_2018.pdf">Download Paper</a>
+        <a class="btn--research" href="/files/pdf/papers/Clark_et_al_2018.pdf">Download Paper</a>
       </p>
     </div>
   </div>
@@ -129,7 +135,7 @@ header:
       </ul>
       <p class="phenotype-actions">
         <a class="btn--research" href="https://doi.org/10.1016/j.ympev.2021.107205">Read in MPE</a>
-        <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_et_al_2021.pdf">Download Paper</a>
+        <a class="btn--research" href="/files/pdf/papers/Berv_et_al_2021.pdf">Download Paper</a>
       </p>
     </div>
   </div>
@@ -149,7 +155,7 @@ header:
   </ul>
 
   <figure class="phenotype-figure phenotype-figure--narrow">
-    <a href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_Field_2018.pdf">
+    <a href="/files/pdf/papers/Berv_Field_2018.pdf">
       <img src="/images/research/Berv_Field_2018_supp4.png" alt="Body-mass estimates from fossil allometries in Berv and Field 2018" />
     </a>
     <figcaption>Estimates of body mass from fossil allometries (Berv and Field 2018).</figcaption>
@@ -157,7 +163,7 @@ header:
 
   <p class="phenotype-actions">
     <a class="btn--research" href="https://doi.org/10.1093/sysbio/syx064">Read in Systematic Biology</a>
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_Field_2018.pdf">Download Paper</a>
+    <a class="btn--research" href="/files/pdf/papers/Berv_Field_2018.pdf">Download Paper</a>
   </p>
 
 </section>

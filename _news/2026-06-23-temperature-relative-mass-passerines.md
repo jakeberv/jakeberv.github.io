@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-06-23-Probst_et_al_2026
 title: "Publication: Temperature Predicts Relative Mass in Passerines"
 date: 2026-06-23
 layout: archive

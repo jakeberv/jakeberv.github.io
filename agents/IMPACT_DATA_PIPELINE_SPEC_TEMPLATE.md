@@ -152,3 +152,5 @@ Dataset links in `impact_dashboard.json` should remain site-absolute (`/data/imp
 ## Runbook notes
 - If upstream source formats change, update parser/normalization logic in `scripts/build-impact-dashboard-data.py` before regenerating outputs.
 - If scholar/map refresh jobs fail, preserve prior valid upstream input files and rerun generation once inputs are healthy.
+
+The publication registry also matches preprint_doi. A declared earlier DOI follows its canonical record’s eligibility and groups with it even after a title change. Preserve the original mention DOI. Recognize 10.1101, 10.64898 and 10.7287/peerj.preprints. as preprint prefixes. The input exports remain manually supplied.

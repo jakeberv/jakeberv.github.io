@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2024-08-02-Berv_et_al_2024
 title: "Genome and life-history evolution link bird diversification to the end-Cretaceous mass extinction"
 date: 2024-08-01
 layout: archive

@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2024-11-14-Rivero-Vega_et_al_2024
 title: "Publication: Phenotypic Evolution Patterns in Living Fossil Lineages"
 date: 2024-11-14
 layout: archive

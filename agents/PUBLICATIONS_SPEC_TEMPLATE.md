@@ -14,7 +14,6 @@ Your publications index page groups and renders items from the `publications` co
   - `title` (required)
   - `date` (required; also used for year grouping)
   - `doi` (optional but preferred; drives DOI text/link and Altmetric badge)
-  - `citation` (optional but widely used; currently rendered as HTML)
   - `link` (optional; used as fallback external link, and DOI fallback source when it is a `doi.org` URL)
   - `paperurl` (optional; PDF icon in list/card contexts, and compact `PDF` text link in single-page citation header contexts)
   - `free_access_url` (optional; free-to-read publisher or SharedIt link rendered separately from the PDF action)
@@ -24,7 +23,7 @@ Your publications index page groups and renders items from the `publications` co
   - `type`, `tags` (topic line, with duplicate `type` values removed from displayed tags)
   - `abstract` (optional; displayed in a collapsible `<details>` block)
 
-✅ **Compatibility rule:** keep existing fields (`citation`, `link`, `paperurl`, `code`, `github`) even if you add new structured fields.
+The list and detail view share the byline and action includes. Both read the original publication fields.
 
 ---
 
@@ -39,8 +38,7 @@ These should always be present for consistent site behavior:
 - `type` *(one of `article`, `preprint`, `chapter`, `software` or `thesis`)*
 - `authors` *(ordered list of names for public records)*
 
-Recommended (but historically used in many files):
-- `citation` *(string; HTML allowed)*
+Optional fields include editors, version, award, abstract_label and resource_labels.
 
 ---
 
@@ -53,15 +51,35 @@ Publication pages use `_includes/publication-metadata.html` to emit Highwire cit
 - `date` controls site release and sorting. Set `citation_date` to a quoted year or ISO date when the bibliographic date differs. Keep existing permalinks.
 - Jekyll normally omits the date prefix from Atom entry IDs. If another record shares the same filename suffix, set a unique, stable `slug` on the newer record while preserving its permalink.
 - Store the entire ordered byline, including consortium names. For very large collaborations, `authors_display_limit` sets the number of names shown before “et al.” on the list. It does not shorten citation metadata.
-- Journal articles can carry `volume`, `issue`, and either `first_page` and `last_page` or `article_number`. Store these as strings to retain letters and zeroes. Chapters can include `book_title`. A thesis uses `venue` as its institution.
+- Journal articles can carry `volume`, `issue`, and either `first_page` and `last_page` or `article_number`. Store these as strings to retain letters and zeroes. Chapters use `book_title`, `publisher` for the BibTeX entry and optional ordered `editors`. A thesis uses `venue` as its institution.
+- The [CSV and TSV generator](../markdown_generator/readme.md#migrating-a-citation-column) accepts these fields, `citation_date` and `version`. It splits editors on `|` and requires a book title for chapter imports. Both check and generate reject nonempty legacy `citation` cells before any output, including in overwrite mode. Transfer details to structured fields in a working copy and verify them against the original before removing the legacy text.
 - Use `link` for the record or publisher, `paperurl` for a PDF endpoint and `free_access_url` for an alternative reading link. Omit unavailable fields.
 - `_includes/publication-description.html` uses a curated description or excerpt, then a plain-text preview of the first 32 words of the abstract, then the title. Open Graph, Twitter and Pagefind share this fallback. `search_description` can override Pagefind separately.
 
 ### Optional Crossref audit
 
-Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. The command reads public DOI metadata and never writes to the collection. Builds do not call Crossref.
+Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. The command uses DataCite when Crossref returns a 404. Prefer structured family and given names for people and retain organization names. Compare venue and locators from the published container when present. Keep the repository publisher separate from the venue. All modes are read-only. The online audit runs independently of PR checks, builds and deployment.
 
-Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. Missing DOIs, works outside Crossref and discrepancies are review items. Request failures return a nonzero exit status.
+The monthly and manually dispatched **Audit Publications** workflow runs `npm run --silent audit:publications -- --maintenance --summary`. The job summary separates incomplete checks from suggested edits. Review possible publication matches, version and bibliographic changes, and potentially broken links before editing the site. No finding changes a record automatically.
+
+The summary counts restricted links without listing them. It omits missing DOIs for software and chapters, standalone news items, venue differences limited to an omitted subtitle, and differences between a site release date and an online date. An explicit full `citation_date` is compared with the registry date. Use the full JSON report to inspect these details.
+
+Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. When an issue date is recorded, compare the print date against that assignment. Missing DOIs and discrepancies are review items. Source validation errors and failures of the main metadata requests return a nonzero exit status.
+
+For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. A filtered summary omits collection-wide relationship issues. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, a `linkSummary` and a `reports` array. Single-DOI and standard JSON reports remain arrays.
+
+- Review missing relationships and corresponding author credits. An unmatched news item can be a standalone report.
+- Check registry preprint relations and inspect journal candidates for preprints. For non-software records without a DOI, check title candidates too. The search requires a matching first surname and substantial title overlap, so renamed papers may be missed. Verify before replacing a preprint or adding a DOI.
+- Review the current CRAN Task View version separately from the cited historical version.
+The maintenance command summarizes links and prints individual URLs only for potentially broken links. Resource findings are advisory.
+
+| Link status | Interpretation |
+| --- | --- |
+| `verified` | Local file checks passed, the destination responded successfully, or Crossref or DataCite confirmed the exact DOI. The `registryOnly` count is a subset of verified links. |
+| `restricted` | The server limited access or required a browser or download screen, and no matching DOI record independently verified that URL. |
+| `potentially-broken` | A file is missing or invalid, an HTTP 404 or 410 was returned even for a registered DOI, or an inconclusive external request still failed after one retry without registry confirmation. Inspect the destination manually. |
+
+Use `npm run --silent audit:publications -- --maintenance --json` to inspect each link’s direct `access`, attempt count, HTTP response, reason and registry evidence when available. A registry can verify only a DOI URL. Test PDF links separately for a PDF signature. Neither check establishes reuse rights.
 
 ### Offline checks
 
@@ -114,12 +132,13 @@ Review `proposed` fields against the published paper. The audit checks DOI and n
 - `authors` *(list of strings, in display order; no HTML)*  
 - Optional:
   - `student_authors` *(list of author strings; subset of `authors` to mark advisee/student contributors without HTML color tags)*
-  - `equal_contrib` *(list of author strings)*  
-  - `corresponding_author` *(string or list)*
+  - `equal_contrib` *(list of at least two author strings)*
+  - `corresponding_author` *(ordered list of names, including all confirmed contacts)*
+  - `shared_first` *(boolean, only for confirmed shared first authorship among the leading equal contributors)*
 
 Rendering note:
 - New list renderers can annotate `student_authors` with `†` and `equal_contrib` with `*`, while preserving `citation` fallback for legacy entries.
-- `student_authors` and `equal_contrib` entries should exactly match values in `authors` (including punctuation and any `*` marker) so annotations resolve correctly.
+- `student_authors` and `equal_contrib` entries should exactly match values in `authors` (including punctuation) so annotations resolve correctly.
 
 ### Abstract (structured)
 - `abstract` *(YAML block scalar; preferred so the publications list can show it)*
@@ -135,10 +154,9 @@ Rendering note:
 ---
 
 ## Backwards compatibility notes (important)
-### 1) Keep `citation` as-is
-Many existing pages use `citation` with HTML (e.g., bolding your name). Keep that working.
+### 1) One source for citation and display
 
-Later, you can migrate to structured citations, but don’t remove `citation` until templates stop depending on it.
+The annotated byline and the plain recommended citation serve different purposes. Render the byline with advisee, contribution and correspondence notes. Keep those annotations out of citations and exports. Shortened consortium bylines retain the group and a full author list. Derive BibTeX from the complete byline, including corporate authors. The permalink supplies the key. A supplied BibTeX URL takes precedence. The legacy citation column is accepted by the spreadsheet importer and is no longer required or copied to the body.
 
 ### 2) Keep `doi` + `link` compatibility for DOI/Altmetric and external-link rendering
 The current include resolves DOI in this order:
@@ -155,19 +173,17 @@ If DOI does not resolve but `link` exists, the list renders a generic external l
 ### 3) Keep `paperurl`, `code`, `github`
 Even if you add `pdf`, `repo`, etc., keep the legacy keys for existing templates.
 
-### 4) Prefer repository-mirrored PDFs for `paperurl`
-For consistency with current entries, prefer:
-- `paperurl: /files/pdf/papers/<FILE>.pdf`
+### 4) PDF availability
 
-This avoids brittle publisher/session URLs and keeps download buttons stable.
+Keep stable publisher links for published PDFs and preserve authorized local files. Review rights and version before adding a local copy.
 
 ### 5) Keep free-access links distinct from the PDF action
 - Use `free_access_url` for a publisher-provided free-to-read or SharedIt link.
 - `paperurl` remains the PDF-labelled action; when both fields are present, the renderer shows separate `PDF` and `Free access` links.
 
-### 6) Prefer compact link labels over raw long URL text in body citation prose
-- For body-level "Recommended citation" lines, prefer markdown links such as `[DOI](https://doi.org/...)` over bare URL text.
-- This improves mobile rendering stability and avoids horizontal overflow from long unbroken URL strings.
+### 6) Body content
+
+The layout prints the front matter abstract once. Use abstract_label for a summary and reserve the Markdown body for additional material.
 
 ---
 
@@ -200,8 +216,6 @@ free_access_url: ""                              # optional publisher/SharedIt f
 code: "URL_TO_CODE_OR_REPO"
 github: "URL_TO_GITHUB_REPO"
 
-# Existing citation string (HTML allowed; keep for compatibility)
-citation: "AUTHORS (YEAR). TITLE. <i>JOURNAL</i>. https://doi.org/DOI"
 
 # New structured fields (recommended)
 doi: "DOI_GOES_HERE"                             # bare DOI string
@@ -219,7 +233,7 @@ authors:
   - "LAST, F. M."
 student_authors: []                              # optional subset of authors to highlight as student advisees
 equal_contrib: []                                # optional
-corresponding_author: ""                         # optional
+corresponding_author: []                         # optional
 
 abstract: |
   Paste abstract here as plain text.
@@ -235,15 +249,7 @@ project_url: ""
 ```
 
 ### Body content (optional)
-You can keep the body minimal, or include a download button and a “recommended citation” section.
-
-Example body:
-
-```markdown
-Download paper here: URL_TO_PDF
-
-Recommended citation: AUTHORS (YEAR). TITLE. JOURNAL. [DOI](https://doi.org/DOI)
-```
+Leave empty when there is no extra commentary. Do not repeat the citation, resource actions or abstract.
 
 ---
 
@@ -262,3 +268,20 @@ paperurl: "/files/pdf/papers/FILE.pdf"
 citation: "..."
 ---
 ```
+
+
+### Authorship evidence
+
+Store unmarked names in published order. Contribution lists use exact matches and can overlap. The CSV and TSV importer accepts `shared_first` as a boolean. When true, `equal_contrib` must contain at least two leading authors in byline order. Use the paper’s byline and contact notes, and keep advisee designations curated by the site owner. The Prum and Hughes papers retain their existing shared-first labels. Berv & Field and Balakrishnan report equal contribution. Keep consortium names intact in `organization_authors` and retain the complete byline even when the index shortens it. An omitted role means unrecorded.
+
+### Resource actions and publication status
+
+Use the existing single fields for primary links. Use resource_labels to customize a primary label. Add further destinations to resources, an ordered list of objects with kind, label and an HTTPS url. Supported kinds are data, code, software, supplement, archive and link. Distinguish reused software or input data from outputs. Both views use the shared action include and the rendered contract rejects duplicate destinations.
+
+A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
+
+Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas and Weeks preprints remain accessible at their existing paths. Direct the main PDF action to the selected version and keep free-reading links separate.
+
+### Related work
+
+Store related_publications as a list of exact canonical publication permalinks on each referring news or research record. Both directions render from these references only when released. A publication can also specify software_id (a card anchor on /software/) and software_role. Use preprint_doi on a journal article or chapter for a verified earlier version. A chapter without a DOI keeps its published landing page as the primary link. Publication DOIs and their aliases must be unique. The built metadata check verifies reciprocal links. Links within authored prose may still cite a specific external edition.

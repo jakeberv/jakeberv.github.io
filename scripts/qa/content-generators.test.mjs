@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const publicationsScript = path.join(repoRoot, "markdown_generator/publications.py");
@@ -18,7 +19,16 @@ const publicationHeaders = [
   "pub_date",
   "title",
   "venue",
-  "citation",
+  "citation_date",
+  "volume",
+  "issue",
+  "first_page",
+  "last_page",
+  "article_number",
+  "book_title",
+  "publisher",
+  "editors",
+  "version",
   "url_slug",
   "type",
   "tags",
@@ -36,6 +46,8 @@ const publicationHeaders = [
   "github",
   "featured",
   "student_authors",
+  "equal_contrib",
+  "shared_first",
   "category",
 ];
 
@@ -43,7 +55,10 @@ const validPublication = {
   pub_date: "2026-07-10",
   title: "Birds, trees & a \"quoted\" result",
   venue: "Journal of Tests",
-  citation: "Doe, J. & Berv, J. S. (2026). <i>A test</i>.",
+  citation_date: "2027",
+  volume: "18",
+  issue: "01",
+  article_number: "e100",
   url_slug: "Doe_Berv_2026",
   type: "article",
   tags: "birds|phylogenomics|macroevolution",
@@ -61,6 +76,8 @@ const validPublication = {
   github: "https://github.com/example/repository",
   featured: "true",
   student_authors: "Doe, J.",
+  equal_contrib: "Doe, J.|Berv, J. S.",
+  shared_first: "true",
   category: "peer-reviewed",
 };
 
@@ -110,8 +127,12 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   const tsv = path.join(temp, "publications.tsv");
   const csvOutput = path.join(temp, "csv-output");
   const tsvOutput = path.join(temp, "tsv-output");
-  writeTable(csv, publicationHeaders, [validPublication], { bom: true });
-  writeTable(tsv, [...publicationHeaders].reverse(), [validPublication]);
+  const chapter = {
+    ...validPublication, type: "chapter", url_slug: "Chapter", article_number: "", shared_first: "false",
+    first_page: "01", last_page: "19", book_title: "Birds", publisher: "Bird Press", editors: "A, J.|B, K.",
+  };
+  writeTable(csv, publicationHeaders, [validPublication, chapter], { bom: true });
+  writeTable(tsv, [...publicationHeaders].reverse(), [validPublication, chapter]);
 
   const csvResult = runGenerator(publicationsScript, ["generate", csv, "--output-dir", csvOutput]);
   const tsvResult = runGenerator(publicationsScript, ["generate", tsv, "--output-dir", tsvOutput]);
@@ -122,6 +143,18 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   const csvMarkdown = fs.readFileSync(path.join(csvOutput, filename), "utf8");
   const tsvMarkdown = fs.readFileSync(path.join(tsvOutput, filename), "utf8");
   assert.equal(csvMarkdown, tsvMarkdown);
+  const article = parse(csvMarkdown.split("---")[1]);
+  assert.equal(article.shared_first, true);
+  assert.deepEqual(article.equal_contrib, article.authors);
+  for (const field of ["citation_date", "volume", "issue", "article_number"]) {
+    assert.equal(article[field], validPublication[field]);
+  }
+  const book = parse(fs.readFileSync(path.join(tsvOutput, "2026-07-10-Chapter.md"), "utf8").split("---")[1]);
+  assert.equal(book.book_title, chapter.book_title);
+  assert.equal(book.publisher, chapter.publisher);
+  assert.equal(book.shared_first, false);
+  assert.deepEqual(book.editors, chapter.editors.split("|"));
+  assert.deepEqual([book.first_page, book.last_page], [chapter.first_page, chapter.last_page]);
   assert.match(csvMarkdown, /^---\ntitle: "Birds, trees & a \\"quoted\\" result"$/m);
   assert.match(csvMarkdown, /^collection: publications$/m);
   assert.match(csvMarkdown, /^permalink: \/publication\/2026-07-10-Doe_Berv_2026$/m);
@@ -161,13 +194,10 @@ test("publication free-access links remain distinct from PDF links", () => {
   );
   const single = fs.readFileSync(path.join(repoRoot, "_layouts/single.html"), "utf8");
 
-  assert.ok(archive.includes("{% if post.free_access_url %}"));
-  assert.ok(archive.includes('href="{{ post.free_access_url }}"'));
-  assert.ok(archive.includes('title="Free access"'));
-  assert.ok(archive.includes('<span class="sr-only">Free access</span>'));
-  assert.ok(single.includes("page.free_access_url"));
-  assert.ok(single.includes('href="{{ page.free_access_url }}"'));
-  assert.ok(single.includes("<u>Free access</u>"));
+  const actions = fs.readFileSync(path.join(repoRoot, "_data/publication_actions.yml"), "utf8");
+  assert.match(actions, /field: paperurl, label: PDF/);
+  assert.match(actions, /field: free_access_url, label: Free access/);
+  for (const template of [single, archive]) assert.match(template, /include publication-actions.html/);
 });
 
 test("publication taxonomies expose the new reusable topic and method tags", () => {
@@ -220,7 +250,6 @@ test("publication defaults are explicit when optional columns are omitted", (t) 
       "pub_date",
       "title",
       "venue",
-      "citation",
       "url_slug",
       "type",
       "tags",
@@ -238,6 +267,14 @@ test("publication defaults are explicit when optional columns are omitted", (t) 
   const markdown = fs.readFileSync(path.join(output, "2026-07-10-Doe_Berv_2026.md"), "utf8");
   assert.match(markdown, /^category: "manuscripts"$/m);
   assert.match(markdown, /^featured: false$/m);
+
+  writeTable(input, [...requiredHeaders, "citation"], [
+    { ...validPublication, citation: "Doe (2027). Journal of Tests 18(1), e100." },
+  ]);
+  const legacy = runGenerator(publicationsScript, ["generate", input, "--output-dir", output, "--overwrite"]);
+  assert.equal(legacy.status, 2);
+  assert.match(legacy.stderr, /row 2:.*citation.*citation_date/);
+  assert.equal(fs.readFileSync(path.join(output, "2026-07-10-Doe_Berv_2026.md"), "utf8"), markdown);
 });
 
 test("CRLF input is normalized to deterministic LF output", (t) => {

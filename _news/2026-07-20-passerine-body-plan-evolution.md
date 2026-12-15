@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-07-20-Berv_et_al_2026
 title: "Publication: Passerine Body Plan Evolution in Time and Space"
 date: 2026-07-20
 layout: archive

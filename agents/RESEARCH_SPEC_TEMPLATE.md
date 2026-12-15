@@ -59,3 +59,5 @@ Details, links, and optional media embeds.
 - `order_number` does not duplicate another `_research` item.
 - `excerpt` image path resolves.
 - Entry appears in expected position on `/research/`.
+
+Each research item may curate related_publications by canonical permalink. The portfolio layout and publication detail layout generate reciprocal links without changing the narrative. For a software card, use its anchor ID in the software-publications include and reference it from a publication with software_id and software_role.

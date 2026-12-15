@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2018-01-01-Berv_Field_2018
 title: "Publication: Avian Lilliput Effect in Systematic Biology"
 date: 2018-01-15
 layout: archive

@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2021-05-18-Berv_et_al_2021
 title: "Publication: Genomic Phylogeography of the White-crowned Manakin"
 date: 2021-02-05
 layout: archive

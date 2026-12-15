@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2021-03-08-vanEls_et_al_2021
 title: "Publication: Neotropical Savanna Bird Diversification"
 date: 2021-01-25
 layout: archive

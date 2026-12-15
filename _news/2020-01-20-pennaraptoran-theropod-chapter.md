@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2020-08-21-field_et_al_2020
 title: "Publication: Timing the Extant Avian Radiation"
 date: 2020-01-20
 layout: archive

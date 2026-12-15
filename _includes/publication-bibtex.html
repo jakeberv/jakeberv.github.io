@@ -1,0 +1,28 @@
+{%- assign p = include.paper -%}
+{%- assign key = p.url | split: "/" | last -%}
+{%- assign year = p.date | date: "%Y" -%}
+{%- assign year = p.citation_date | default: year | slice: 0, 4 -%}
+{%- case p.type -%}
+  {%- when "article" -%}{% assign entry = "article" %}
+  {%- when "chapter" -%}{% assign entry = "incollection" %}
+  {%- when "thesis" -%}{% assign entry = "phdthesis" %}
+  {%- else -%}{% assign entry = "misc" %}
+{%- endcase -%}
+@{{ entry }}{pub-{{ key }},
+  author = {{ '{' }}{% for author in p.authors %}{% if p.organization_authors contains author %}{{ '{' }}{{ author }}}{% else %}{{ author }}{% endif %}{% unless forloop.last %} and {% endunless %}{% endfor %}},
+  title = {{ "{" }}{{ "{" }}{{ p.title | strip_html | replace: "_", "\_" }}}},
+  year = {{ '{' }}{{ year }}},
+{% if entry == "article" %}  journal = {{ '{' }}{{ p.venue }}},
+{% elsif entry == "phdthesis" %}  school = {{ '{' }}{{ p.venue }}},
+{% elsif entry == "incollection" %}  booktitle = {{ '{' }}{{ p.book_title }}},
+{% if p.publisher %}  publisher = {{ '{' }}{{ p.publisher }}},
+{% endif %}  series = {{ '{' }}{{ p.venue }}},
+{% if p.editors %}  editor = {{ '{' }}{{ p.editors | join: " and " }}},
+{% endif %}{% else %}  howpublished = {{ '{' }}{{ p.venue }}{% if p.type == "preprint" %} preprint{% endif %}{% if p.version %}, version {{ p.version }}{% endif %}},
+{% endif %}{% if p.volume %}  volume = {{ '{' }}{{ p.volume }}},
+{% endif %}{% if p.issue %}  number = {{ '{' }}{{ p.issue }}},
+{% endif %}{% if p.first_page %}  pages = {{ '{' }}{{ p.first_page }}--{{ p.last_page }}},
+{% elsif p.article_number %}  eid = {{ '{' }}{{ p.article_number }}},
+{% endif %}{% if p.doi %}  doi = {{ '{' }}{{ p.doi }}},
+{% endif %}  url = {{ '{' }}{% if p.link %}{{ p.link }}{% else %}{{ p.url | absolute_url }}{% endif %}}
+}

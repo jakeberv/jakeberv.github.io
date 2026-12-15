@@ -1,0 +1,16 @@
+{% assign stories = site.news | where_exp: "item", "item.date <= site.time" | where_exp: "item", "item.related_publications contains page.url" | sort: "date" | reverse %}
+{% assign projects = site.research | where_exp: "item", "item.related_publications contains page.url" %}
+{% if stories.size > 0 or projects.size > 0 or page.software_id %}
+  <aside class="publication-relations" data-pagefind-ignore>
+    <h2>Related work</h2>
+    <ul>
+      {% if page.software_id %}<li>Software · <a href="{{ '/software/' | relative_url }}#{{ page.software_id }}">{{ page.software_id | escape_once }}</a></li>{% endif %}
+      {% for project in projects %}
+        <li>Research · <a href="{{ project.url | relative_url }}">{{ project.title | escape_once }}</a></li>
+      {% endfor %}
+      {% for story in stories %}
+        <li>{{ story.date | date: "%b %-d, %Y" }} · <a href="{{ story.url | relative_url }}">{{ story.title | strip_html | escape_once }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+{% endif %}

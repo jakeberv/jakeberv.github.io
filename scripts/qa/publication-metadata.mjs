@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { open, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicationLinks, publicationTargets } from "../publication-links.mjs";
 import { parse } from "yaml";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
 
@@ -18,12 +19,20 @@ export function validateSource(p) {
   assert.ok(Object.hasOwn(workTypes, p.type), "unexpected publication type");
   assert.ok(Array.isArray(p.authors) && p.authors.length, "missing authors");
   for (const author of p.authors) {
-    assert.ok(typeof author === "string" && clean(author) && !/^et al\.?$/i.test(clean(author)),
+    assert.ok(typeof author === "string" && author.trim() && !/[*<>†‡]/.test(author) && !/^et al\.?$/i.test(clean(author)),
       "authors must contain complete names, not placeholders");
   }
-  for (const key of ["organization_authors", "student_authors", "equal_contrib"]) {
+  for (const key of ["organization_authors", "student_authors", "equal_contrib", "corresponding_author"]) {
     if (p[key] === undefined) continue;
-    assert.ok(Array.isArray(p[key]) && p[key].every(a => p.authors.includes(a)), key + " must match authors");
+    assert.ok(Array.isArray(p[key]) && new Set(p[key]).size === p[key].length && p[key].every(a => p.authors.includes(a)), key + " must match authors");
+  }
+  if (p.equal_contrib?.length) assert.ok(p.equal_contrib.length >= 2, "equal contribution requires a group");
+  if (p.shared_first !== undefined) {
+    assert.equal(typeof p.shared_first, "boolean");
+    if (p.shared_first) {
+      assert.ok(p.equal_contrib?.length >= 2, "shared first authorship needs equal contributors");
+      assert.deepEqual(p.equal_contrib, p.authors.slice(0, p.equal_contrib.length), "shared first authors must lead the byline");
+    }
   }
   if (p.authors_display_limit !== undefined) {
     assert.ok(Number.isInteger(p.authors_display_limit) && p.authors_display_limit > 0, "invalid authors_display_limit");
@@ -42,6 +51,19 @@ export function validateSource(p) {
   if (p.doi && p.link && doiHost.test(new URL(p.link).hostname)) {
     assert.equal(decodeURIComponent(new URL(p.link).pathname.slice(1)).toLowerCase(),
       p.doi.toLowerCase(), "link must match DOI");
+  }
+  if (p.accepted_venue) {
+    assert.equal(p.type, "preprint", "remove in-press status when recording the published version");
+    assert.match(p.status_source || "", /^https:\/\//, "in-press status requires a source");
+  }
+  if (p.issue_date) assert.match(p.issue_date, /^\d{4}-(0[1-9]|1[0-2])$/);
+  if (p.resources !== undefined) {
+    assert.ok(Array.isArray(p.resources), "expected a resource list");
+    for (const { kind, label, url } of p.resources) {
+      assert.ok(["data", "code", "software", "supplement", "archive", "link"].includes(kind), "invalid resource kind");
+      assert.ok(label?.trim(), "missing resource label");
+      assert.equal(new URL(url).protocol, "https:", "use HTTPS for external resources");
+    }
   }
   if (p.paperurl !== undefined) {
     const pdf = new URL(p.paperurl, "https://local.invalid/");
@@ -117,25 +139,65 @@ export function validatePage(p, html, base) {
   }
 }
 
+function validateDisplay(p, html, card) {
+  assert.ok(card, "missing publication card");
+  assert.equal(html.match(/class="publication-citation"/g)?.length, 1, "expected one citation");
+  assert.equal(html.match(/Recommended citation/gi)?.length, 1, "duplicate citation in body");
+  const byline = html.match(/<div class="publication-detail">([\s\S]*?)<nav/)[1];
+  for (const role of ["student_authors", "equal_contrib", "corresponding_author"]) {
+    for (const name of p[role] || []) assert.ok(decode(byline).includes(name), "missing credit for " + name);
+  }
+  const actions = html.match(/<nav class="publication-actions"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const targets = [...actions.matchAll(/href="([^"]+)"/g)].map(match => decode(match[1]));
+  assert.equal(new Set(targets).size, targets.length, "duplicate resource link");
+  for (const url of publicationTargets(p)) {
+    assert.ok(targets.includes(url), "missing resource " + url);
+    assert.equal(card.split('href="' + url + '"').length - 1, 1, "expected one card link to " + url);
+  }
+  if (!p.bibtexurl && !p.bibtex_url) {
+    const bib = targets.find(url => url.startsWith("data:application/x-bibtex"));
+    assert.ok(bib && card.includes(bib), "missing BibTeX download");
+    const entry = decodeURIComponent(bib.slice(bib.indexOf(",") + 1));
+    assert.ok(entry.includes("year = {" + (p.citation_date || p.date).slice(0, 4) + "}"));
+    assert.equal(entry.match(/  author = \{(.+)\},/)[1].split(" and ").length, p.authors.length);
+  }
+}
+
+export async function validateLocalPdf(directory, url) {
+  const file = await open(path.join(directory, new URL(url, "https://local.invalid").pathname), "r");
+  try {
+    const { buffer } = await file.read(Buffer.alloc(5));
+    assert.equal(buffer.toString(), "%PDF-", "invalid local PDF");
+  } finally {
+    await file.close();
+  }
+}
+
 export async function validateBuiltPublications({ siteDirectory = path.join(root, "_site") } = {}) {
   const config = parse(await readFile(path.join(root, "_config.yml"), "utf8"));
   const base = config.url + (config.baseurl || "");
-  const entries = collectionEntries(root, "_publications", process.env.SITE_DATE || siteDate());
+  const date = process.env.SITE_DATE || siteDate();
+  const entries = collectionEntries(root, "_publications", date);
+  const { issues, links } = publicationLinks(root, date, entries);
+  assert.deepEqual(issues, [], "publication relationships");
+  const index = decode(await readFile(path.join(siteDirectory, "publications/index.html"), "utf8"));
+  const cards = index.match(/<article class="pub-entry[\s\S]*?<\/article>/g) || [];
   let count = 0;
   for (const { metadata, eligible, route, source } of entries) {
     if (!eligible) continue;
     try {
       validateSource(metadata);
-      validatePage(metadata, await readFile(path.join(siteDirectory, route), "utf8"), base);
-      if (metadata.paperurl?.startsWith("/")) {
-        const file = await open(path.join(siteDirectory, new URL(metadata.paperurl, base).pathname), "r");
-        try {
-          const { buffer } = await file.read(Buffer.alloc(5));
-          assert.equal(buffer.toString(), "%PDF-", "invalid local PDF");
-        } finally {
-          await file.close();
-        }
+      const html = await readFile(path.join(siteDirectory, route), "utf8");
+      validatePage(metadata, html, base);
+      const card = cards.find(item => item.includes('href="' + base + metadata.permalink + '"') ||
+        item.includes('href="' + metadata.permalink + '"'));
+      validateDisplay(metadata, html, card);
+      for (const url of links.get(metadata.permalink)) {
+        const referrer = await readFile(path.join(siteDirectory, url.split("#")[0], "index.html"), "utf8");
+        assert.ok(html.includes('href="' + url + '"') && referrer.includes('href="' + metadata.permalink + '"'),
+          "missing reciprocal link with " + url);
       }
+      if (metadata.paperurl?.startsWith("/")) await validateLocalPdf(siteDirectory, metadata.paperurl);
       count++;
     } catch (error) {
       throw new Error(source + ": " + error.message, { cause: error });
