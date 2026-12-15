@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareRecord } from "../audit-publications.mjs";
+import { compareRecord, linkStatus } from "../audit-publications.mjs";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
 import { validatePage, validateSource } from "./publication-metadata.mjs";
 
@@ -37,6 +37,14 @@ test("source checks reject truncated bylines, invalid overrides and conflicting 
     { paperurl: "https://example.org/articles/birds" },
   ]) assert.throws(() => validateSource({ ...paper, ...change }));
   validateSource({ ...paper, paperurl: "https://example.org/doi/pdf/10.1234/abc" });
+});
+
+test("registry evidence can verify a blocked DOI while a missing destination still needs review", () => {
+  assert.equal(linkStatus("restricted", "Crossref"), "verified");
+  assert.equal(linkStatus("inconclusive", "DataCite"), "verified");
+  assert.equal(linkStatus("missing", "Crossref"), "potentially-broken");
+  assert.equal(linkStatus("restricted"), "restricted");
+  assert.equal(linkStatus("inconclusive"), "potentially-broken");
 });
 
 test("Crossref proposals are gated by DOI and title, and preserve online and issue dates", () => {

@@ -57,16 +57,28 @@ Publication pages use `_includes/publication-metadata.html` to emit Highwire cit
 
 ### Optional Crossref audit
 
-Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. This local command uses DataCite when Crossref returns a 404. No audit runs during a build, deployment or scheduled workflow. Neither mode edits files.
+Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. The command uses DataCite when Crossref returns a 404. All modes are read-only. The online audit runs independently of PR checks, builds and deployment.
+
+The monthly and manually dispatched **Audit Publications** workflow runs `npm run --silent audit:publications -- --maintenance --summary`. The job summary separates incomplete checks from suggested edits. Review possible publication matches, version and bibliographic changes, and potentially broken links before editing the site. No finding changes a record automatically.
+
+The summary counts restricted links without listing them. It omits missing DOIs for software and chapters, standalone news items, venue differences limited to an omitted subtitle, and differences between a site release date and an online date. An explicit full `citation_date` is compared with the registry date. Use the full JSON report to inspect these details.
 
 Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. When an issue date is recorded, compare the print date against that assignment. Missing DOIs and discrepancies are review items. Source validation errors and failures of the main metadata requests return a nonzero exit status.
 
-For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, and a `reports` array. Single-DOI and standard JSON reports remain arrays.
+For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, a `linkSummary` and a `reports` array. Single-DOI and standard JSON reports remain arrays.
 
 - Review missing relationships and corresponding author credits. An unmatched news item can be a standalone report.
 - Check registry preprint relations and inspect journal candidates for preprints. For non-software records without a DOI, check title candidates too. The search requires a matching first surname and substantial title overlap, so renamed papers may be missed. Verify before replacing a preprint or adding a DOI.
 - Review the current CRAN Task View version separately from the cited historical version.
-- The detailed JSON includes archive titles and years from DataCite and local PDF signature checks. HTTP 404 and 410 responses and absent files are reported as `missing`. Timeouts, access challenges and missing PDF signatures are `unverified`. Resource warnings are advisory. Reachability alone cannot verify licensing, availability of every file or scientific relevance.
+The maintenance command summarizes links and prints individual URLs only for potentially broken links. Resource findings are advisory.
+
+| Link status | Interpretation |
+| --- | --- |
+| `verified` | Local file checks passed, the destination responded successfully, or Crossref or DataCite confirmed the exact DOI. The `registryOnly` count is a subset of verified links. |
+| `restricted` | The server limited access or required a browser or download screen, and no matching DOI record independently verified that URL. |
+| `potentially-broken` | A file is missing or invalid, an HTTP 404 or 410 was returned even for a registered DOI, or an inconclusive external request still failed after one retry without registry confirmation. Inspect the destination manually. |
+
+Use `npm run --silent audit:publications -- --maintenance --json` to inspect each link’s direct `access`, attempt count, HTTP response, reason and registry evidence when available. A registry can verify only a DOI URL. Test PDF links separately for a PDF signature. Neither check establishes reuse rights.
 
 ### Offline checks
 

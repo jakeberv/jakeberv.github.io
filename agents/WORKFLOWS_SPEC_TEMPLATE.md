@@ -89,3 +89,11 @@ Workflow files may only be modified when explicitly requested by the user.
 - In Pages builds, generate impact data before the Jekyll exclusion overlay. After Jekyll, apply committed Tranco ranks to the current eligible mentions in `_site` using `--snapshot-dir`. Missing or invalid inputs fail the build before upload.
 - Production runs share a concurrency group without interrupting an active deployment. New revisions may cancel obsolete PR builds. The version file ships in the validated artifact and never requires a repository commit.
 - After rollout, check the first successful refresh, confirm a matching daily check skips the build, and compare the published version with the expected digest. Roll back by reverting the deployment change and dispatching the prior workflow on `master`.
+
+## Monthly publication maintenance
+
+- `audit_publications.yaml` runs **Audit Publications** at 13:23 UTC on the first day of each month and on manual dispatch. The scheduled run uses the default branch. The manual run uses the selected ref. Use a dedicated concurrency group and a 30-minute timeout.
+- Use Node 24, `npm ci --ignore-scripts`, read-only contents permission and checkout without persisted credentials. No secrets, writes, Pages permissions or deployment triggers are needed.
+- Run the same read-only maintenance audit available locally. Send its Markdown report to the job summary. Routine access restrictions are counted. List possible journal publications, metadata changes and suspect links for review. Keep the detailed JSON option available locally.
+- Findings are advisory. A validation or primary registry failure marks this audit incomplete and fails only this workflow. Inspect the job summary and rerun manually after service recovery. Disabling the workflow leaves local auditing and Pages unchanged.
+- Before rollout, lint the workflow, check that its only triggers are the schedule and manual dispatch, and preview the summary against successful and incomplete reports. After merging, use a manual run to verify the hosted job.
