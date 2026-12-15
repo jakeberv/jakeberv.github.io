@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-24T04:06:03.398Z",
+  "generated_at": "2026-12-15T03:39:18.592Z",
   "source": "_news geo front matter",
-  "entry_count": 170,
+  "entry_count": 173,
   "entries": [
     {
       "id": "2005-06-15-yale-school-of-medicine-molecular-neuroscience-internship",
@@ -4363,6 +4363,84 @@
         }
       ],
       "excerpt": "Using more than 170,000 skeletal measurements across 2,057 passerine species, the study links rare bursts of body-plan innovation with climatic instability and present-day latitudinal patterns."
+    },
+    {
+      "id": "2026-10-01-atlantic-forest-climate-genomics",
+      "title": "Publication: Climate and Genomic Variation in the Brazilian Atlantic Forest",
+      "url": "/news/2026-10-01-atlantic-forest-climate-genomics/",
+      "date": "2026-10-01",
+      "year": 2026,
+      "scope": "event",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "region_m49": "021",
+          "weight": 1
+        }
+      ],
+      "localities": [
+        {
+          "name": "Ann Arbor, Michigan",
+          "country_code": "US",
+          "lat": 42.2808,
+          "lon": -83.743,
+          "weight": 1
+        }
+      ],
+      "excerpt": "Across 27 plant and animal taxa, range size and climatic specialization were poor predictors of how much genetic variation tracked climate."
+    },
+    {
+      "id": "2026-11-01-international-ornithological-congress-keynote",
+      "title": "Invited Keynote at the International Ornithological Congress",
+      "url": "/news/2026-11-01-international-ornithological-congress-keynote/",
+      "date": "2026-11-01",
+      "year": 2026,
+      "scope": "event",
+      "countries": [
+        {
+          "code": "MX",
+          "name": "Mexico",
+          "region_m49": "013",
+          "weight": 1
+        }
+      ],
+      "localities": [
+        {
+          "name": "Merida, Yucatan",
+          "country_code": "MX",
+          "lat": 20.9674,
+          "lon": -89.5926,
+          "weight": 1
+        }
+      ],
+      "excerpt": "The keynote invitation recognized ongoing work on large-scale patterns in avian macroevolution."
+    },
+    {
+      "id": "2026-12-01-bifrost-methods-in-ecology-and-evolution",
+      "title": "Publication: bifrost in Methods in Ecology and Evolution",
+      "url": "/news/2026-12-01-bifrost-methods-in-ecology-and-evolution/",
+      "date": "2026-12-01",
+      "year": 2026,
+      "scope": "event",
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "region_m49": "021",
+          "weight": 1
+        }
+      ],
+      "localities": [
+        {
+          "name": "Ann Arbor, Michigan",
+          "country_code": "US",
+          "lat": 42.2808,
+          "lon": -83.743,
+          "weight": 1
+        }
+      ],
+      "excerpt": "Using fossil fish jaws, the team shows how the bifrost R package can pinpoint where the rate of shape evolution changed on a family tree."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-07-11",
+  "as_of": "2026-12-15",
   "source": "_news geo front matter",
-  "event_count": 61,
+  "event_count": 62,
   "entries": [
     {
       "id": "2007-06-15-yachana-technical-high-school-conservation-outreach",
@@ -1289,6 +1289,29 @@
         }
       ],
       "excerpt": "The session focused on molecular-systematic methods for integrating evolutionary history across deep time."
+    },
+    {
+      "id": "2026-11-01-international-ornithological-congress-keynote",
+      "title": "Invited Keynote at the International Ornithological Congress",
+      "url": "/news/2026-11-01-international-ornithological-congress-keynote/",
+      "date": "2026-11-01",
+      "year": 2026,
+      "scope": "event",
+      "speaking_tags": [
+        "keynote",
+        "conference_talk",
+        "invited_talk"
+      ],
+      "localities": [
+        {
+          "name": "Merida, Yucatan",
+          "country_code": "MX",
+          "lat": 20.9674,
+          "lon": -89.5926,
+          "weight": 1
+        }
+      ],
+      "excerpt": "The keynote invitation recognized ongoing work on large-scale patterns in avian macroevolution."
     }
   ]
 }
