@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
 import { siteRoutes, siteDate, buildOverlay } from "../site-routes.mjs";
-import { fingerprint, needsBuild } from "../deployment-state.mjs";
+import { fingerprint, needsBuild, verifyDeployment } from "../deployment-state.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(path.join(tmpdir(), "site-routes-"));
@@ -146,4 +146,26 @@ test("historical paths follow their destination's release date and never enter s
   }
   write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: /news/2026-01-01-early/\n---\n");
   assert.throws(() => siteRoutes(root, "2026-04-30"), /duplicate expected HTML route/);
+});
+
+test("live probes require the deployed version and sample only released URLs", async t => {
+  const { root } = fixture(t);
+  const paths = [];
+  const get = async url => {
+    const { pathname } = new URL(url);
+    paths.push(pathname);
+    return new Response(pathname === "/deployment-version.txt" ? "expected" : "ok");
+  };
+  await assert.rejects(verifyDeployment("stale", root, "2026-04-30", get), /deployed revision/);
+  assert.deepEqual(paths, ["/deployment-version.txt"]);
+  await verifyDeployment("expected", root, "2026-04-30", get);
+  assert.ok(paths.includes("/news/2026-01-01-early/"));
+  assert.ok(!paths.includes("/publication/old_ID"));
+  assert.ok(!paths.includes("/news/2026-05-01-new/"));
+  await verifyDeployment("expected", root, "2026-05-01", get);
+  assert.ok(paths.includes("/publication/old_ID"));
+  assert.ok(paths.includes("/news/2026-05-01-new/"));
+  assert.ok(!paths.includes("/news/2025-01-01-draft/"));
+  const broken = url => url.endsWith("/tags/") ? new Response("", { status: 404 }) : get(url);
+  await assert.rejects(verifyDeployment("expected", root, "2026-05-01", broken), /tags.*HTTP 404/);
 });

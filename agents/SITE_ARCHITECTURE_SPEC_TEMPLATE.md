@@ -190,6 +190,7 @@ The custom 404 page links directly to the homepage, research, publications, topi
 - Run `npm run check:site-artifact` after a production build with the same `SITE_DATE`. The CLI passes eligible records and their aliases and topics from `scripts/site-routes.mjs` to `scripts/qa/validate-site-links.py`. The six palette builds use the inventory check separately.
 - Check local HTML links and fragments offline, including directory indexes and extensionless publications. Allow the browser’s special `#top` target and leave the separately deployed `/bifrost/` documentation to live checks.
 - Validate sitemap targets, canonical URLs, redirect destinations, bidirectional publication topic links, Atom discovery, stable IDs shared across feeds and the latest eligible records. Test release boundaries without hard-coded page totals.
+- `scripts/deployment-state.mjs --verify` is an optional post-deployment check. Set `GITHUB_SHA` to the deployed commit in its checkout. Verify the route fingerprint before probing public URLs, including up to two current entries per collection. Leave this network check outside the build.
 - Collection item lint checks:
 - Data freshness checks:
 - Known risks:

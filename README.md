@@ -131,6 +131,7 @@ The shared browser bundle follows the AcademicPages v0.9 asset model with local 
 - `npm run watch:js` rebuilds when the three shared JavaScript sources change.
 - `npm run check:themes` verifies the palette, token, markup, and runtime contract.
 - `npm run check:talkmap` verifies deterministic talk-map generation and its page-scoped runtime.
+- After deployment, run `GITHUB_SHA="$(git rev-parse HEAD)" node scripts/deployment-state.mjs --verify` from the deployed checkout. This optional network check verifies the live version, core pages, feeds, sitemap, bifrost documentation and recent releases.
 - `npm run test:themes` builds all six palettes and requires the same source-derived routes and artifact boundary.
 - `npm test` runs the asset, content-generator, theme, executable browser-state, and Docker-independent container-contract tests plus bundle verification.
 
