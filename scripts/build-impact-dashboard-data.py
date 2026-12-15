@@ -20,16 +20,15 @@ import csv
 import difflib
 import io
 import json
-import os
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
-from zoneinfo import ZoneInfo
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 from urllib.parse import unquote, urlparse
 
 
@@ -256,36 +255,6 @@ def strip_url_tracking(url: str) -> str:
     return f"{p.scheme}://{p.netloc}{p.path}".rstrip("/")
 
 
-def parse_front_matter(md_path: Path) -> Dict[str, str]:
-    text = md_path.read_text(encoding="utf-8", errors="replace")
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return {}
-
-    fm_lines: List[str] = []
-    for line in lines[1:]:
-        if line.strip() == "---":
-            break
-        fm_lines.append(line)
-
-    data: Dict[str, str] = {}
-    for line in fm_lines:
-        if not line or line.startswith("  - ") or line.startswith("-"):
-            continue
-        m = re.match(r"^([A-Za-z0-9_]+)\s*:\s*(.*)$", line)
-        if not m:
-            continue
-        key, value = m.group(1), m.group(2)
-        value = value.strip()
-        if value.startswith("'") and value.endswith("'"):
-            value = value[1:-1]
-        elif value.startswith('"') and value.endswith('"'):
-            value = value[1:-1]
-        data[key] = value
-
-    return data
-
-
 @dataclass
 class Publication:
     pub_id: str
@@ -369,33 +338,70 @@ def cluster_story_key(row: Dict) -> str:
     return f"{domain}|{row.get('external_id', '')}"
 
 
-def load_publications(publications_dir: Path) -> Tuple[List[Publication], Dict[str, Publication], Dict[str, Publication]]:
-    pubs: List[Publication] = []
-    pub_by_id: Dict[str, Publication] = {}
-    doi_index: Dict[str, Publication] = {}
+@dataclass
+class PublicationRegistry:
+    eligible: List[Publication]
+    withheld: List[Publication]
+    by_doi: Dict[str, Publication]
+    withheld_dois: Set[str]
+    withheld_titles: Set[str]
 
-    as_of = os.environ.get("SITE_DATE") or datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
-    for md in sorted(publications_dir.glob("*.md")):
-        fm = parse_front_matter(md)
-        if not fm:
-            continue
+    def excludes(self, doi: str, title: str) -> bool:
+        # An exact DOI distinguishes versions that share a title. Unknown
+        # DOIs (e.g. a preprint alias) fall back to the canonical title key.
+        if doi in self.by_doi:
+            return False
+        if doi in self.withheld_dois:
+            return True
+        key = normalize_text(title)
+        if key in self.withheld_titles:
+            return True
 
+        # Try the complete title first. A year may belong to the paper, or
+        # follow a notice label as in "Study–CORRIGENDUM (2026)."
+        candidates = [key]
+        year = re.search(r"\(\d{4}\)\W*\Z", title)
+        if year:
+            candidates.append(normalize_text(title[:year.start()]))
+        for candidate in candidates:
+            base = re.sub(
+                r"^(?:peer review report for|(?:correction|corrigendum|erratum)(?: to)?) "
+                r"| (?:correction|corrigendum|erratum)$",
+                "", candidate,
+            )
+            if base == candidate:
+                continue  # Never remove a year alone from an ordinary title.
+            if base in self.withheld_titles:
+                return True
+            if candidate.startswith("peer review report for "):
+                base = re.sub(r" version \d+ peer review .*$", "", base)
+                if base in self.withheld_titles:
+                    return True
+        return False
+
+
+def load_publications(repo_root: Path) -> PublicationRegistry:
+    reader = Path(__file__).with_name("site-routes.mjs")
+    result = subprocess.run(
+        ["node", str(reader), "--publications", str(repo_root)],
+        check=True, stdout=subprocess.PIPE, encoding="utf-8",
+    )
+    registry = PublicationRegistry([], [], {}, set(), set())
+    for entry in json.loads(result.stdout):
+        fm = entry["metadata"]
         title = clean_free_text(fm.get("title", ""))
         doi = normalize_doi(fm.get("doi", "") or fm.get("link", ""))
-        permalink = clean_free_text(fm.get("permalink", ""))
-        date = clean_free_text(fm.get("date", ""))
-        if date > as_of or fm.get("published", "").lower() == "false":
-            continue
+        title_norm = normalize_text(title)
+        permalink = fm["permalink"]
+        date = fm["date"]
         year = year_from_text(date)
         venue = clean_free_text(fm.get("venue", ""))
         pub_type = clean_free_text(fm.get("type", ""))
-
-        pub_id = permalink.strip("/").replace("/", "__") if permalink else md.stem
-
+        pub_id = permalink.strip("/").replace("/", "__")
         pub = Publication(
             pub_id=pub_id,
             title=title,
-            title_norm=normalize_text(title),
+            title_norm=title_norm,
             doi=doi,
             permalink=permalink,
             date=date,
@@ -404,12 +410,19 @@ def load_publications(publications_dir: Path) -> Tuple[List[Publication], Dict[s
             pub_type=pub_type,
         )
 
-        pubs.append(pub)
-        pub_by_id[pub_id] = pub
-        if doi and doi not in doi_index:
-            doi_index[doi] = pub
+        if entry["eligible"]:
+            registry.eligible.append(pub)
+            if doi:
+                registry.by_doi.setdefault(doi, pub)
+        else:
+            registry.withheld.append(pub)
+            if doi:
+                registry.withheld_dois.add(doi)
+            if title_norm:
+                registry.withheld_titles.add(title_norm)
 
-    return pubs, pub_by_id, doi_index
+    registry.withheld_titles.difference_update(p.title_norm for p in registry.eligible)
+    return registry
 
 
 def load_scholar(scholar_json: Path) -> Dict:
@@ -419,17 +432,19 @@ def load_scholar(scholar_json: Path) -> Dict:
         return json.load(f)
 
 
-def match_scholar_to_publications(scholar: Dict, pubs: List[Publication]) -> Tuple[Dict[str, Dict], List[Dict], List[Dict]]:
+def match_scholar_to_publications(
+    scholar: Dict, registry: PublicationRegistry,
+) -> Tuple[Dict[str, Dict], List[Dict], List[Dict]]:
     pub_matches: Dict[str, Dict] = {}
     unmatched: List[Dict] = []
     ignored_non_research: List[Dict] = []
 
+    # Use the same fuzzy candidates as before a paper was withheld. A close
+    # Scholar title must not become unmatched or move to a different paper.
+    pubs = registry.eligible + registry.withheld
     pubs_by_title = defaultdict(list)
-    pubs_by_doi: Dict[str, Publication] = {}
-    for p in pubs:
+    for p in registry.eligible:
         pubs_by_title[p.title_norm].append(p)
-        if p.doi and p.doi not in pubs_by_doi:
-            pubs_by_doi[p.doi] = p
 
     for item in scholar.get("publications", []) or []:
         s_title = canonicalize_scholar_title(item.get("title", ""))
@@ -437,20 +452,9 @@ def match_scholar_to_publications(scholar: Dict, pubs: List[Publication]) -> Tup
         s_year = year_from_text(str(item.get("year", "")))
         s_url = clean_free_text(item.get("url", ""))
         s_doi = normalize_doi(item.get("doi", "")) or extract_doi_from_text(s_url)
-        s_citations = int(item.get("citations", 0) or 0)
-
-        if s_citations <= 1 and any(p.search(s_title_norm) for p in NON_RESEARCH_TITLE_PATTERNS):
-            ignored_non_research.append(
-                {
-                    "title": s_title,
-                    "year": item.get("year", ""),
-                    "citations": s_citations,
-                    "venue": clean_free_text(item.get("venue", "")),
-                    "url": s_url,
-                    "reason": "non_research_output",
-                }
-            )
+        if registry.excludes(s_doi, s_title):
             continue
+        s_citations = int(item.get("citations", 0) or 0)
 
         candidates = pubs_by_title.get(s_title_norm, [])
 
@@ -458,8 +462,8 @@ def match_scholar_to_publications(scholar: Dict, pubs: List[Publication]) -> Tup
         confidence = 0.0
         match_method = ""
 
-        if s_doi and s_doi in pubs_by_doi:
-            chosen = pubs_by_doi[s_doi]
+        if s_doi and s_doi in registry.by_doi:
+            chosen = registry.by_doi[s_doi]
             confidence = 1.0
             match_method = "exact_doi"
 
@@ -530,6 +534,22 @@ def match_scholar_to_publications(scholar: Dict, pubs: List[Publication]) -> Tup
                     confidence = round(best_seq, 3)
                     match_method = "fuzzy_seq_title"
 
+        if chosen and chosen in registry.withheld:
+            continue
+
+        if s_citations <= 1 and any(p.search(s_title_norm) for p in NON_RESEARCH_TITLE_PATTERNS):
+            ignored_non_research.append(
+                {
+                    "title": s_title,
+                    "year": item.get("year", ""),
+                    "citations": s_citations,
+                    "venue": clean_free_text(item.get("venue", "")),
+                    "url": s_url,
+                    "reason": "non_research_output",
+                }
+            )
+            continue
+
         record = {
             "title": s_title,
             "year": item.get("year", ""),
@@ -584,7 +604,9 @@ def load_map_data(path: Path) -> List[Dict]:
         return json.load(f)
 
 
-def load_altmetric(altmetric_dir: Path, doi_to_pub: Dict[str, Publication]) -> Tuple[List[Dict], Dict[str, Dict], List[Dict]]:
+def load_altmetric(
+    altmetric_dir: Path, registry: PublicationRegistry,
+) -> Tuple[List[Dict], Dict[str, Dict], List[Dict]]:
     mentions: List[Dict] = []
     per_file_summary: Dict[str, Dict] = {}
     unmatched_by_doi: List[Dict] = []
@@ -598,9 +620,16 @@ def load_altmetric(altmetric_dir: Path, doi_to_pub: Dict[str, Publication]) -> T
         sample = rows[0]
         doi = normalize_doi(sample.get("DOI", ""))
         title = clean_free_text(sample.get("Research Output Title", ""))
+        # Each export represents one research output. Never attribute a mixed
+        # file to its first row, which could bypass the publication filter.
+        if any(normalize_doi(row.get("DOI", "")) != doi or
+               clean_free_text(row.get("Research Output Title", "")) != title for row in rows):
+            raise ValueError(f"{csv_path.name}: expected one research output per Altmetric CSV")
+        if registry.excludes(doi, title):
+            continue
         attention_score = int(float(sample.get("Altmetric Attention Score") or 0))
 
-        matched_pub = doi_to_pub.get(doi)
+        matched_pub = registry.by_doi.get(doi)
         pub_id = matched_pub.pub_id if matched_pub else ""
 
         if not matched_pub:
@@ -1537,11 +1566,13 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             print(f"- {p}", file=sys.stderr)
         return 1
 
-    pubs, pub_by_id, doi_to_pub = load_publications(publications_dir)
+    registry = load_publications(repo_root)
+    pubs = registry.eligible
+    pub_by_id = {pub.pub_id: pub for pub in pubs}
     scholar = load_scholar(scholar_json)
-    scholar_matches, scholar_unmatched, scholar_ignored_non_research = match_scholar_to_publications(scholar, pubs)
+    scholar_matches, scholar_unmatched, scholar_ignored_non_research = match_scholar_to_publications(scholar, registry)
     map_data = load_map_data(map_json)
-    mentions, per_file_summary, altmetric_unmatched = load_altmetric(altmetric_dir, doi_to_pub)
+    mentions, per_file_summary, altmetric_unmatched = load_altmetric(altmetric_dir, registry)
 
     canonical_records, pub_to_canonical, doi_to_canonical = build_canonical_publications(pubs, per_file_summary)
     canonical_by_id = {r.canonical_id: r for r in canonical_records}

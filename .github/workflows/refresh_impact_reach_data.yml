@@ -59,11 +59,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Generate eligible news mentions for this refresh
+        run: |
+          npm ci --ignore-scripts
+          python3 scripts/build-impact-dashboard-data.py --out-dir "$RUNNER_TEMP/impact"
+
       - name: Refresh impact reach datasets
         run: |
           set -euo pipefail
           ARGS=(
             --repo-root "$GITHUB_WORKSPACE"
+            --input-json "$RUNNER_TEMP/impact/exports/news_mentions_clean.json"
+            --input-csv "$RUNNER_TEMP/impact/exports/news_mentions_clean.csv"
             --out-dir "$GITHUB_WORKSPACE/data/impact/reach"
             --historical-granularity "$HISTORICAL_GRANULARITY"
             --historical-window-days "$HISTORICAL_WINDOW_DAYS"

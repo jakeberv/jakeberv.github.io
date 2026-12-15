@@ -21,6 +21,7 @@ This template documents how `/impact/` dashboard data is generated and maintaine
 
 ## Build-time generator
 - Script: `scripts/build-impact-dashboard-data.py`
+- Install Node 24 dependencies with `npm ci` first. The builder reads the YAML registry through `scripts/site-routes.mjs`. Follow [publication eligibility](IMPACT_DASHBOARD_PIPELINE_SPEC.md#publication-eligibility) for matching and exclusion rules.
 - Default invocation:
   - `python3 scripts/build-impact-dashboard-data.py --repo-root "$ROOT_DIR" --out-dir "$ROOT_DIR/data/impact"`
 - Reach refresh script (API-backed; run on controlled schedule/manual trigger):
@@ -118,7 +119,7 @@ Dataset links in `impact_dashboard.json` should remain site-absolute (`/data/imp
 ### Deploy-time generation
 - Workflow file: `.github/workflows/deploy_site.yml`
 - Required behavior: run `scripts/build-impact-dashboard-data.py` before `jekyll build`.
-- Required behavior: verify committed reach datasets exist before `jekyll build`.
+- Verify committed reach files before Jekyll. Use the filtered mentions to select raw CSVs for the Pages overlay and rebuild reach outputs in `_site` with `--snapshot-dir` after Jekyll.
 
 ### Local preview generation
 - Script: `scripts/local_preview.command`
@@ -128,7 +129,7 @@ Dataset links in `impact_dashboard.json` should remain site-absolute (`/data/imp
 
 ### Reach refresh generation
 - Workflow file: `.github/workflows/refresh_impact_reach_data.yml`
-- Required behavior: run `scripts/build-impact-reach-data.py` on schedule and manual trigger.
+- On scheduled and manual runs, generate fresh dashboard exports in a temporary directory and pass the eligible news mentions to `scripts/build-impact-reach-data.py`.
 - Required behavior: apply conservative lookup controls (`--historical-window-days`, `--historical-max-date-lookups`, `--historical-date-api-delay-ms`).
 - Required behavior: commit only `data/impact/reach/*` outputs when they changed.
 

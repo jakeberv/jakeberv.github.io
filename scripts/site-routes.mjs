@@ -5,6 +5,13 @@ import { parse, stringify } from "yaml";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
+const searchTypes = new Set(["News", "Publications", "Research", "Software", "Talks", "Teaching", "Pages"]);
+
+function validateType(type, source) {
+  if (!searchTypes.has(type)) throw new Error(source + ": unsupported search type " + type);
+  return type;
+}
+
 function readConfig(directory) {
   return parse(readFileSync(path.join(directory, "_config.yml"), "utf8"));
 }
@@ -40,7 +47,7 @@ export function collectionEntries(directory, collection, asOf) {
       file, source, route, date, raw, metadata, url,
       eligible: metadata.published !== false && date <= asOf,
       searchable: metadata.search !== false,
-      type: news ? "News" : "Publications",
+      type: validateType(metadata.search_type ?? (news ? "News" : "Publications"), source),
     };
   });
 }
@@ -64,7 +71,7 @@ export function siteRoutes(directory = root, asOf = process.env.SITE_DATE || sit
     if (line !== type + " " + route) throw new Error("invalid search manifest entry: " + line);
     if (!reserved.has(route)) throw new Error("unknown search route: " + line);
     if (types.has(route)) throw new Error("duplicate search route: " + route);
-    types.set(route, type);
+    types.set(route, validateType(type, route));
   }
   const excluded = [];
   for (const collection of ["_news", "_publications"]) {
@@ -83,14 +90,32 @@ export function siteRoutes(directory = root, asOf = process.env.SITE_DATE || sit
 
 // Jekyll 3 suppresses future output files but can still expose documents in
 // Liquid collections and Atom feeds. Exclude them before Jekyll reads them.
-export function buildOverlay(directory, asOf) {
+export function buildOverlay(directory, asOf, mentionsPath) {
   const { excluded } = siteRoutes(directory, asOf);
+  // Jekyll copies raw CSVs as static files. Only publish sources present
+  // in the freshly filtered export when a publication is withheld.
+  if (excluded.some(file => file.startsWith("_publications/"))) {
+    const raw = "data/altmetric/raw";
+    if (mentionsPath) {
+      const mentions = JSON.parse(readFileSync(mentionsPath, "utf8"));
+      const allowed = new Set(mentions.map(row => row.source_file));
+      for (const file of readdirSync(path.join(directory, raw))) {
+        if (!allowed.has(file)) excluded.push(raw + "/" + file);
+      }
+    } else {
+      excluded.push(raw);
+    }
+  }
   return stringify({ exclude: [...readConfig(directory).exclude, ...excluded] });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const asOf = process.env.SITE_DATE || siteDate();
   if (process.argv[2] === "--date") console.log(day(asOf, "Build date"));
-  else if (process.argv[2] === "--config") process.stdout.write(buildOverlay(root, asOf));
-  else throw new Error("Expected --date or --config");
+  else if (process.argv[2] === "--config") process.stdout.write(buildOverlay(root, asOf, process.argv[3]));
+  else if (process.argv[2] === "--publications") {
+    // The impact builder needs withheld identities as well as public records.
+    const entries = collectionEntries(process.argv[3] || root, "_publications", asOf);
+    process.stdout.write(JSON.stringify(entries.map(({ metadata, eligible }) => ({ metadata, eligible }))));
+  } else throw new Error("Expected --date, --config or --publications");
 }

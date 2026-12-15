@@ -284,7 +284,11 @@ DATE_CONFIG_BASE="$(mktemp "${TMPDIR:-/tmp}/site-dates.XXXXXX")"
 DATE_CONFIG="${DATE_CONFIG_BASE}.yml"
 mv "$DATE_CONFIG_BASE" "$DATE_CONFIG"
 TEMP_CONFIGS+=("$DATE_CONFIG")
-node scripts/site-routes.mjs --config > "$DATE_CONFIG"
+if [[ "$SKIP_DATA" -eq 0 ]]; then
+  node scripts/site-routes.mjs --config data/impact/exports/mentions_all_clean.json > "$DATE_CONFIG"
+else
+  node scripts/site-routes.mjs --config > "$DATE_CONFIG"
+fi
 CONFIG_FILES="$CONFIG_FILES,$DATE_CONFIG"
 
 if [[ -n "$THEME" ]]; then
@@ -326,6 +330,10 @@ else
     echo "Incremental build failed. Retrying full rebuild ..."
     "${BUILD_CMD[@]}"
   fi
+fi
+
+if [[ "$SKIP_DATA" -eq 0 ]]; then
+  python3 scripts/build-impact-reach-data.py --snapshot-dir data/impact/reach --out-dir _site/data/impact/reach
 fi
 
 if [[ "$WITH_SEARCH" -eq 0 ]]; then
