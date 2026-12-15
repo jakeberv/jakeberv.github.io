@@ -145,3 +145,71 @@ test("the site validator preserves Scholar workflow source while excluding it fr
     /tracked Scholar source is missing: fetch_scholar_metrics\.py/,
   );
 });
+
+test("production discovery follows release dates, aliases and topic metadata", async (t) => {
+  const site = await mkdtemp(path.join(os.tmpdir(), "discovery-"));
+  t.after(() => rm(site, { recursive: true, force: true }));
+  const origin = "https://example.org";
+  const paper = {
+    collection: "publications", url: "/publication/paper", route: "publication/paper.html",
+    aliases: ["publication/old.html"], date: "2026-10-01", eligible: true, tags: ["climate"],
+  };
+  const news = {
+    collection: "news", url: "/news/keynote/", route: "news/keynote/index.html",
+    aliases: [], date: "2026-11-01", eligible: false, tags: [],
+  };
+  const validate = () => contract.validateSiteLinks(site, origin, [paper, news]);
+  async function put(name, body) {
+    const file = path.join(site, name);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, body);
+  }
+  const canonical = url => '<link rel="canonical" href="' + origin + url + '">';
+  const anchor = url => '<a href="' + url + '">Go</a>';
+  const feeds = ["/feed.xml", "/feed/news.xml", "/feed/publications.xml"];
+  await put("index.html", feeds.map(url =>
+    '<link rel="alternate" type="application/atom+xml" href="' + url + '">' + anchor(url),
+  ).join("") + anchor("/bifrost/docs/") + anchor("#top"));
+  await put("tags/index.html", canonical("/tags/") + anchor("#climate") +
+    '<section aria-labelledby="climate"><h2 id="climate">Climate</h2>' + anchor(paper.url) + "</section>");
+  await put(paper.route, canonical(paper.url) + anchor("/tags/#climate"));
+  await put(paper.aliases[0], canonical(paper.url) + anchor(paper.url) +
+    '<meta http-equiv="refresh" content="0; url=' + paper.url + '">');
+
+  async function sitemap(...urls) {
+    await put("sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      ["/tags/", ...urls].map(url => "<url><loc>" + origin + url + "</loc></url>").join("") + "</urlset>");
+  }
+  async function feed(file, ...items) {
+    await put(file.slice(1), '<feed xmlns="http://www.w3.org/2005/Atom"><id>' + origin + file + "</id>" +
+      items.map(({ url }) => '<entry><id>' + origin + url + '</id><link rel="alternate" href="' +
+        origin + url + '"/></entry>').join("") + "</feed>");
+  }
+  await sitemap(paper.url);
+  await feed(feeds[0], paper);
+  await feed(feeds[1]);
+  await feed(feeds[2], paper);
+  assert.match(validate(), /Verified 2 sitemap/);
+
+  await sitemap(news.url, paper.url);
+  await feed(feeds[0], news, paper);
+  await feed(feeds[1], news);
+  assert.throws(validate, /sitemap eligibility mismatch.*\n.*ineligible entry/);
+  news.eligible = true;
+  await put(news.route, canonical(news.url));
+  assert.match(validate(), /Verified 3 sitemap/);
+
+  await feed(feeds[0], news, news);
+  assert.throws(validate, /duplicate or inconsistent entry ID/);
+  await feed(feeds[0], news, paper);
+  await sitemap(news.url, paper.url, paper.url, "/publication/old");
+  assert.throws(validate, /duplicate sitemap URL.*\n.*noncanonical or excluded sitemap URL/);
+  await sitemap(news.url, paper.url);
+  await put(news.route, canonical(news.url) + anchor("/tags/#typo") + anchor("/missing/"));
+  assert.throws(validate, /missing fragment.*\n.*missing target/);
+  await put(news.route, canonical(news.url) + '<meta name="robots" content="noindex">');
+  assert.throws(validate, /noncanonical or excluded sitemap URL/);
+  await put(news.route, canonical(news.url));
+  await put(paper.aliases[0], canonical(news.url));
+  assert.throws(validate, /incorrect redirect/);
+});

@@ -127,7 +127,7 @@ The shared browser bundle follows the AcademicPages v0.9 asset model with local 
 - `npm run check:scientific` verifies the opt-in MathJax, Mermaid, and Plotly runtime contract.
 - `npm run check:search` verifies the Pagefind dependency, indexing markers, metadata, exclusions, modal, theme, preview, and workflow contracts.
 - `npm run check:search:built` verifies the generated index against the expected pages, types, and document count.
-- `npm run check:site-artifact` verifies the exact route manifest and rejects repository-only sources from `_site`.
+- `npm run check:site-artifact` checks production routes and rejects repository-only sources from `_site`. It also uses Python 3’s standard library to check local links, fragments, topic membership, redirects, the sitemap and all three Atom feeds against the same release date. No network access is needed.
 - `npm run watch:js` rebuilds when the three shared JavaScript sources change.
 - `npm run check:themes` verifies the palette, token, markup, and runtime contract.
 - `npm run check:talkmap` verifies deterministic talk-map generation and its page-scoped runtime.
