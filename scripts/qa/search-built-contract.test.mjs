@@ -3,15 +3,7 @@ import test from "node:test";
 
 const contract = await import("./search-built-contract.mjs");
 
-const expectedTypeCounts = {
-  News: 174,
-  Publications: 28,
-  Research: 5,
-  Software: 1,
-  Talks: 2,
-  Teaching: 1,
-  Pages: 4,
-};
+const expectedTypeCounts = { News: 2, Publications: 1, Pages: 1 };
 
 function page(type, title = "Example") {
   return `<!doctype html><html><head>
@@ -34,7 +26,7 @@ test("the built-search validator accepts exact routes and content types", () => 
   }
 
   const result = contract.validateSearchPages({ pages, expectedRoutes, expectedTypeCounts });
-  assert.equal(result.pages, 215);
+  assert.equal(result.pages, 4);
   assert.deepEqual(result.typeCounts, expectedTypeCounts);
 });
 
@@ -65,6 +57,18 @@ test("the built-search validator rejects route, marker, metadata, and type drift
   );
 });
 
+test("swapped search types fail even when the totals match", () => {
+  assert.throws(
+    () => contract.validateSearchPages({
+      pages: new Map([["a.html", page("News")], ["b.html", page("Publications")]]),
+      expectedRoutes: ["a.html", "b.html"],
+      types: new Map([["a.html", "Publications"], ["b.html", "News"]]),
+      expectedTypeCounts: { News: 1, Publications: 1 },
+    }),
+    /search type for a.html: expected Publications, found News/,
+  );
+});
+
 test("the Pagefind bundle inventory requires component assets and forbids playground output", () => {
   const valid = [
     "pagefind/pagefind.js",
@@ -78,30 +82,31 @@ test("the Pagefind bundle inventory requires component assets and forbids playgr
   ];
   const entrySource = JSON.stringify({
     version: "1.5.2",
-    languages: { en: { page_count: 215 } },
+    languages: { en: { page_count: 4 } },
   });
-  assert.equal(contract.validatePagefindInventory(valid, { entrySource }).files, valid.length);
+  assert.equal(contract.validatePagefindInventory(valid, { entrySource, expectedPages: 4 }).files, valid.length);
   assert.throws(
     () => contract.validatePagefindInventory(
       valid.filter((file) => !file.endsWith("component-ui.css")),
-      { entrySource },
+      { entrySource, expectedPages: 4 },
     ),
     /missing Pagefind component stylesheet/,
   );
   assert.throws(
     () => contract.validatePagefindInventory(
       [...valid, "pagefind/playground/index.html"],
-      { entrySource },
+      { entrySource, expectedPages: 4 },
     ),
     /Pagefind playground must not be deployed/,
   );
   assert.throws(
     () => contract.validatePagefindInventory(valid, {
+      expectedPages: 4,
       entrySource: JSON.stringify({
         version: "1.5.2",
-        languages: { en: { page_count: 208 } },
+        languages: { en: { page_count: 3 } },
       }),
     }),
-    /Pagefind indexed-page count: expected 215, found 208/,
+    /Pagefind indexed-page count: expected 4, found 3/,
   );
 });

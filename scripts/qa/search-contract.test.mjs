@@ -1,3 +1,4 @@
+import { siteRoutes } from "../site-routes.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -32,25 +33,11 @@ async function source(relativePath) {
   return readFile(path.join(repositoryRoot, relativePath), "utf8");
 }
 
-function routes(sourceText) {
-  return sourceText.trim().split(/\r?\n/).filter(Boolean);
-}
-
-test("the search manifest contains the intended 215-document subset", async () => {
-  const [siteManifestSource, searchManifestSource] = await Promise.all([
-    source("scripts/qa/expected-html-routes.txt"),
-    source("scripts/qa/expected-search-routes.txt"),
-  ]);
-  const siteRoutes = routes(siteManifestSource);
-  const searchRoutes = routes(searchManifestSource);
-
-  assert.equal(siteRoutes.length, 226);
-  assert.equal(searchRoutes.length, 215);
-  assert.equal(new Set(searchRoutes).size, 215, "search routes must be unique");
-  assert.deepEqual(
-    siteRoutes.filter((route) => !searchRoutes.includes(route)),
-    [...excludedRoutes],
-  );
+test("the search contract excludes only intentional opt-outs", () => {
+  const { html, search, types } = siteRoutes();
+  assert.equal(new Set(search).size, search.length);
+  assert.deepEqual(new Set(types.values()), allowedTypes);
+  assert.deepEqual(html.filter(route => !types.has(route) && !/^(news|publication)\//.test(route)), [...excludedRoutes]);
 });
 
 test("Pagefind is exactly pinned and npm exposes every search contract", async () => {

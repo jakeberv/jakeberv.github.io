@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "fs";
-import path from "path";
+import { collectionEntries, siteDate } from "../site-routes.mjs";
 
 const PUBLICATIONS_DIR = "_publications";
 const PUBLICATION_TAXONOMY_PATH = "_data/publication_tags.yml";
@@ -10,44 +10,6 @@ const EXPECTED_STATS_PATH = "_data/publications_interdisciplinarity_stats.json";
 
 const WRITE_MODE = process.argv.includes("--write");
 const JSON_MODE = process.argv.includes("--json");
-
-function parseFrontMatter(raw) {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?/);
-  return match ? match[1] : null;
-}
-
-function cleanYamlScalar(value) {
-  return value.trim().replace(/^["']|["']$/g, "").trim();
-}
-
-function extractList(frontMatter, key) {
-  const inlineRe = new RegExp(`^${key}:\\s*\\[(.*)\\]\\s*$`, "m");
-  const inline = frontMatter.match(inlineRe);
-  if (inline) {
-    return inline[1]
-      .split(",")
-      .map((item) => cleanYamlScalar(item))
-      .filter(Boolean);
-  }
-
-  const lines = frontMatter.split("\n");
-  const start = lines.findIndex((line) => new RegExp(`^${key}:\\s*$`).test(line));
-  if (start === -1) return null;
-
-  const values = [];
-  for (let i = start + 1; i < lines.length; i += 1) {
-    const line = lines[i];
-    if (/^[A-Za-z0-9_-]+:\s*/.test(line)) break;
-    const match = line.match(/^\s*-\s*(.+)\s*$/);
-    if (match) {
-      values.push(cleanYamlScalar(match[1]));
-      continue;
-    }
-    if (line.trim() === "") continue;
-    break;
-  }
-  return values;
-}
 
 function dedupe(values) {
   return [...new Set((values || []).filter(Boolean))];
@@ -147,17 +109,12 @@ function computeBraidStats() {
     throw new Error("Taxonomy parse failed: expected non-empty publication tag groups and method tag families.");
   }
 
-  const files = fs.readdirSync(PUBLICATIONS_DIR).filter((name) => name.endsWith(".md")).sort();
+  const entries = collectionEntries(process.cwd(), PUBLICATIONS_DIR, process.env.SITE_DATE || siteDate());
   const normalized = [];
 
-  for (const file of files) {
-    const fullPath = path.join(PUBLICATIONS_DIR, file);
-    const raw = fs.readFileSync(fullPath, "utf8");
-    const frontMatter = parseFrontMatter(raw);
-    if (!frontMatter) continue;
-
-    const publicationTags = extractList(frontMatter, "tags");
-    const methodTags = extractList(frontMatter, "method_tags");
+  for (const { eligible, metadata } of entries) {
+    if (!eligible) continue;
+    const { tags: publicationTags, method_tags: methodTags } = metadata;
     if (!publicationTags || !methodTags) continue;
 
     const pubGroups = dedupe(publicationTags.map((slug) => tagToGroup.get(slug)).filter(Boolean));

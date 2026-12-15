@@ -2,20 +2,11 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { parseRouteManifest, validateSiteArtifact } from "./site-artifact-contract.mjs";
+import { siteRoutes } from "../site-routes.mjs";
+import { validateSiteArtifact } from "./site-artifact-contract.mjs";
 
 const modulePath = fileURLToPath(import.meta.url);
 const repositoryRoot = path.resolve(path.dirname(modulePath), "../..");
-
-export const EXPECTED_SEARCH_TYPE_COUNTS = Object.freeze({
-  News: 174,
-  Publications: 28,
-  Research: 5,
-  Software: 1,
-  Talks: 2,
-  Teaching: 1,
-  Pages: 4,
-});
 
 function contractError(violations) {
   return new Error(`Built search contract failed:\n${violations.map((item) => `- ${item}`).join("\n")}`);
@@ -45,7 +36,8 @@ function pagefindMeta(source, key) {
 export function validateSearchPages({
   pages,
   expectedRoutes,
-  expectedTypeCounts = EXPECTED_SEARCH_TYPE_COUNTS,
+  expectedTypeCounts,
+  types,
 }) {
   const violations = [];
   const expected = new Set(expectedRoutes);
@@ -82,6 +74,9 @@ export function validateSearchPages({
       violations.push(`unsupported search type "${type}": ${route}`);
       continue;
     }
+    if (types && types.get(route) !== type) {
+      violations.push(`search type for ${route}: expected ${types.get(route)}, found ${type}`);
+    }
     typeCounts[type] += 1;
   }
 
@@ -98,7 +93,7 @@ export function validateSearchPages({
   return { pages: searchable.size, typeCounts };
 }
 
-export function validatePagefindInventory(files, { entrySource } = {}) {
+export function validatePagefindInventory(files, { entrySource, expectedPages } = {}) {
   const normalized = [...new Set(files.map((file) => file.split(path.sep).join("/")))].sort();
   const violations = [];
   const requiredExact = new Map([
@@ -136,8 +131,8 @@ export function validatePagefindInventory(files, { entrySource } = {}) {
     if (entry.version !== "1.5.2") violations.push(`Pagefind bundle version: expected 1.5.2, found ${entry.version}`);
     const indexedPages = Object.values(entry.languages || {})
       .reduce((total, language) => total + Number(language?.page_count || 0), 0);
-    if (indexedPages !== 215) {
-      violations.push(`Pagefind indexed-page count: expected 215, found ${indexedPages}`);
+    if (indexedPages !== expectedPages) {
+      violations.push(`Pagefind indexed-page count: expected ${expectedPages}, found ${indexedPages}`);
     }
   }
 
@@ -159,24 +154,27 @@ async function collectFiles(directory, root = directory) {
 
 export async function validateBuiltSearch({
   siteDirectory = path.join(repositoryRoot, "_site"),
-  searchManifestPath = path.join(repositoryRoot, "scripts/qa/expected-search-routes.txt"),
 } = {}) {
-  const [files, manifestSource, artifact] = await Promise.all([
+  const routes = siteRoutes();
+  const [files, artifact] = await Promise.all([
     collectFiles(siteDirectory),
-    readFile(searchManifestPath, "utf8"),
-    validateSiteArtifact({ repositoryRoot, siteDirectory }),
+    validateSiteArtifact({ repositoryRoot, siteDirectory, expectedRoutes: routes.html }),
   ]);
   const pages = new Map();
   for (const file of files.filter((candidate) => candidate.endsWith(".html"))) {
     pages.set(file, await readFile(path.join(siteDirectory, file), "utf8"));
   }
 
+  const expectedTypeCounts = {};
+  for (const type of routes.types.values()) expectedTypeCounts[type] = (expectedTypeCounts[type] ?? 0) + 1;
   const search = validateSearchPages({
     pages,
-    expectedRoutes: parseRouteManifest(manifestSource),
+    expectedRoutes: routes.search,
+    types: routes.types,
+    expectedTypeCounts,
   });
   const entrySource = await readFile(path.join(siteDirectory, "pagefind/pagefind-entry.json"), "utf8");
-  const bundle = validatePagefindInventory(files, { entrySource });
+  const bundle = validatePagefindInventory(files, { entrySource, expectedPages: routes.search.length });
   return { artifactRoutes: artifact.routes.length, bundleFiles: bundle.files, ...search };
 }
 

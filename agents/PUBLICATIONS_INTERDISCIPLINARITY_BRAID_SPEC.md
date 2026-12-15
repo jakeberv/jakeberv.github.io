@@ -69,7 +69,7 @@ Canonical feature files:
   - `scripts/local_preview.command` generates the artifact before Jekyll build
 
 ## Validation checklist
-- `npm run build:publication-stats` generates current values without requiring a committed snapshot.
+- `npm run build:publication-stats` generates current values from published entries through the site date using the same eligibility rules as the route checks. No committed snapshot is required.
 - `bundle exec jekyll build` succeeds without Liquid/JS syntax errors.
 - `/publications/` renders the braid panel before yearly publication lists.
 - With current dataset, panel shows non-empty stats and non-empty flows.

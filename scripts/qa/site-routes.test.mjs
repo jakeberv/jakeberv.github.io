@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { parse } from "yaml";
+import { siteRoutes, siteDate, buildOverlay } from "../site-routes.mjs";
+import { fingerprint, needsBuild } from "../deployment-state.mjs";
+
+function fixture(t) {
+  const root = mkdtempSync(path.join(tmpdir(), "site-routes-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const dir of ["_news", "_publications", "scripts/qa"]) {
+    mkdirSync(path.join(root, dir), { recursive: true });
+  }
+  const write = (name, text) => writeFileSync(path.join(root, name), text);
+  write("_config.yml", "exclude: [scripts, agents]\n");
+  write("scripts/qa/expected-html-routes.txt", "index.html\r\nnews/index.html\r\n");
+  write("scripts/qa/expected-search-routes.txt", "Pages index.html\r\nNews news/index.html\r\n");
+  write("_news/2026-01-01-early.md", "---\ndate: 2026-01-01\nsearch: false\n---\n");
+  write("_news/2026-05-01-new.md", "---\r\ndate: '2026-05-01'\r\n---\r\n");
+  write("_news/2025-01-01-draft.md", "---\ndate: 2025-01-01\npublished: false\n---\n");
+  write("_publications/2024-preprint.md", "---\ndate: 2026-05-01\npermalink: /publication/old_ID\n---\n");
+  return { root, write };
+}
+
+test("publication dates follow Chicago midnight in both winter and summer", () => {
+  assert.equal(siteDate(new Date("2026-01-02T05:59Z")), "2026-01-01");
+  assert.equal(siteDate(new Date("2026-01-02T06:00Z")), "2026-01-02");
+  assert.equal(siteDate(new Date("2026-07-02T04:59Z")), "2026-07-01");
+  assert.equal(siteDate(new Date("2026-07-02T05:00Z")), "2026-07-02");
+});
+
+test("only due pages enter HTML and search, with stable case-sensitive permalinks", t => {
+  const { root } = fixture(t);
+  const before = siteRoutes(root, "2026-04-30");
+  assert.deepEqual(before.html, ["index.html", "news/2026-01-01-early/index.html", "news/index.html"]);
+  assert.deepEqual(before.search, ["index.html", "news/index.html"]);
+  assert.deepEqual(parse(buildOverlay(root, "2026-04-30")).exclude, [
+    "scripts", "agents", "_news/2025-01-01-draft.md", "_news/2026-05-01-new.md",
+    "_publications/2024-preprint.md",
+  ]);
+  const due = siteRoutes(root, "2026-05-01");
+  assert.deepEqual(due.excluded, ["_news/2025-01-01-draft.md"]);
+  assert.equal(due.types.get("publication/old_ID.html"), "Publications");
+  assert.equal(due.types.get("news/2026-05-01-new/index.html"), "News");
+  assert.equal(due.search.length, before.search.length + 2);
+  assert.equal(due.html.length, before.html.length + 2);
+});
+
+test("invalid dates, unsafe paths, and collisions fail even before a release", t => {
+  const { root, write } = fixture(t);
+  const routes = () => siteRoutes(root, "2026-04-30");
+  const add = (date, url) => write("_publications/second.md", `---\ndate: ${date}\npermalink: ${url}\n---\n`);
+  add("2026-02-30", "/publication/other");
+  assert.throws(routes, /valid YYYY-MM-DD/);
+  add("2026-05-01", "/publication/../escape");
+  assert.throws(routes, /invalid or missing permalink/);
+  add("2026-05-01", "/publication/old_ID");
+  assert.throws(routes, /duplicate expected HTML route/);
+  add("2026-05-01", "/publication/other");
+  write("scripts/qa/expected-search-routes.txt", "Pages index.html\nPages index.html\n");
+  assert.throws(routes, /duplicate search route/);
+});
+
+test("unchanged deployments skip, changed revisions and newly due pages rebuild", async t => {
+  const { root } = fixture(t);
+  const version = fingerprint("a", siteRoutes(root, "2026-04-29"));
+  const current = async () => new Response(version + "\n");
+  assert.equal(await needsBuild(fingerprint("a", siteRoutes(root, "2026-04-30")), current), false);
+  assert.equal(await needsBuild(fingerprint("b", siteRoutes(root, "2026-04-30")), current), true);
+  assert.equal(await needsBuild(fingerprint("a", siteRoutes(root, "2026-05-01")), current), true);
+  assert.equal(await needsBuild(version, async () => new Response("", { status: 404 })), true);
+  assert.equal(await needsBuild(version, async () => { throw new Error("test timeout"); }), true);
+});
+
+test("automatic checks only follow the two master refreshes and the daily schedule", () => {
+  const workflow = name => parse(readFileSync(new URL("../../.github/workflows/" + name + ".yml", import.meta.url), "utf8"));
+  const { on, jobs, permissions } = workflow("deploy_site");
+  assert.deepEqual(on.workflow_run, {
+    workflows: [workflow("fetch_scholar_data").name, workflow("refresh_impact_reach_data").name],
+    branches: ["master"], types: ["completed"],
+  });
+  assert.deepEqual(on.push.branches, ["master"]);
+  assert.equal(on.schedule.length, 1);
+  assert.deepEqual(permissions, { contents: "read" });
+  assert.match(jobs.check.if, /workflow_run.conclusion == 'success'/);
+  assert.match(jobs.build.if, /needs.check.outputs.build == 'true'/);
+  assert.match(jobs.deploy.if, /needs.build.result == 'success'/);
+  assert.match(jobs.deploy.if, /github.ref == 'refs\/heads\/master'/);
+  assert.match(jobs.deploy.if, /github.event_name != 'pull_request'/);
+  assert.ok(jobs.build.steps.some(step => step.run === "node scripts/deployment-state.mjs --write"));
+});

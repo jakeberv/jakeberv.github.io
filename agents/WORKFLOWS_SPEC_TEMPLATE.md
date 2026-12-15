@@ -27,6 +27,7 @@ Workflow files may only be modified when explicitly requested by the user.
   - `pull_request`
   - `schedule`
   - `workflow_dispatch`
+  - `workflow_run`
 - Branch filters:
 - Path filters:
 - Concurrency policy:
@@ -77,3 +78,12 @@ Workflow files may only be modified when explicitly requested by the user.
 - Dry-run or manual dispatch scenario:
 - Failure injection scenario:
 - Success criteria checks:
+
+## Current Pages automation
+
+- `deploy_site.yml` validates every PR and builds on pushes to `master` or manual dispatch. Only non-PR runs on `refs/heads/master` can upload or deploy. Only the deployment job has Pages and OIDC write permissions.
+- The `workflow_run` trigger follows completed runs of **Fetch Google Scholar Metrics** and **Refresh Impact Reach Data** on `master`. Keep these names in sync. Only success starts the version check. These workflows use the repository token, whose pushes do not start another push workflow.
+- The daily check at 06:37 UTC runs after Chicago midnight in both seasons. GitHub schedules can be delayed. Later checks catch missed releases. Automatic checks use the default-branch event revision and never consume upstream artifacts or checkout the upstream head.
+- `scripts/deployment-state.mjs` hashes the revision and date-eligible HTML and search paths. An identical live `/deployment-version.txt` skips the full build. A missing marker, timeout or mismatch requests a validated build. Failed checks or builds cannot deploy. A manual dispatch on `master` bypasses the comparison for recovery.
+- Production runs share a concurrency group without interrupting an active deployment. New revisions may cancel obsolete PR builds. The version file ships in the validated artifact and never requires a repository commit.
+- After rollout, check the first successful refresh, confirm a matching daily check skips the build, and compare the published version with the expected digest. Roll back by reverting the deployment change and dispatching the prior workflow on `master`.

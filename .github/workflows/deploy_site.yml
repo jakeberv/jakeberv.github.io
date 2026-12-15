@@ -6,16 +6,44 @@ on:
       - master
   pull_request:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Fetch Google Scholar Metrics", "Refresh Impact Reach Data"]
+    branches: [master]
+    types: [completed]
+  schedule:
+    - cron: "37 6 * * *" # After midnight in America/Chicago year-round
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # A no-op check must never interrupt a production build.
+  group: pages-${{ github.event.pull_request.number || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  check:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.version.outputs.build }}
+    steps:
+      # Use the default-branch event SHA, never the triggering run's code or artifacts.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - id: version
+        run: node scripts/deployment-state.mjs --check
+
   build:
+    needs: check
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'pull_request' || github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' || (needs.check.result == 'success' && needs.check.outputs.build == 'true')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,6 +59,12 @@ jobs:
 
       - name: Install JavaScript dependencies
         run: npm ci
+
+      - name: Freeze the site date for all generators and builds
+        run: |
+          export SITE_DATE="$(node scripts/site-routes.mjs --date)"
+          echo "SITE_DATE=$SITE_DATE" >> "$GITHUB_ENV"
+          node scripts/site-routes.mjs --config > "$RUNNER_TEMP/site-dates.yml"
 
       - name: Run browser asset and theme contract tests
         run: npm test
@@ -74,7 +108,7 @@ jobs:
         run: npm run test:themes
 
       - name: Build site
-        run: bundle exec jekyll build --safe --config _config.yml
+        run: bundle exec jekyll build --safe --config _config.yml,"$RUNNER_TEMP/site-dates.yml"
 
       - name: Build Pagefind search index
         run: npm run build:search
@@ -91,18 +125,21 @@ jobs:
       - name: Validate rendered local resources
         run: npm run check:assets
 
+      - name: Record deployment version
+        run: node scripts/deployment-state.mjs --write
+
       - name: Validate Pages artifact
         run: npm run check:site-artifact
 
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request'
+    if: "!cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master'"
     runs-on: ubuntu-latest
     permissions:
       contents: read

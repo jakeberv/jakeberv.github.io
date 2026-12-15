@@ -23,10 +23,16 @@ This repository is primarily maintained with the following workflow:
 
 1. Edit site files locally (commonly from RStudio).
 2. Push changes to `master`.
-3. GitHub Actions validates pull requests; pushes to `master` and manual dispatches also deploy GitHub Pages.
+3. GitHub Actions validates pull requests. Pushes to `master` and manual dispatches on `master` build and deploy GitHub Pages.
 4. Career footprint and talk-map data are regenerated from `_news` geo front matter during build.
 
 No special branching workflow is required unless explicitly chosen for a task.
+
+## Automatic publishing
+
+Successful Scholar and impact reach refreshes on `master` trigger a deployment check. The same check runs daily at 06:37 UTC to pick up dated entries and recover missed updates. It compares the current revision and eligible routes with the digest at `/deployment-version.txt`. A match skips the build. A missing or unreachable digest triggers a normal validated build. To force a rebuild, run **Build and Deploy Site** manually on `master`.
+
+Add news and publication Markdown files with a `YYYY-MM-DD` front matter date. The build includes entries from midnight in the site's time zone (America/Chicago), on the next successful deployment. Use `published: false` to withhold an entry or `search: false` to omit its page from search. Keep publication permalinks stable. No count or manifest edits are needed for these collections.
 
 ## Local Development (Optional)
 
@@ -40,7 +46,7 @@ Runtime contract:
 
 The preview launcher prefers Homebrew Ruby 3.3 with Bundler `2.5.18`, then a PATH-provided Bundler at that version. If the pinned executable is unavailable or broken, it may use the same candidate's default Bundler only after `bundle check` confirms that the locked dependencies are satisfied; the launcher prints a warning when it does so and never installs or repairs global gems.
 
-If you want to run the site locally:
+Run `npm ci` once after checkout or a lockfile change. The preview and CI use the same YAML parser for dates and routes.
 
 1. Run local preview (build + serve):
    - `./scripts/local_preview.command`
@@ -97,7 +103,7 @@ Inputs may be UTF-8 CSV or TSV with headers in any order. Pipe-delimited fields 
 
 Publication inputs may include `slides_url` and `bibtex_url`; generated front matter uses the AcademicPages-compatible `slidesurl` and `bibtexurl` keys. Existing publication records remain unchanged, and the actions render only when those fields are populated.
 
-The generator directory is development-only and excluded from `_site`, including its historical notebooks, spreadsheet, sample inputs, and BibTeX script. Phase 8 removed its accidentally rendered index; Phase 9's complete repository boundary now contains 226 intended public HTML routes while continuing to exclude 20 unlinked internal documentation routes.
+The generator directory is development-only and excluded from `_site`, including its historical notebooks, spreadsheet, sample inputs, and BibTeX script. The artifact checks reject unexpected HTML routes and internal documentation.
 
 ## JavaScript Assets
 
@@ -116,15 +122,15 @@ The shared browser bundle follows the AcademicPages v0.9 asset model with local 
 - `npm run check:js` verifies the committed bundle without rewriting it.
 - `npm run check:scientific` verifies the opt-in MathJax, Mermaid, and Plotly runtime contract.
 - `npm run check:search` verifies the Pagefind dependency, indexing markers, metadata, exclusions, modal, theme, preview, and workflow contracts.
-- `npm run check:search:built` verifies the generated 215-document index and its seven content-type totals without changing the 226-route site manifest.
+- `npm run check:search:built` verifies the generated index against the expected pages, types, and document count.
 - `npm run check:site-artifact` verifies the exact route manifest and rejects repository-only sources from `_site`.
 - `npm run watch:js` rebuilds when the three shared JavaScript sources change.
 - `npm run check:themes` verifies the palette, token, markup, and runtime contract.
 - `npm run check:talkmap` verifies deterministic talk-map generation and its page-scoped runtime.
-- `npm run test:themes` builds all six palettes and requires the same 226 intended routes and artifact boundary.
+- `npm run test:themes` builds all six palettes and requires the same source-derived routes and artifact boundary.
 - `npm test` runs the asset, content-generator, theme, executable browser-state, and Docker-independent container-contract tests plus bundle verification.
 
-The deterministic builder reads jQuery `3.7.1`, greedy navigation, optional scientific-content renderers, and the shared site interactions in a fixed order. The Talk map uses an independent page-scoped script and does not enlarge that bundle. GitHub Actions runs `npm ci`, `npm test`, the six-theme build matrix, the final Jekyll build, Pagefind generation, rendered-integration, disabled-comments, local-resource, and artifact validation for pull requests and production, so source, generated assets, integrations, palette support, and the tracked intended-route manifest cannot drift. Pull requests are read-only and never upload or deploy Pages.
+The deterministic builder reads jQuery `3.7.1`, greedy navigation, optional scientific-content renderers, and the shared site interactions in a fixed order. The Talk map uses an independent page-scoped script and does not enlarge that bundle. GitHub Actions runs `npm ci`, `npm test`, the six-theme build matrix, the final Jekyll build, Pagefind generation, rendered-integration, disabled-comments, local-resource, and artifact validation for pull requests and production, so source, generated assets, integrations, palette support, and the expected routes cannot drift. Pull requests are read-only and never upload or deploy Pages.
 
 Jekyll excludes internal agent/spec documents, lockfiles, notebooks, R/RDS/RStudio state, Python and command sources, `scripts/`, `markdown_generator/`, and root `*_artifacts` directories from `_site`. They are repository inputs, not deployable website assets. `fetch_scholar_metrics.py` remains tracked because the scheduled Scholar workflow runs it under Python 3.12, but it is explicitly excluded and the artifact contract verifies that it is absent from `_site`.
 
@@ -132,7 +138,7 @@ Jekyll excludes internal agent/spec documents, lockfiles, notebooks, R/RDS/RStud
 
 Search infrastructure uses Pagefind `1.5.2`. After Jekyll creates `_site`, GitHub Actions builds a static browser-side index under `_site/pagefind/`; those generated files are deployed but never committed. Search has no server, API key, hosted crawler, or query analytics. When the interface is enabled, a visitor's query remains in the browser and is matched against static index chunks.
 
-Production keeps `search.index_enabled: true` and `search.ui_enabled: false`: Actions generates and validates the index in the background, while visitors receive no search icon, modal, or Pagefind browser assets. Setting `ui_enabled: true` exposes the masthead control, accessible modal, `Cmd/Ctrl+K` shortcut, and filters for `News`, `Publications`, `Research`, `Software`, `Talks`, `Teaching`, and `Pages`. The exact contract contains 215 searchable documents while the public site contains 226 HTML routes. Layouts mark meaningful content with `data-pagefind-body`; navigation, profiles, sharing controls, duplicate archive lists, and visualization controls are not indexed.
+Production keeps `search.index_enabled: true` and `search.ui_enabled: false`: Actions generates and validates the index in the background, while visitors receive no search icon, modal, or Pagefind browser assets. Setting `ui_enabled: true` exposes the masthead control, accessible modal, `Cmd/Ctrl+K` shortcut, and filters for `News`, `Publications`, `Research`, `Software`, `Talks`, `Teaching`, and `Pages`. The two manifests under `scripts/qa/expected-*-routes.txt` list fixed HTML paths and searchable `Type path` pairs. `scripts/site-routes.mjs` adds eligible news and publication routes and checks for collisions. Layouts mark meaningful content with `data-pagefind-body`; navigation, profiles, sharing controls, duplicate archive lists, and visualization controls are not indexed.
 
 Both search flags are disabled in `_config.dev.yml`, so ordinary native, Docker, Dev Container, and theme-matrix previews do no indexing and emit no search UI. For a one-time local QA build, run `npm ci` and then `./scripts/local_preview.command --with-search`. The wrapper enables both flags through a temporary config file and runs `npm run build:search` after Jekyll without changing tracked configuration. Use `search: false` to opt out a page, or `search_title`, `search_description`, and `search_type` to customize its index metadata.
 
