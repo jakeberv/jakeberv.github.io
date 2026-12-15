@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2022-12-20-Gearty_et_al_2022
 title: "Service: Co-maintainer for the CRAN Phylogenetics Task View"
 date: 2022-01-05
 layout: archive

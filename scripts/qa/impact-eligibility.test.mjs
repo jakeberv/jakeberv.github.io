@@ -220,3 +220,14 @@ test("offline reach uses saved ranks and only the current eligible mentions and 
   assert.equal(read("reach/reach_metadata.json").coverage.mentions_total, 1);
   assert.doesNotMatch(readFileSync(path.join(root, "out/reach/time_adjusted_mentions_reach.csv"), "utf8"), /stale|Upcoming/);
 });
+
+test("a renamed preprint follows the journal record across its release date", t => {
+  const { paper, csv, build } = fixture(t);
+  paper("later", "Final title", "date: 2026-05-01\npreprint_doi: 10.64898/example");
+  csv("preprint", "10.64898/example", "Earlier title");
+  assert.equal(build().mentions.length, 0);
+  const released = build("2026-05-01");
+  assert.equal(released.mentions.length, 1);
+  assert.equal(released.mentions[0].canonical_publication_title, "Final title");
+  assert.equal(released.canonical_publications.length, 2);
+});

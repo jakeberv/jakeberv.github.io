@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-10-01-Bertola_et_al_2026
 title: "Publication: Climate and Genomic Variation in the Brazilian Atlantic Forest"
 date: 2026-10-01
 layout: archive

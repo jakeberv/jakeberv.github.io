@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2022-12-20-Gearty_et_al_2022
 title: "CRAN Phylogenetics Task View 2023 Update"
 date: 2023-04-03
 layout: archive

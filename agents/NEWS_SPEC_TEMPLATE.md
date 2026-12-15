@@ -128,3 +128,5 @@ One-sentence excerpt used in list pages.
 - `geo.version` is `1`, and `geo.scope` is one of `event`, `virtual`, `global`.
 - Every country row includes ISO alpha-2 `code` and 3-digit `region_m49`.
 - `localities` is either `[]` or a complete list where each item has `name`, `country_code`, `lat`, and `lon`.
+
+Use the optional related_publications list for links to canonical publication permalinks. The build generates a link in each direction once both records are public. Historical announcements and reports without a corresponding publication can stand alone.

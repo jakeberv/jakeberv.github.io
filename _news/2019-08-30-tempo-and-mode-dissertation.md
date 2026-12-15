@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2019-08-30-Berv_2019
 title: "Publication: Tempo and Mode Dissertation"
 date: 2019-08-30
 layout: archive

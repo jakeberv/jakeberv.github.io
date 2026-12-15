@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2023-08-03-Pegan_et_al_2023
 title: "Publication: Mitochondrial Evolution and Migration Distance"
 date: 2023-01-05
 layout: archive

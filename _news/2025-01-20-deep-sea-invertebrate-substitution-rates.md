@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2025-04-29-Weiss_et_al_2025
 title: "Publication: Habitat-Associated Substitution Rates in Deep-Sea Invertebrates"
 date: 2025-01-20
 layout: archive

@@ -283,7 +283,7 @@ class CanonicalPublication:
 
 
 def is_preprint_doi(doi: str) -> bool:
-    return bool(doi and doi.startswith("10.1101/"))
+    return bool(doi and doi.startswith(("10.1101/", "10.64898/")))
 
 
 def looks_like_preprint(venue: str, doi: str) -> bool:
@@ -410,14 +410,14 @@ def load_publications(repo_root: Path) -> PublicationRegistry:
             pub_type=pub_type,
         )
 
+        identifiers = {doi, normalize_doi(fm.get("preprint_doi", ""))} - {""}
         if entry["eligible"]:
             registry.eligible.append(pub)
-            if doi:
-                registry.by_doi.setdefault(doi, pub)
+            for identifier in identifiers:
+                registry.by_doi.setdefault(identifier, pub)
         else:
             registry.withheld.append(pub)
-            if doi:
-                registry.withheld_dois.add(doi)
+            registry.withheld_dois.update(identifiers)
             if title_norm:
                 registry.withheld_titles.add(title_norm)
 
@@ -712,7 +712,8 @@ def load_altmetric(
         per_file_summary[csv_path.name] = {
             "doi": doi,
             "title": title,
-            "title_norm": normalize_text(title),
+            # A preprint may have a different title from the final paper.
+            "title_norm": matched_pub.title_norm if matched_pub else normalize_text(title),
             "pub_id": pub_id,
             "attention_score": attention_score,
             "mentions": len(rows),

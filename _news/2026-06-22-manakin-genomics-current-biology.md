@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-06-22-Balakrishnan_et_al_2026
 title: "Publication: Genomic and Physiological Changes in Manakins"
 date: 2026-06-22
 layout: archive

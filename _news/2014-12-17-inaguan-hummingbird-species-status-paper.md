@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2014-12-17-Feo_et_al_2015
 title: "Publication: Inaguan Hummingbird Species Status Study"
 date: 2014-12-17
 layout: archive

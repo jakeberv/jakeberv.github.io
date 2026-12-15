@@ -1,0 +1,6 @@
+{% assign related = site.publications | where: "software_id", include.id | where_exp: "item", "item.date <= site.time" | sort: "date" | reverse %}
+{% for item in related %}
+  {% assign listed_year = item.date | date: "%Y" %}
+  · <a href="{{ item.url | relative_url }}">{{ item.software_role | escape_once }} ({{ item.citation_date | default: listed_year | slice: 0, 4 }}) · <em>{{ item.venue | escape_once }}</em></a>
+  {% if item.free_access_url %}(<a href="{{ item.free_access_url | escape_once }}">free access</a>){% endif %}
+{% endfor %}

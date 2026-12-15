@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2021-05-18-Berv_et_al_2021
 title: "Biogeography"
 layout: single-portfolio
 excerpt: "<img src='/images/research/geographie_der_Pflanzen-resized.jpg' alt='Map of Mount Chimborazo in Ecuador. By depicting plant life according to elevation, this map connects disparate climate zones across the globe.'>"
@@ -51,10 +53,10 @@ header:
 <section id="biogeo-popgen" class="biogeo-module">
   <h2>Continental-Scale Population Genomics</h2>
 
-  <p>This project represents a decade-long international collaboration investigating the cryptic species complex <em>Pseudopipra pipra</em> (<a href="https://doi.org/10.1016/j.ympev.2021.107085">Berv et al. 2021, <em>Molecular Phylogenetics and Evolution</em></a>).</p>
+  <p>This project represents a decade-long international collaboration investigating the cryptic species complex <em>Pseudopipra pipra</em> (<a href="https://doi.org/10.1016/j.ympev.2021.107205">Berv et al. 2021, <em>Molecular Phylogenetics and Evolution</em></a>).</p>
 
   <p class="biogeo-actions">
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Berv_et_al_2021.pdf">Download Paper</a>
+    <a class="btn--research" href="/files/pdf/papers/Berv_et_al_2021.pdf">Download Paper</a>
     <a class="btn--research" href="https://youtu.be/SUS-nMTYYeg">2020 AOS Conference Talk</a>
     <a class="btn--research" href="https://beta.nsf.gov/news/more-bird-species-tropics-previously-thought">Press Coverage (NSF)</a>
   </p>

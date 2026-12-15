@@ -261,3 +261,7 @@ Use the existing single fields for primary links. Use resource_labels to customi
 A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
 
 Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas and Weeks preprints remain accessible at their existing paths. Direct the main PDF action to the selected version and keep free-reading links separate.
+
+### Related work
+
+Store related_publications as a list of exact canonical publication permalinks on each referring news or research record. Both directions render from these references only when released. A publication can also specify software_id (a card anchor on /software/) and software_role. Use preprint_doi on a journal record for a verified earlier version. Publication DOIs and their aliases must be unique. The built metadata check verifies reciprocal links. Links within authored prose may still cite a specific external edition.

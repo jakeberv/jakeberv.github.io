@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-06-26-Formenti_et_al_2026
 title: "Publication: Vertebrate Genomes Project Phase I Reference Resource"
 date: 2026-06-26
 layout: archive

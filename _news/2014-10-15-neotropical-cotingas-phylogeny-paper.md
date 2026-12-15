@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2014-09-16-Berv_Prum_2014
 title: "Publication: Neotropical Cotingas Phylogeny"
 date: 2014-10-15
 layout: archive

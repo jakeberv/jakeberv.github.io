@@ -1,4 +1,7 @@
 ---
+related_publications:
+  - /publication/2018-05-24-Field_et_al_2018
+  - /publication/2021-10-11-Hughes_et_al_2021
 title: "Diversification"
 layout: single-portfolio
 excerpt: "<img src='/images/research/Yggdrasil-cropped.jpg' alt='Yggdrasil'>"
@@ -53,7 +56,7 @@ header:
 
   <p class="methods-actions">
     <a class="btn--research" href="https://doi.org/10.1016/j.cub.2018.04.062">Read in Current Biology</a>
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Field_et_al_2018.pdf">Download Paper</a>
+    <a class="btn--research" href="/files/pdf/papers/Field_et_al_2018.pdf">Download Paper</a>
   </p>
 
   <p>My first paper on this topic focused on ecological filtering in Mesozoic arboreal birds; cover art was prepared by paleoartist Phillip Krzeminski.</p>
@@ -96,7 +99,7 @@ header:
 
   <p class="methods-actions">
     <a class="btn--research" href="https://github.com/jakeberv/mammal_arboreality">GitHub Repo</a>
-    <a class="btn--research" href="https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/Hughes_et_al_2021.pdf">Download Paper</a>
+    <a class="btn--research" href="/files/pdf/papers/Hughes_et_al_2021.pdf">Download Paper</a>
   </p>
 
   <p>I am currently extending these questions to Cenozoic diversification in frogs.</p>

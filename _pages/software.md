@@ -10,7 +10,7 @@ search_type: Software
   <div class="software-card">
     <div class="software-card__head">
       <div class="software-card__titleblock">
-        <h3>bifrost</h3>
+        <h3 id="bifrost">bifrost</h3>
         <p class="software-card__subtitle"><strong>Branch-level Inference Framework for Recognizing Optimal Shifts in Traits</strong></p>
       </div>
 
@@ -33,9 +33,8 @@ search_type: Software
       <div class="software-actions">
         📦 <a href="https://github.com/jakeberv/bifrost">Repository</a> &nbsp;•&nbsp;
         📖 <a href="https://jakeberv.com/bifrost/">Documentation (pkgdown)</a> &nbsp;•&nbsp;
-        📄 <a href="https://jakeberv.com/bifrost/articles/jaw-shape-vignette.html">Getting Started vignette</a> &nbsp;•&nbsp;
-        📄 <a href="https://doi.org/10.1111/2041-210x.70442">Software paper: Berv et al. (2026), <em>Methods in Ecology and Evolution</em></a> &nbsp;•&nbsp;
-        📄 <a href="https://doi.org/10.1038/s41559-026-03110-5">Empirical application: Berv et al. (2026), <em>Nature Ecology &amp; Evolution</em></a> (<a href="https://rdcu.be/fuxB1">free access</a>)
+        📄 <a href="https://jakeberv.com/bifrost/articles/jaw-shape-vignette.html">Getting Started vignette</a>
+        {% include software-publications.html id="bifrost" %}
       </div>
     </div>
   </div>
@@ -43,7 +42,7 @@ search_type: Software
   <div class="software-card">
     <div class="software-card__head">
       <div class="software-card__titleblock">
-        <h3>janus</h3>
+        <h3 id="janus">janus</h3>
         <p class="software-card__subtitle"><strong>Detecting molecular model shifts on phylogenies</strong></p>
       </div>
 
@@ -66,8 +65,8 @@ search_type: Software
       <div class="software-actions">
         📦 <a href="https://git.sr.ht/~hms/janus">Repository</a> &nbsp;•&nbsp;
         📖 <a href="https://git.sr.ht/~hms/janus/tree/master/doc/index.md">Documentation</a> &nbsp;•&nbsp;
-        📄 <a href="https://www.science.org/doi/10.1126/sciadv.adp0114">Berv&nbsp;et&nbsp;al.&nbsp;2024, <em>Science Advances</em></a> &nbsp;•&nbsp;
         📄 <a href="https://doi.org/10.1111/nph.19099">Smith&nbsp;et&nbsp;al.&nbsp;2023, <em>New Phytologist</em></a>
+        {% include software-publications.html id="janus" %}
       </div>
     </div>
   </div>

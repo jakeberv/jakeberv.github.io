@@ -12,6 +12,9 @@
     <a href="{{ target | escape_once }}" class="pub-action" title="{{ label | escape_once }}" target="_blank" rel="noopener"><i class="{{ action.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ label | escape_once }}</span></a>
   {% endif %}
 {% endfor %}
+{% if paper.preprint_doi %}
+  <a class="pub-action" title="Earlier preprint" href="https://doi.org/{{ paper.preprint_doi | escape_once }}"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>Earlier preprint</span></a>
+{% endif %}
 {% for item in paper.resources %}
   {% assign field = item.kind %}
   {% if field == "data" or field == "supplement" %}{% assign field = field | append: "_url" %}{% endif %}

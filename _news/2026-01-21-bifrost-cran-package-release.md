@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2026-04-14-Berv_et_al_2026
 redirect_from:
   - /news/2025-01-15-bifrost-cran-package-release/
 title: "bifrost R Package Released on CRAN"

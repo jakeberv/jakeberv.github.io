@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { open, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicationLinks } from "../publication-links.mjs";
 import { parse } from "yaml";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
 
@@ -164,7 +165,10 @@ function validateDisplay(p, html, index) {
 export async function validateBuiltPublications({ siteDirectory = path.join(root, "_site") } = {}) {
   const config = parse(await readFile(path.join(root, "_config.yml"), "utf8"));
   const base = config.url + (config.baseurl || "");
-  const entries = collectionEntries(root, "_publications", process.env.SITE_DATE || siteDate());
+  const date = process.env.SITE_DATE || siteDate();
+  const entries = collectionEntries(root, "_publications", date);
+  const { issues, links } = publicationLinks(root, date, entries);
+  assert.deepEqual(issues, [], "publication relationships");
   const index = decode(await readFile(path.join(siteDirectory, "publications/index.html"), "utf8"));
   let count = 0;
   for (const { metadata, eligible, route, source } of entries) {
@@ -174,6 +178,11 @@ export async function validateBuiltPublications({ siteDirectory = path.join(root
       const html = await readFile(path.join(siteDirectory, route), "utf8");
       validatePage(metadata, html, base);
       validateDisplay(metadata, html, index);
+      for (const url of links.get(metadata.permalink)) {
+        const referrer = await readFile(path.join(siteDirectory, url.split("#")[0], "index.html"), "utf8");
+        assert.ok(html.includes('href="' + url + '"') && referrer.includes('href="' + metadata.permalink + '"'),
+          "missing reciprocal link with " + url);
+      }
       if (metadata.paperurl?.startsWith("/")) {
         const file = await open(path.join(siteDirectory, new URL(metadata.paperurl, base).pathname), "r");
         try {

@@ -1,4 +1,6 @@
 ---
+related_publications:
+  - /publication/2018-03-01-Clark_et_al_2018
 title: "Publication: Bee Hummingbird Coevolution in Evolution"
 date: 2018-03-01
 layout: archive
