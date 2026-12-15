@@ -114,12 +114,13 @@ Review `proposed` fields against the published paper. The audit checks DOI and n
 - `authors` *(list of strings, in display order; no HTML)*  
 - Optional:
   - `student_authors` *(list of author strings; subset of `authors` to mark advisee/student contributors without HTML color tags)*
-  - `equal_contrib` *(list of author strings)*  
-  - `corresponding_author` *(string or list)*
+  - `equal_contrib` *(list of at least two author strings)*
+  - `corresponding_author` *(ordered list of names, including all confirmed contacts)*
+  - `shared_first` *(boolean, only for confirmed shared first authorship among the leading equal contributors)*
 
 Rendering note:
 - New list renderers can annotate `student_authors` with `†` and `equal_contrib` with `*`, while preserving `citation` fallback for legacy entries.
-- `student_authors` and `equal_contrib` entries should exactly match values in `authors` (including punctuation and any `*` marker) so annotations resolve correctly.
+- `student_authors` and `equal_contrib` entries should exactly match values in `authors` (including punctuation) so annotations resolve correctly.
 
 ### Abstract (structured)
 - `abstract` *(YAML block scalar; preferred so the publications list can show it)*
@@ -219,7 +220,7 @@ authors:
   - "LAST, F. M."
 student_authors: []                              # optional subset of authors to highlight as student advisees
 equal_contrib: []                                # optional
-corresponding_author: ""                         # optional
+corresponding_author: []                         # optional
 
 abstract: |
   Paste abstract here as plain text.
@@ -262,3 +263,8 @@ paperurl: "/files/pdf/papers/FILE.pdf"
 citation: "..."
 ---
 ```
+
+
+### Authorship evidence
+
+Store unmarked names in published order. Contribution lists use exact matches and can overlap. Use the paper’s byline and contact notes, and keep advisee designations curated by the site owner. The Prum and Hughes papers retain their existing shared-first labels. Berv & Field and Balakrishnan report equal contribution. Keep consortium names intact in `organization_authors` and retain the complete byline even when the index shortens it. An omitted role means unrecorded.

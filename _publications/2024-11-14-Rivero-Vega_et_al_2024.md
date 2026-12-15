@@ -39,6 +39,7 @@ method_tags:
   - total_evidence_synthesis
 method_tag_confidence: high
 featured: false
+corresponding_author: ["Rivero-Vega, R. A."]
 authors:
   - "Rivero-Vega, R. A."
   - "Berv, J. S."

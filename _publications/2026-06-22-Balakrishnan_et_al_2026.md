@@ -33,6 +33,8 @@ method_tags:
   - multi_source_trait_synthesis
 method_tag_confidence: medium
 featured: false
+corresponding_author: ["Balakrishnan, C. N.","Toda, Y.","Baldwin, M. W."]
+equal_contrib: ["Balakrishnan, C. N.","Toda, Y.","Ko, M.-C.","Wirthlin, M. E.","Driver, R. J.","Bolton, P. E.","Miller, E. T.","Mendez-Aranda, D."]
 authors:
   - "Balakrishnan, C. N."
   - "Toda, Y."

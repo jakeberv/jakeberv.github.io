@@ -7,7 +7,7 @@ import { validatePage, validateSource } from "./publication-metadata.mjs";
 const base = "https://example.org";
 const paper = {
   title: "Birds & flight", type: "article", venue: "Journal", date: "2025-11-01",
-  authors: ["García, A.*", "Bird Group"], organization_authors: ["Bird Group"],
+  authors: ["García, A.", "Bird Group"], organization_authors: ["Bird Group"],
   citation_date: "2026", doi: "10.1234/abc", link: "https://doi.org/10.1234/abc",
   permalink: "/publication/birds", paperurl: "/files/birds.pdf",
 };
@@ -29,7 +29,8 @@ test("source checks reject truncated bylines, invalid overrides and conflicting 
   validateSource(paper);
   validateSource({ ...paper, doi: undefined }); // Older entries may have only the DOI link.
   for (const change of [
-    { authors: ["et al."] }, { authors: [] }, { organization_authors: ["Unknown"] },
+    { authors: ["Doe, A.*"] }, { corresponding_author: ["Unknown"] }, { shared_first: true },
+    { equal_contrib: ["García, A."] }, { authors: ["et al."] }, { authors: [] }, { organization_authors: ["Unknown"] },
     { authors_display_limit: -1 }, { citation_date: "2025-02-29" }, { first_page: "1" },
     { article_number: "e100", first_page: "1", last_page: "2" },
     { link: "https://doi.org/10.1234/def" }, { paperurl: paper.link },
@@ -79,4 +80,13 @@ test("rendered metadata preserves escaped text, author order, group identity and
     ["García, A.", "Bird Group"], ["Organization", "Person"], ["2026", "2025"],
     ["citation_doi", "missing"], ["Summary", "Other"], ["birds.pdf", "other.pdf"],
   ]) assert.throws(() => validatePage(paper, html.replace(from, to), base));
+});
+
+test("a student can share first authorship and be a corresponding author", () => {
+  const { metadata: m } = collectionEntries(".", "_publications", siteDate())
+    .find(p => p.metadata.doi === "10.1002/ece3.8114");
+  assert.ok(m.shared_first);
+  assert.deepEqual(m.equal_contrib, ["Hughes, J. J.", "Berv, J. S."]);
+  assert.deepEqual(m.student_authors, ["Hughes, J. J."]);
+  assert.deepEqual(m.corresponding_author, ["Hughes, J. J.", "Field, D. J."]);
 });

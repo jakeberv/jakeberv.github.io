@@ -18,12 +18,20 @@ export function validateSource(p) {
   assert.ok(Object.hasOwn(workTypes, p.type), "unexpected publication type");
   assert.ok(Array.isArray(p.authors) && p.authors.length, "missing authors");
   for (const author of p.authors) {
-    assert.ok(typeof author === "string" && clean(author) && !/^et al\.?$/i.test(clean(author)),
+    assert.ok(typeof author === "string" && author.trim() && !/[*<>†‡]/.test(author) && !/^et al\.?$/i.test(clean(author)),
       "authors must contain complete names, not placeholders");
   }
-  for (const key of ["organization_authors", "student_authors", "equal_contrib"]) {
+  for (const key of ["organization_authors", "student_authors", "equal_contrib", "corresponding_author"]) {
     if (p[key] === undefined) continue;
-    assert.ok(Array.isArray(p[key]) && p[key].every(a => p.authors.includes(a)), key + " must match authors");
+    assert.ok(Array.isArray(p[key]) && new Set(p[key]).size === p[key].length && p[key].every(a => p.authors.includes(a)), key + " must match authors");
+  }
+  if (p.equal_contrib?.length) assert.ok(p.equal_contrib.length >= 2, "equal contribution requires a group");
+  if (p.shared_first !== undefined) {
+    assert.equal(typeof p.shared_first, "boolean");
+    if (p.shared_first) {
+      assert.ok(p.equal_contrib?.length >= 2, "shared first authorship needs equal contributors");
+      assert.deepEqual(p.equal_contrib, p.authors.slice(0, p.equal_contrib.length), "shared first authors must lead the byline");
+    }
   }
   if (p.authors_display_limit !== undefined) {
     assert.ok(Number.isInteger(p.authors_display_limit) && p.authors_display_limit > 0, "invalid authors_display_limit");
