@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareRecord, linkStatus } from "../audit-publications.mjs";
+import { compareRecord, dataCiteRecord, linkStatus } from "../audit-publications.mjs";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
 import { validatePage, validateSource } from "./publication-metadata.mjs";
 
@@ -62,6 +62,20 @@ test("Crossref proposals are gated by DOI and title, and preserve online and iss
     { ...record, author: record.author.toReversed(), page: "101", "article-number": "101" });
   assert.deepEqual(changed.proposed, { volume: "1", article_number: "101" });
   assert.deepEqual(changed.review, ["author count, order or name", "issue year differs from citation year"]);
+});
+
+test("DataCite uses structured names and publication details separately from the repository", () => {
+  const work = dataCiteRecord({
+    doi: paper.doi, titles: [{ title: paper.title }], publisher: "Repository",
+    creators: [{ name: "Alicia García", familyName: "García", givenName: "Alicia" },
+      { name: "Bird Group", nameType: "Organizational" }],
+    relatedItems: [{ relationType: "IsPublishedIn", titles: [{ title: "Journal" }],
+      volume: "2", issue: "01", firstPage: "1", lastPage: "24" }],
+  });
+  const result = compareRecord(paper, work);
+  assert.deepEqual(result.review, []);
+  assert.equal(result.venue, paper.venue);
+  assert.deepEqual(result.proposed, { volume: "2", issue: "01", first_page: "1", last_page: "24" });
 });
 
 test("rendered metadata preserves escaped text, author order, group identity and citation year", () => {

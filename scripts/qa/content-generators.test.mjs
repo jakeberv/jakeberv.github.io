@@ -26,6 +26,7 @@ const publicationHeaders = [
   "last_page",
   "article_number",
   "book_title",
+  "publisher",
   "editors",
   "version",
   "url_slug",
@@ -128,7 +129,7 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   const tsvOutput = path.join(temp, "tsv-output");
   const chapter = {
     ...validPublication, type: "chapter", url_slug: "Chapter", article_number: "", shared_first: "false",
-    first_page: "01", last_page: "19", book_title: "Birds", editors: "A, J.|B, K.",
+    first_page: "01", last_page: "19", book_title: "Birds", publisher: "Bird Press", editors: "A, J.|B, K.",
   };
   writeTable(csv, publicationHeaders, [validPublication, chapter], { bom: true });
   writeTable(tsv, [...publicationHeaders].reverse(), [validPublication, chapter]);
@@ -150,6 +151,7 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   }
   const book = parse(fs.readFileSync(path.join(tsvOutput, "2026-07-10-Chapter.md"), "utf8").split("---")[1]);
   assert.equal(book.book_title, chapter.book_title);
+  assert.equal(book.publisher, chapter.publisher);
   assert.equal(book.shared_first, false);
   assert.deepEqual(book.editors, chapter.editors.split("|"));
   assert.deepEqual([book.first_page, book.last_page], [chapter.first_page, chapter.last_page]);

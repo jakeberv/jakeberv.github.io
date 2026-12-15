@@ -17,7 +17,7 @@ const authorKey = name => {
 
 export function compareRecord(paper, work) {
   if (!work.DOI || work.DOI.toLowerCase() !== paper.doi.toLowerCase()) {
-    throw new Error("Crossref returned a different DOI");
+    throw new Error("Registry returned a different DOI");
   }
   const title = work.title?.[0] || "";
   if (!title || key(title) !== key(paper.title)) {
@@ -85,9 +85,26 @@ async function dataCite(doi) {
   const item = data?.data?.attributes;
   if (!item) return null;
   if (item.doi?.toLowerCase() !== doi.toLowerCase()) throw new Error("DataCite returned a different DOI");
+  return dataCiteRecord(item);
+}
+
+export function dataCiteRecord(item) {
+  const publication = item.relatedItems?.find(r => r.relationType === "IsPublishedIn");
+  const container = item.container || {};
+  const first = publication?.firstPage || container.firstPage;
+  const last = publication?.lastPage || container.lastPage;
+  const venue = publication?.titles?.[0]?.title || container.title;
+  const authors = (item.creators || []).map(creator =>
+    creator.familyName && creator.nameType !== "Organizational"
+      ? { family: creator.familyName, given: creator.givenName }
+      : { name: creator.name });
   return {
-    registry: "DataCite", DOI: item.doi, title: item.titles.map(t => t.title), author: item.creators,
+    registry: "DataCite", DOI: item.doi, title: (item.titles || []).map(t => t.title), author: authors,
     year: item.publicationYear, publisher: item.publisher, type: item.types?.resourceTypeGeneral,
+    "container-title": venue ? [venue] : [],
+    volume: publication?.volume || container.volume,
+    issue: publication?.issue || container.issue,
+    page: first && last ? first + "-" + last : undefined,
   };
 }
 

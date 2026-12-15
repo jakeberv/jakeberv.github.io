@@ -42,7 +42,7 @@ REQUIRED_FIELDS = {
 }
 CITATION_FIELDS = (
     "citation_date", "volume", "issue", "first_page", "last_page",
-    "article_number", "book_title", "version",
+    "article_number", "book_title", "publisher", "version",
 )
 AUTHOR_ROLES = ("student_authors", "equal_contrib", "corresponding_author", "organization_authors")
 OPTIONAL_FIELDS = {
@@ -82,7 +82,7 @@ def validate_citations(rows: List[Dict[str, object]]) -> None:
         if row.get("citation"):
             errors.append(
                 prefix + "migrate citation to the relevant columns (citation_date, volume, issue, "
-                "first_page and last_page or article_number, book_title, editors, version), "
+                "first_page and last_page or article_number, book_title, publisher, editors, version), "
                 "then clear the citation cell. See markdown_generator/readme.md."
             )
         value = str(row.get("citation_date", ""))
