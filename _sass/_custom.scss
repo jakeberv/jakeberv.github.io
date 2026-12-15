@@ -2386,6 +2386,15 @@
   color: rgba(238, 236, 226, 0.82);
 }
 
+.unc-lab-announcement .unc-lab-announcement__contact {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: #f1e6b2;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
 .unc-lab-announcement__art {
   position: relative;
   z-index: 1;
