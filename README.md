@@ -103,6 +103,8 @@ Phase 8 provides dependency-free, validation-first Python generators for future 
 
 Inputs may be UTF-8 CSV or TSV with headers in any order. Pipe-delimited fields represent publication tags, authors, student authors, method families, and method tags. Full schemas and exit-code behavior are documented in `markdown_generator/readme.md`.
 
+Run `npm run audit:publications` to compare public records with Crossref on demand. It reports suggested changes without editing files. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and how to review results.
+
 Publication inputs may include `slides_url` and `bibtex_url`; generated front matter uses the AcademicPages-compatible `slidesurl` and `bibtexurl` keys. Existing publication records remain unchanged, and the actions render only when those fields are populated.
 
 The generator directory is development-only and excluded from `_site`, including its historical notebooks, spreadsheet, sample inputs, and BibTeX script. The artifact checks reject unexpected HTML routes and internal documentation.

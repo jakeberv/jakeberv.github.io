@@ -46,10 +46,17 @@ Recommended (but historically used in many files):
 
 Publication pages use `_includes/publication-metadata.html` to emit Highwire citation tags and Schema.org JSON-LD. The ordered `authors` list supplies one tag and one structured entry per author. Mark group names in `organization_authors` using the exact same spelling. Contribution asterisks belong only in the visible byline.
 
-- `date` controls site release and sorting. Set `citation_year` when the bibliographic year differs. Keep existing permalinks.
+- `date` controls site release and sorting. Set `citation_date` to a quoted year or ISO date when the bibliographic date differs. Keep existing permalinks.
+- Store the entire ordered byline, including consortium names. For very large collaborations, `authors_display_limit` sets the number of names shown before “et al.” on the list. It does not shorten citation metadata.
 - Journal articles can carry `volume`, `issue`, and either `first_page` and `last_page` or `article_number`. Store these as strings to retain letters and zeroes. Chapters can include `book_title`. A thesis uses `venue` as its institution.
 - Use `link` for the record or publisher, `paperurl` for a PDF endpoint and `free_access_url` for an alternative reading link. Omit unavailable fields.
 - `_includes/publication-description.html` uses a curated description or excerpt, then a plain-text preview of the first 32 words of the abstract, then the title. Open Graph, Twitter and Pagefind share this fallback. `search_description` can override Pagefind separately.
+
+### Optional Crossref audit
+
+Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. The command reads public DOI metadata and never writes to the collection. Builds do not call Crossref.
+
+Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. Missing DOIs, works outside Crossref and discrepancies are review items. Request failures return a nonzero exit status.
 
 ## Strongly recommended fields (for future flexibility)
 These are optional today, but recommended for **new** entries:
@@ -143,7 +150,7 @@ Even if you add `pdf`, `repo`, etc., keep the legacy keys for existing templates
 
 ### 4) Prefer repository-mirrored PDFs for `paperurl`
 For consistency with current entries, prefer:
-- `paperurl: https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/<FILE>.pdf`
+- `paperurl: /files/pdf/papers/<FILE>.pdf`
 
 This avoids brittle publisher/session URLs and keeps download buttons stable.
 
@@ -179,7 +186,7 @@ venue: "JOURNAL / OUTLET"
 
 # Backwards-compatible links (keep these)
 link: "https://doi.org/DOI_GOES_HERE"            # external link; used by icons + altmetric
-paperurl: "https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/FILE.pdf"  # preferred PDF mirror
+paperurl: "/files/pdf/papers/FILE.pdf"  # preferred PDF mirror
 free_access_url: ""                              # optional publisher/SharedIt free-access link
 
 # Optional legacy icons (keep if used)
@@ -244,7 +251,7 @@ permalink: /publication/YYYY-MM-DD-SLUG
 date: YYYY-MM-DD
 venue: "OUTLET"
 link: "https://doi.org/DOI"
-paperurl: "https://github.com/jakeberv/jakeberv.github.io/raw/master/files/pdf/papers/FILE.pdf"
+paperurl: "/files/pdf/papers/FILE.pdf"
 citation: "..."
 ---
 ```

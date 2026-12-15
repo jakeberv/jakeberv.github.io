@@ -1,6 +1,6 @@
 {% assign work_title = page.title | strip_html | normalize_whitespace %}
 {% assign work_date = page.date | date: "%Y-%m-%d" %}
-{% assign citation_date = page.citation_year | default: work_date | replace: "-", "/" %}
+{% assign citation_date = page.citation_date | default: work_date | replace: "-", "/" %}
 {% assign work_type = "ScholarlyArticle" %}
 {% case page.type %}
   {% when "chapter" %}{% assign work_type = "Chapter" %}
@@ -47,7 +47,7 @@
       {% endunless %}
     {% endfor %}
   ],
-  "datePublished": {{ page.citation_year | default: work_date | append: "" | jsonify }},
+  "datePublished": {{ page.citation_date | default: work_date | append: "" | jsonify }},
   {% if page.modified %}"dateModified": {{ page.modified | date_to_xmlschema | jsonify }},{% endif %}
   {% if page.abstract %}"abstract": {{ page.abstract | markdownify | strip_html | normalize_whitespace | jsonify }},{% endif %}
   {% if page.type == "article" or page.type == "chapter" %}
