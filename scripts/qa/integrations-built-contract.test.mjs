@@ -86,6 +86,13 @@ test("default production output requires GoatCounter and forbids GA4", async () 
   });
 });
 
+test("citation metadata stays off non-publication pages", async () => {
+  const source = sharedPage().replace("<body>", '<head><meta name="citation_title" content="Paper"></head><body>');
+  await withSite({ "index.html": source }, async (siteDirectory) => {
+    await assert.rejects(validateBuiltIntegrations({ siteDirectory }), /index.html: unexpected citation metadata/);
+  });
+});
+
 test("X profile validation accepts configured handles but not share intents", async () => {
   assert.equal(typeof validateBuiltIntegrations, "function");
   if (!validateBuiltIntegrations) return;

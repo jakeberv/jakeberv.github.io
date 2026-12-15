@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { validateBuiltPublications } from "./publication-metadata.mjs";
 
 const modulePath = fileURLToPath(import.meta.url);
 const repoRoot = path.resolve(path.dirname(modulePath), "../..");
@@ -72,6 +73,9 @@ export async function validateBuiltIntegrations({
 
   for (const file of htmlFiles) {
     const source = await readFile(file.absolutePath, "utf8");
+    if (!file.relativePath.startsWith("publication/") && /<meta name="citation_/.test(source)) {
+      violations.push(file.relativePath + ": unexpected citation metadata outside a publication");
+    }
     const isSharedPage = /<script[^>]+type=["']module["'][^>]+main\.min\.js/.test(source);
     const hasShare = /class=["'][^"']*page__share(?:\s|["'])/.test(source);
     const goatLoaders = occurrences(source, /data-goatcounter=/g);
@@ -151,6 +155,8 @@ async function main() {
   const options = parseArguments(process.argv.slice(2));
   if (!Object.hasOwn(options, "expectedGa4Id")) options.expectedGa4Id = await readConfiguredGa4Id();
   const result = await validateBuiltIntegrations(options);
+  const publications = await validateBuiltPublications(options);
+  console.log(`Verified metadata for ${publications} publications.`);
   console.log(
     `Rendered integration contract passed: ${result.sharedPages}/${result.htmlFiles} shared pages, `
       + `${result.sharePages} share pages, ${result.ga4Pages} GA4 pages.`,

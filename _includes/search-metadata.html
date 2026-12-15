@@ -1,7 +1,10 @@
 {% if page.search != false %}
   {% assign search_title = page.search_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once %}
-  {% assign search_description_source = page.search_description | default: page.excerpt %}
-  {% assign search_description = search_description_source | markdownify | strip_html | strip_newlines | strip | escape_once %}
+  {% if page.collection == "publications" and page.search_description == nil %}
+    {% capture search_description %}{% include publication-description.html %}{% endcapture %}
+  {% else %}
+    {% assign search_description = page.search_description | default: page.excerpt | markdownify | strip_html | strip_newlines | strip | escape_once %}
+  {% endif %}
   {% if search_description == "" %}
     {% assign search_description = site.description | escape_once %}
   {% endif %}

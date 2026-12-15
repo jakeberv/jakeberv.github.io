@@ -28,13 +28,12 @@ Canonical URL
   {% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}
 </title>
 
-{%- comment -%}
-Meta description (from page.description OR page.excerpt OR site.description)
-Also reuse for OpenGraph description.
-{%- endcomment -%}
-{% assign seo_description = page.description | default: page.excerpt | default: site.description %}
+{% if page.collection == "publications" %}
+  {% capture seo_description %}{% include publication-description.html %}{% endcapture %}
+{% else %}
+  {% assign seo_description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | strip_newlines | escape_once %}
+{% endif %}
 {% if seo_description %}
-  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
   <meta name="description" content="{{ seo_description }}">
   <meta property="og:description" content="{{ seo_description }}">
 {% endif %}
@@ -166,28 +165,8 @@ Site social JSON-LD (Person/Organization + sameAs)
   </script>
 {% endif %}
 
-{%- comment -%}
-ScholarlyArticle JSON-LD for publication pages
-Uses your existing front matter keys: title, date, modified, venue, link
-{%- endcomment -%}
 {% if page.collection == "publications" %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "name": {{ page.title | markdownify | strip_html | strip_newlines | escape_once | jsonify }},
-  "author": {
-    "@type": "Person",
-    "name": {{ site.author.name | jsonify }},
-    "url": {{ site.url | jsonify }}
-  },
-  {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
-  {% if page.modified %}"dateModified": "{{ page.modified | date_to_xmlschema }}",{% endif %}
-  "url": {{ page.url | absolute_url | jsonify }},
-  {% if page.venue %}"publisher": {"@type": "Organization","name": {{ page.venue | jsonify }}},{% endif %}
-  {% if page.link %}"sameAs": [{{ page.link | jsonify }}]{% else %}"sameAs": []{% endif %}
-}
-</script>
+  {% include publication-metadata.html %}
 {% endif %}
 
 {%- comment -%}

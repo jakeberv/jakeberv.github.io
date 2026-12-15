@@ -103,6 +103,8 @@ Phase 8 provides dependency-free, validation-first Python generators for future 
 
 Inputs may be UTF-8 CSV or TSV with headers in any order. Pipe-delimited fields represent publication tags, authors, student authors, method families, and method tags. Full schemas and exit-code behavior are documented in `markdown_generator/readme.md`.
 
+Run `npm run audit:publications` to compare public records with Crossref on demand. It reports suggested changes without editing files. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and how to review results.
+
 Publication inputs may include `slides_url` and `bibtex_url`; generated front matter uses the AcademicPages-compatible `slidesurl` and `bibtexurl` keys. Existing publication records remain unchanged, and the actions render only when those fields are populated.
 
 The generator directory is development-only and excluded from `_site`, including its historical notebooks, spreadsheet, sample inputs, and BibTeX script. The artifact checks reject unexpected HTML routes and internal documentation.
@@ -120,7 +122,7 @@ The shared browser bundle follows the AcademicPages v0.9 asset model with local 
 - `npm run check:comments:built` verifies that the default production site emits no comment UI or provider requests.
 - `npm run check:icons` verifies the Font Awesome version, assets, delivery, markup, and icon-name contract.
 - `npm run check:integrations` verifies analytics dispatch, author-profile hooks, X presentation, and modern sharing.
-- `npm run check:integrations:built` verifies analytics and sharing in the rendered production site.
+- `npm run check:integrations:built` verifies analytics, sharing, publication metadata and local publication PDFs in the rendered production site.
 - `npm run check:js` verifies the committed bundle without rewriting it.
 - `npm run check:scientific` verifies the opt-in MathJax, Mermaid, and Plotly runtime contract.
 - `npm run check:search` verifies the Pagefind dependency, indexing markers, metadata, exclusions, modal, theme, preview, and workflow contracts.
