@@ -1,0 +1,23 @@
+# Public profiles in activation order. The first is the baseline.
+# Activation dates control site rendering, independently of displayed dates.
+michigan:
+  institution: University of Michigan
+  title: Eric and Wendy Schmidt AI in Science Postdoctoral Fellow
+  program_url: https://midas.umich.edu/news/michigan-institute-for-data-science-announces-new-fellows/
+  display_dates: 2023–2026
+  location: Ann Arbor, Michigan
+  email: jberv@umich.edu
+  description: Evolutionary Biologist and Schmidt AI in Science Fellow at the University of Michigan
+
+charlotte:
+  effective_date: "2027-01-04"
+  display_start: January 2027
+  institution: University of North Carolina at Charlotte
+  short_name: UNC Charlotte
+  title: Assistant Professor
+  department: Department of Bioinformatics and Genomics
+  department_url: https://cci.charlotte.edu/departments/department-of-bioinformatics-and-genomics/
+  college: College of Computing and Informatics
+  location: Charlotte, North Carolina
+  email: jacob.berv@charlotte.edu
+  description: Evolutionary biologist and Assistant Professor in the Department of Bioinformatics and Genomics at UNC Charlotte
