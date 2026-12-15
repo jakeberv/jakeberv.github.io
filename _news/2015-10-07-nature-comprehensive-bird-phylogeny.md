@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2015-12-15-nature-comprehensive-bird-phylogeny/
 title: "Publication: Comprehensive Phylogeny of Birds in Nature"
 date: 2015-10-07
 layout: archive

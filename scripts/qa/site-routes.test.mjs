@@ -127,3 +127,23 @@ test("the Jekyll overlay keeps eligible Altmetric files and excludes withheld so
   assert.ok(exclude.includes("data/altmetric/raw/later.csv"));
   assert.ok(!exclude.includes("data/altmetric/raw/open.csv"));
 });
+
+test("historical paths follow their destination's release date and never enter search", t => {
+  const { root, write } = fixture(t);
+  write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: /news/original/\n---\n");
+  write("_publications/2024-preprint.md",
+    "---\ndate: 2026-05-01\npermalink: /publication/paper\nredirect_from: [/publication/1/old, /publication/earlier]\n---\n");
+  const before = siteRoutes(root, "2026-04-30");
+  const after = siteRoutes(root, "2026-05-01");
+  for (const alias of ["news/original/index.html", "publication/1/old.html", "publication/earlier.html"]) {
+    assert.ok(!before.html.includes(alias));
+    assert.ok(after.html.includes(alias));
+    assert.ok(!after.search.includes(alias));
+  }
+  for (const alias of ["/news/../", "https://example.org", "/publication/wrong"]) {
+    write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: " + alias + "\n---\n");
+    assert.throws(() => siteRoutes(root, "2026-04-30"), /invalid redirect_from/);
+  }
+  write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: /news/2026-01-01-early/\n---\n");
+  assert.throws(() => siteRoutes(root, "2026-04-30"), /duplicate expected HTML route/);
+});

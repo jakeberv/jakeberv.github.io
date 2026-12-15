@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2020-11-12-umass-boston-seminar/
 title: "Invited Seminar: University of Massachusetts Boston Biology"
 date: 2020-11-20
 layout: archive

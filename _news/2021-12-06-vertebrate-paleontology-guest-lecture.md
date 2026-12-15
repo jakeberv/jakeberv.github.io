@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2021-12-05-vertebrate-paleontology-guest-lecture/
 title: "Guest Lecture: Evolution of Birds for Vertebrate Paleontology"
 date: 2021-12-06
 layout: archive

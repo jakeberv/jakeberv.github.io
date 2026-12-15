@@ -35,6 +35,8 @@ This template defines the recommended schema for files in `_news/`.
 - `tags` (array of canonical slugs from `_data/news_tags.yml`)
 - `pinned` (boolean; when `true`, item is eligible for homepage `Pinned News`)
 
+If a public URL changes, list previous news paths such as `/news/earlier-slug/`, including the trailing slash in `redirect_from` on the destination record. The build generates HTML aliases only when the record is eligible. Keep aliases out of Pagefind and the sitemap. Route checks reject collisions even for future releases.
+
 ## Canonical tag taxonomy
 - Source of truth: `_data/news_tags.yml`
 - Tag values in news front matter must use `slug` values from that file.

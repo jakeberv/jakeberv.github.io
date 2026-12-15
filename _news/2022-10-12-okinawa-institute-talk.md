@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2022-10-15-okinawa-institute-talk/
 title: "Invited Talk at the Okinawa Institute of Science and Technology"
 date: 2022-10-12
 layout: archive

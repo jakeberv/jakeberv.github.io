@@ -44,6 +44,8 @@ Recommended (but historically used in many files):
 
 ---
 
+If a public URL changes, list previous publication paths such as `/publication/old_ID`, without a trailing slash in `redirect_from` on the destination record. The build generates HTML aliases only when the record is eligible. Keep aliases out of Pagefind and the sitemap. Route checks reject collisions even for future releases.
+
 ## Citation metadata and descriptions
 
 Publication pages use `_includes/publication-metadata.html` to emit Highwire citation tags and Schema.org JSON-LD. The ordered `authors` list supplies one tag and one structured entry per author. Mark group names in `organization_authors` using the exact same spelling. Contribution asterisks belong only in the visible byline.
