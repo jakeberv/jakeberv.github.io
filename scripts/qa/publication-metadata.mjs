@@ -51,6 +51,19 @@ export function validateSource(p) {
     assert.equal(decodeURIComponent(new URL(p.link).pathname.slice(1)).toLowerCase(),
       p.doi.toLowerCase(), "link must match DOI");
   }
+  if (p.accepted_venue) {
+    assert.equal(p.type, "preprint", "remove in-press status when recording the published version");
+    assert.match(p.status_source || "", /^https:\/\//, "in-press status requires a source");
+  }
+  if (p.issue_date) assert.match(p.issue_date, /^\d{4}-(0[1-9]|1[0-2])$/);
+  if (p.resources !== undefined) {
+    assert.ok(Array.isArray(p.resources), "expected a resource list");
+    for (const { kind, label, url } of p.resources) {
+      assert.ok(["data", "code", "software", "supplement", "archive", "link"].includes(kind), "invalid resource kind");
+      assert.ok(label?.trim(), "missing resource label");
+      assert.equal(new URL(url).protocol, "https:", "use HTTPS for external resources");
+    }
+  }
   if (p.paperurl !== undefined) {
     const pdf = new URL(p.paperurl, "https://local.invalid/");
     assert.ok(!doiHost.test(pdf.hostname) && p.paperurl !== p.link &&
@@ -135,7 +148,8 @@ function validateDisplay(p, html, index) {
   const actions = html.match(/<nav class="publication-actions"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const targets = [...actions.matchAll(/href="([^"]+)"/g)].map(match => decode(match[1]));
   assert.equal(new Set(targets).size, targets.length, "duplicate resource link");
-  for (const url of [p.paperurl, p.free_access_url, p.data_url, p.supplement_url, p.github, p.code, p.project_url]) {
+  for (const url of [p.paperurl, p.free_access_url, p.data_url, p.supplement_url, p.github, p.code, p.project_url,
+    ...(p.resources || []).map(item => item.url)]) {
     if (url) assert.ok(targets.includes(url) && index.includes(url), "missing resource " + url);
   }
   if (!p.bibtexurl && !p.bibtex_url) {

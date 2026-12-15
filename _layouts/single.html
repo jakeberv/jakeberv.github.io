@@ -47,6 +47,7 @@ layout: default
           <div class="publication-detail">
             {% include publication-byline.html paper=page full=true %}
             <p class="publication-venue"><i>{{ page.venue | escape_once }}</i> · {{ bibliographic_date | slice: 0, 4 }}{% if page.type == "preprint" %} · Preprint{% endif %}</p>
+            {% if page.accepted_venue %}<p><a href="{{ page.status_source | escape_once }}">In press at <i>{{ page.accepted_venue | escape_once }}</i></a></p>{% endif %}
             {% if page.award %}<p><strong>{{ page.award | escape_once }}</strong></p>{% endif %}
             <nav class="publication-actions" aria-label="Publication resources">{% include publication-actions.html paper=page full=true %}</nav>
           </div>

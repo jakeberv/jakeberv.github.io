@@ -12,6 +12,10 @@ last_page: "3076.e15"
 paperurl: "/files/pdf/papers/Balakrishnan_et_al_2026.pdf"
 link: "https://doi.org/10.1016/j.cub.2026.05.021"
 doi: "10.1016/j.cub.2026.05.021"
+resources:
+  - kind: archive
+    label: Manakin data archive
+    url: https://doi.org/10.5281/zenodo.18416735
 type: article
 tags: [birds, phylogenomics, molecular-evolution, behavior, life-history]
 method_families:

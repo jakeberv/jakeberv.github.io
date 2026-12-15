@@ -12,6 +12,12 @@
     <a href="{{ target | escape_once }}" class="pub-action" title="{{ label | escape_once }}" target="_blank" rel="noopener"><i class="{{ action.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ label | escape_once }}</span></a>
   {% endif %}
 {% endfor %}
+{% for item in paper.resources %}
+  {% assign field = item.kind %}
+  {% if field == "data" or field == "supplement" %}{% assign field = field | append: "_url" %}{% endif %}
+  {% assign style = site.data.publication_actions | where: "field", field | first %}
+  <a href="{{ item.url | escape_once }}" class="pub-action" title="{{ item.label | escape_once }}" target="_blank" rel="noopener"><i class="{{ style.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ item.label | escape_once }}</span></a>
+{% endfor %}
 {% assign bib_url = paper.bibtexurl | default: paper.bibtex_url %}
 {% unless bib_url %}
   {% capture bib %}{% include publication-bibtex.html paper=paper %}{% endcapture %}

@@ -253,3 +253,11 @@ citation: "..."
 ### Authorship evidence
 
 Store unmarked names in published order. Contribution lists use exact matches and can overlap. Use the paper’s byline and contact notes, and keep advisee designations curated by the site owner. The Prum and Hughes papers retain their existing shared-first labels. Berv & Field and Balakrishnan report equal contribution. Keep consortium names intact in `organization_authors` and retain the complete byline even when the index shortens it. An omitted role means unrecorded.
+
+### Resource actions and publication status
+
+Use the existing single fields for primary links. Use resource_labels to customize a primary label. Add further destinations to resources, an ordered list of objects with kind, label and an HTTPS url. Supported kinds are data, code, software, supplement, archive and link. Distinguish reused software or input data from outputs. Both views use the shared action include and the rendered contract rejects duplicate destinations.
+
+A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
+
+Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas and Weeks preprints remain accessible at their existing paths. Direct the main PDF action to the selected version and keep free-reading links separate.

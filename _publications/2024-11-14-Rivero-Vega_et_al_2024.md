@@ -8,8 +8,13 @@ venue: 'bioRxiv'
 citation_date: "2024-11-15"
 paperurl: '/files/pdf/papers/Rivero_Vega_et_al_2024.pdf'
 link: 'https://doi.org/10.1101/2024.11.14.623638'
-github: 
 doi: "10.1101/2024.11.14.623638"
+accepted_venue: Paleobiology
+status_source: https://github.com/rarivero/CanonicalLivingFossils#citations
+resources:
+  - kind: archive
+    label: Supplement and code (v0.0.2)
+    url: https://doi.org/10.5281/zenodo.24475371
 type: preprint
 tags: [fishes, morphology, macroevolution]
 method_families:
