@@ -177,6 +177,9 @@ news/2026-06-22-manakin-genomics-current-biology/index.html
 news/2026-06-23-temperature-relative-mass-passerines/index.html
 news/2026-06-26-vertebrate-genomes-project-phase-i-preprint/index.html
 news/2026-07-20-passerine-body-plan-evolution/index.html
+news/2026-10-01-atlantic-forest-climate-genomics/index.html
+news/2026-11-01-international-ornithological-congress-keynote/index.html
+news/2026-12-01-bifrost-methods-in-ecology-and-evolution/index.html
 news/index.html
 posts/index.html
 publication/2014-09-16-Berv_Prum_2014.html
@@ -205,6 +208,7 @@ publication/2026-06-22-Balakrishnan_et_al_2026.html
 publication/2026-06-23-Probst_et_al_2026.html
 publication/2026-06-26-Formenti_et_al_2026.html
 publication/2026-07-20-Berv_et_al_2026.html
+publication/2026-10-01-Bertola_et_al_2026.html
 publications/index.html
 research/index.html
 research/neotropical_biogeo/index.html

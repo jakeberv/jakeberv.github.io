@@ -21,7 +21,7 @@ tags:
   - publication
   - software_release
 ---
-Jacob Berv and collaborators posted the bioRxiv preprint "*bifrost*: an R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics." [bioRxiv preprint](https://doi.org/10.64898/2026.04.12.718036)
+Jacob Berv and collaborators posted the bioRxiv preprint "*bifrost*: an R package for scalable inference of phylogenetic shifts in multivariate evolutionary dynamics." [bioRxiv preprint](https://doi.org/10.64898/2026.04.12.718036) · [Published article in *Methods in Ecology and Evolution*](https://doi.org/10.1111/2041-210x.70442)
 
 <!--news-excerpt-->
 The preprint introduces *bifrost*, an R package for scalable inference of phylogenetic shifts in multivariate trait evolution.

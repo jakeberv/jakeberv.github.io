@@ -4,8 +4,8 @@ import test from "node:test";
 const contract = await import("./search-built-contract.mjs");
 
 const expectedTypeCounts = {
-  News: 171,
-  Publications: 27,
+  News: 174,
+  Publications: 28,
   Research: 5,
   Software: 1,
   Talks: 2,
@@ -34,7 +34,7 @@ test("the built-search validator accepts exact routes and content types", () => 
   }
 
   const result = contract.validateSearchPages({ pages, expectedRoutes, expectedTypeCounts });
-  assert.equal(result.pages, 211);
+  assert.equal(result.pages, 215);
   assert.deepEqual(result.typeCounts, expectedTypeCounts);
 });
 
@@ -78,7 +78,7 @@ test("the Pagefind bundle inventory requires component assets and forbids playgr
   ];
   const entrySource = JSON.stringify({
     version: "1.5.2",
-    languages: { en: { page_count: 211 } },
+    languages: { en: { page_count: 215 } },
   });
   assert.equal(contract.validatePagefindInventory(valid, { entrySource }).files, valid.length);
   assert.throws(
@@ -102,6 +102,6 @@ test("the Pagefind bundle inventory requires component assets and forbids playgr
         languages: { en: { page_count: 208 } },
       }),
     }),
-    /Pagefind indexed-page count: expected 211, found 208/,
+    /Pagefind indexed-page count: expected 215, found 208/,
   );
 });
