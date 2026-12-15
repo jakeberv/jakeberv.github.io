@@ -170,3 +170,34 @@ test("live probes require the deployed version and sample only released URLs", a
   const broken = url => url.endsWith("/tags/") ? new Response("", { status: 404 }) : get(url);
   await assert.rejects(verifyDeployment("expected", root, "2026-05-01", broken), /tags.*HTTP 404/);
 });
+
+test("the Charlotte switch changes the deployment marker once without changing routes", t => {
+  const { root, write } = fixture(t);
+  write("_data/appointments.yml", readFileSync(new URL("../../_data/appointments.yml", import.meta.url)));
+  const before = siteRoutes(root, "2027-01-03");
+  const launch = siteRoutes(root, "2027-01-04");
+  const after = siteRoutes(root, "2027-01-05");
+  assert.deepEqual(before.html, launch.html);
+  assert.deepEqual(before.search, launch.search);
+  assert.notEqual(fingerprint("same", before), fingerprint("same", launch));
+  assert.equal(fingerprint("same", launch), fingerprint("same", after));
+  for (const [date, expected] of [["03", "michigan"], ["04", "charlotte"], ["05", "charlotte"]]) {
+    const overlay = parse(buildOverlay(root, "2027-01-" + date));
+    assert.equal(overlay.appointment_id, expected);
+    assert.match(overlay.description, expected === "michigan" ? /University of Michigan/ : /UNC Charlotte/);
+  }
+});
+
+test("invalid or ambiguous profile activation dates cannot silently switch contacts", t => {
+  const { root, write } = fixture(t);
+  const overlay = () => buildOverlay(root, "2027-01-03");
+  write("_data/appointments.yml", "first: {effective_date: 2027-01-04}");
+  assert.throws(overlay, /undated baseline/);
+  write("_data/appointments.yml", "first: {}\nsecond: {effective_date: 2027-02-30}");
+  assert.throws(overlay, /valid YYYY-MM-DD/);
+  for (const date of ["2027-01-04", "2027-01-03"]) {
+    write("_data/appointments.yml",
+      "first: {}\nsecond: {effective_date: 2027-01-04}\nthird: {effective_date: " + date + "}");
+    assert.throws(overlay, /must increase/);
+  }
+});

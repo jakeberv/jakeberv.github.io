@@ -9,7 +9,7 @@ const origin = "https://jakeberv.com";
 // Publish only a digest, never the names or dates of upcoming entries.
 export function fingerprint(sha, routes) {
   if (!sha) throw new Error("Missing GitHub commit SHA");
-  return createHash("sha256").update(JSON.stringify([sha, routes.html, routes.search, routes.appointmentId])).digest("hex");
+  return createHash("sha256").update(JSON.stringify([sha, routes.html, routes.search, routes.appointment.id])).digest("hex");
 }
 
 export async function needsBuild(expected, get = fetch) {

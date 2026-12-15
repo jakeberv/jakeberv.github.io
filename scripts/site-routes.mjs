@@ -45,7 +45,7 @@ function activeAppointment(directory, asOf) {
     if (start <= asOf) active = id;
     previous = start;
   }
-  return active;
+  return { id: active, description: profiles[active].description };
 }
 
 export function collectionEntries(directory, collection, asOf) {
@@ -113,13 +113,13 @@ export function siteRoutes(directory = root, asOf = process.env.SITE_DATE || sit
       if (item.searchable) types.set(item.route, item.type);
     }
   }
-  return { appointmentId: activeAppointment(directory, asOf), html: html.sort(), search: [...types.keys()].sort(), types, excluded };
+  return { appointment: activeAppointment(directory, asOf), html: html.sort(), search: [...types.keys()].sort(), types, excluded };
 }
 
 // Jekyll 3 suppresses future output files but can still expose documents in
 // Liquid collections and Atom feeds. Exclude them before Jekyll reads them.
 export function buildOverlay(directory, asOf, mentionsPath) {
-  const { excluded, appointmentId } = siteRoutes(directory, asOf);
+  const { excluded, appointment } = siteRoutes(directory, asOf);
   // Jekyll copies raw CSVs as static files. Only publish sources present
   // in the freshly filtered export when a publication is withheld.
   if (excluded.some(file => file.startsWith("_publications/"))) {
@@ -134,7 +134,11 @@ export function buildOverlay(directory, asOf, mentionsPath) {
       excluded.push(raw);
     }
   }
-  return stringify({ appointment_id: appointmentId, exclude: [...readConfig(directory).exclude, ...excluded] });
+  return stringify({
+    appointment_id: appointment.id,
+    description: appointment.description, // Collection feed subtitles use site.description.
+    exclude: [...readConfig(directory).exclude, ...excluded],
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

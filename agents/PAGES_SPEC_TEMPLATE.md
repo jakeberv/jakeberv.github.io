@@ -37,6 +37,14 @@ This template defines the recommended schema and conventions for files in `_page
 Use an existing layout pattern unless there is an explicit reason to add a new one.
 If `layout` is omitted, Jekyll defaults in `_config.yml` currently apply `layout: single` for pages.
 
+## Public profile and lab
+
+- Store public appointments in `_data/appointments.yml` in activation order. Keep the first entry undated. Use a quoted ISO calendar date for each later `effective_date`. It controls the website switch independently of `display_start` and `display_dates`.
+- Each entry supplies institution, title, location, email and a plain-text description. The sidebar prefers `short_name`. Keep the portrait, personal bio and social links in `_config.yml`. Page-specific authors retain their own details.
+- `_data/lab.yml` supplies the public name, host appointment key, recruitment flag and opportunity list. The homepage invites applicants before and after launch while recruiting is enabled. The contact link, sidebar and terms page use the active email.
+- On January 4, 2027 the Charlotte profile replaces Michigan. Background lists the department link and college, moves the Schmidt fellowship into the timeline and uses the unmodified [official primary mark](https://ucomm.charlotte.edu/the-charlotte-brand/downloadable-assets/logo/) on white with clear space. Keep past scholarship and news intact.
+- When adding another institution, review the appointment wording, logo, affiliation list, lab host and timeline in `_pages/background.md` and `_pages/about.md`. Only store information intended for public release, including in future entries.
+
 ## Permalink conventions
 
 - Keep permalinks stable once published.

@@ -11,7 +11,7 @@ search_type: Pages
 {% assign fellowship = site.data.appointments.michigan %}
 <div class="bg-page">
 
-<div class="bg-current">
+<div class="bg-current bg-current--{{ appointment_id }}">
 <div class="bg-current__text" markdown="1">
 <p class="bg-kicker">Current</p>
 
