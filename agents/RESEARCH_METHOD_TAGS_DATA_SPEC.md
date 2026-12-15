@@ -64,3 +64,17 @@ Use `genome_environment_association` for explicit tests of relationships between
 - Validator behavior:
   - no deprecated alias fallback; publication front matter must use canonical method IDs
   - unknown IDs, family mismatches, missing co-tag constraints, and orphan method families are hard failures
+
+## Evidence for publication tags
+
+Classify analyses performed in the paper, including consortium analyses. The tags describe the publication as a whole. They do not assign individual author contributions. Check the methods and supporting material before assigning a tag from a keyword, cited work or reused dataset. Keep editorial confidence separate from automated validation.
+
+| Example | Evidence and scope |
+| --- | --- |
+| Feo and Pegan | The *BEAST species tree and LAMARC theta estimates support coalescent inference. Neutrality simulations alone would be insufficient. Pegan estimates relative branching times in Coevol and compares regressions by AICc. |
+| Fecchio and Probst | Phylogenetic random effects support hierarchical modeling. Fecchio models spatial infection patterns. Probst fits mixed models with MCMCglmm. |
+| Hughes, Berv 2024 and Strauch | Distinguish substrate reconstructions, shifts in life-history optima and the tempo of jaw transitions from tests of diversification rates. |
+| Weeks 2025 | Withholding observations tests multivariate imputation accuracy. Benchmarking image measurements against manual measurements is separate from power analysis. |
+| Balakrishnan and Formenti | RAD-seq diversity comparisons and PSMC demographic reconstructions support population-genomics coverage. Formenti also reconstructs ancestral states and uses phylogenetic mixed models. |
+
+Regenerate the summaries with `npm run build:publication-stats` and check the topic and method registries after curation. Keep derived counts out of templates.

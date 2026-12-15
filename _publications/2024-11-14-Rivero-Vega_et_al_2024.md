@@ -41,6 +41,7 @@ method_tags:
   - geometric_morphometrics
   - deep_time_hypothesis_testing
   - total_evidence_synthesis
+  - ou_process_trait_models
 method_tag_confidence: high
 featured: false
 corresponding_author: ["Rivero-Vega, R. A."]

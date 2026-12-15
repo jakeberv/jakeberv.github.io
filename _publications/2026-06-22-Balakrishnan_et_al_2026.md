@@ -17,12 +17,14 @@ resources:
     label: Manakin data archive
     url: https://doi.org/10.5281/zenodo.18416735
 type: article
-tags: [birds, phylogenomics, molecular-evolution, behavior, life-history]
+tags: [birds, phylogenomics, molecular-evolution, behavior, life-history, population-genomics]
 method_families:
   - comparative_trait_modeling
   - model_selection_uncertainty
   - phenotypic_quantification
   - integrative_synthesis
+  - population_genomic_inference
+  - genomic_data_generation
 method_tags:
   - phylogenetic_comparative_methods
   - ancestral_state_reconstruction
@@ -34,6 +36,10 @@ method_tags:
   - sexual_selection_inference
   - ecology_life_history_integration
   - multi_source_trait_synthesis
+  - snp_ddrad_population_genomics
+  - reference_genome_curation
+  - long_read_scaffolding
+  - bayes_factor_model_comparison
 method_tag_confidence: medium
 featured: false
 corresponding_author: ["Balakrishnan, C. N.","Toda, Y.","Baldwin, M. W."]
