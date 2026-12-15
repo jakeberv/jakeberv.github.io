@@ -7,8 +7,6 @@
 {% endif %}
 
 {% assign link_url = post.link | default: "" | strip %}
-{% assign slides_url = post.slidesurl | default: post.slides_url | default: "" | strip %}
-{% assign bibtex_url = post.bibtexurl | default: "" | strip %}
 {% assign doi_value = post.doi | default: "" | strip %}
 {% assign link_lc = link_url | downcase %}
 {% if doi_value == "" and link_lc contains "doi.org/" %}

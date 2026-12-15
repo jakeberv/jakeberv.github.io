@@ -1,5 +1,7 @@
 {% assign paper = include.paper %}
 {% for action in site.data.publication_actions %}
+  {% comment %}The list already shows the DOI or publisher link beside the venue.{% endcomment %}
+  {% if action.field == "link" and include.full != true %}{% continue %}{% endif %}
   {% assign target = paper[action.field] %}
   {% assign label = paper.resource_labels[action.field] | default: action.label %}
   {% if action.field == "link" and paper.doi %}

@@ -17,13 +17,14 @@ export function publicationLinks(root, date, papers) {
   const issues = [];
   const ids = new Map();
   for (const paper of papers) {
-    const { doi, preprint_doi, software_id, software_role } = paper.metadata;
+    const { doi, preprint_doi, software_id, software_role, type, link } = paper.metadata;
     for (const id of [doi, preprint_doi].filter(Boolean)) {
       if (ids.has(id.toLowerCase())) issues.push(paper.source + " duplicates DOI in " + ids.get(id.toLowerCase()));
       ids.set(id.toLowerCase(), paper.source);
     }
-    if (preprint_doi && (!doi || !/^10\.\d{4,9}\/\S+$/.test(preprint_doi) || paper.metadata.type === "preprint")) {
-      issues.push(paper.source + " needs a distinct published and preprint DOI");
+    if (preprint_doi && (!(doi || link) || !/^10\.\d{4,9}\/\S+$/.test(preprint_doi) ||
+        !["article", "chapter"].includes(type))) {
+      issues.push(paper.source + " needs a published article or chapter and a valid preprint DOI");
     }
     if (software_id || software_role) {
       if (!/^[a-z0-9-]+$/.test(software_id || "") || !software_role) issues.push(paper.source + " needs software_id and software_role");
@@ -44,4 +45,17 @@ export function publicationLinks(root, date, papers) {
   const unmatched = news.filter(n => n.eligible && n.metadata.tags?.includes("publication") &&
     !n.metadata.related_publications?.length).map(n => n.source);
   return { links, issues, unmatched };
+}
+
+const actions = parse(readFileSync(new URL("../_data/publication_actions.yml", import.meta.url), "utf8"));
+
+export function publicationTargets(paper) {
+  const fields = { ...paper, slidesurl: paper.slidesurl || paper.slides_url };
+  if (paper.doi) fields.link = "https://doi.org/" + paper.doi;
+  return [...new Set([
+    ...actions.map(action => fields[action.field]),
+    paper.preprint_doi && "https://doi.org/" + paper.preprint_doi,
+    paper.bibtexurl || paper.bibtex_url,
+    ...(paper.resources || []).map(item => item.url),
+  ].filter(Boolean))];
 }

@@ -283,7 +283,7 @@ class CanonicalPublication:
 
 
 def is_preprint_doi(doi: str) -> bool:
-    return bool(doi and doi.startswith(("10.1101/", "10.64898/")))
+    return bool(doi and doi.startswith(("10.1101/", "10.64898/", "10.7287/peerj.preprints.")))
 
 
 def looks_like_preprint(venue: str, doi: str) -> bool:

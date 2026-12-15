@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { open, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { publicationLinks } from "../publication-links.mjs";
+import { publicationLinks, publicationTargets } from "../publication-links.mjs";
 import { parse } from "yaml";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
 
@@ -139,7 +139,8 @@ export function validatePage(p, html, base) {
   }
 }
 
-function validateDisplay(p, html, index) {
+function validateDisplay(p, html, card) {
+  assert.ok(card, "missing publication card");
   assert.equal(html.match(/class="publication-citation"/g)?.length, 1, "expected one citation");
   assert.equal(html.match(/Recommended citation/gi)?.length, 1, "duplicate citation in body");
   const byline = html.match(/<div class="publication-detail">([\s\S]*?)<nav/)[1];
@@ -149,16 +150,26 @@ function validateDisplay(p, html, index) {
   const actions = html.match(/<nav class="publication-actions"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const targets = [...actions.matchAll(/href="([^"]+)"/g)].map(match => decode(match[1]));
   assert.equal(new Set(targets).size, targets.length, "duplicate resource link");
-  for (const url of [p.paperurl, p.free_access_url, p.data_url, p.supplement_url, p.github, p.code, p.project_url,
-    ...(p.resources || []).map(item => item.url)]) {
-    if (url) assert.ok(targets.includes(url) && index.includes(url), "missing resource " + url);
+  for (const url of publicationTargets(p)) {
+    assert.ok(targets.includes(url), "missing resource " + url);
+    assert.equal(card.split('href="' + url + '"').length - 1, 1, "expected one card link to " + url);
   }
   if (!p.bibtexurl && !p.bibtex_url) {
     const bib = targets.find(url => url.startsWith("data:application/x-bibtex"));
-    assert.ok(bib && index.includes(bib), "missing BibTeX download");
+    assert.ok(bib && card.includes(bib), "missing BibTeX download");
     const entry = decodeURIComponent(bib.slice(bib.indexOf(",") + 1));
     assert.ok(entry.includes("year = {" + (p.citation_date || p.date).slice(0, 4) + "}"));
     assert.equal(entry.match(/  author = \{(.+)\},/)[1].split(" and ").length, p.authors.length);
+  }
+}
+
+export async function validateLocalPdf(directory, url) {
+  const file = await open(path.join(directory, new URL(url, "https://local.invalid").pathname), "r");
+  try {
+    const { buffer } = await file.read(Buffer.alloc(5));
+    assert.equal(buffer.toString(), "%PDF-", "invalid local PDF");
+  } finally {
+    await file.close();
   }
 }
 
@@ -170,6 +181,7 @@ export async function validateBuiltPublications({ siteDirectory = path.join(root
   const { issues, links } = publicationLinks(root, date, entries);
   assert.deepEqual(issues, [], "publication relationships");
   const index = decode(await readFile(path.join(siteDirectory, "publications/index.html"), "utf8"));
+  const cards = index.match(/<article class="pub-entry[\s\S]*?<\/article>/g) || [];
   let count = 0;
   for (const { metadata, eligible, route, source } of entries) {
     if (!eligible) continue;
@@ -177,21 +189,15 @@ export async function validateBuiltPublications({ siteDirectory = path.join(root
       validateSource(metadata);
       const html = await readFile(path.join(siteDirectory, route), "utf8");
       validatePage(metadata, html, base);
-      validateDisplay(metadata, html, index);
+      const card = cards.find(item => item.includes('href="' + base + metadata.permalink + '"') ||
+        item.includes('href="' + metadata.permalink + '"'));
+      validateDisplay(metadata, html, card);
       for (const url of links.get(metadata.permalink)) {
         const referrer = await readFile(path.join(siteDirectory, url.split("#")[0], "index.html"), "utf8");
         assert.ok(html.includes('href="' + url + '"') && referrer.includes('href="' + metadata.permalink + '"'),
           "missing reciprocal link with " + url);
       }
-      if (metadata.paperurl?.startsWith("/")) {
-        const file = await open(path.join(siteDirectory, new URL(metadata.paperurl, base).pathname), "r");
-        try {
-          const { buffer } = await file.read(Buffer.alloc(5));
-          assert.equal(buffer.toString(), "%PDF-", "invalid local PDF");
-        } finally {
-          await file.close();
-        }
-      }
+      if (metadata.paperurl?.startsWith("/")) await validateLocalPdf(siteDirectory, metadata.paperurl);
       count++;
     } catch (error) {
       throw new Error(source + ": " + error.message, { cause: error });

@@ -103,7 +103,7 @@ Phase 8 provides dependency-free, validation-first Python generators for future 
 
 Inputs may be UTF-8 CSV or TSV with headers in any order. Pipe-delimited fields represent publication tags, authors, student authors, method families, and method tags. Full schemas and exit-code behavior are documented in `markdown_generator/readme.md`.
 
-Run `npm run audit:publications` to compare public records with Crossref on demand. It reports suggested changes without editing files. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and how to review results.
+Run `npm run audit:publications` locally to compare public records with Crossref and DataCite. Add `-- --maintenance` to check publication candidates, relationships, resource links and archive records. Both modes are read-only and require network access. See the [publication metadata guide](agents/PUBLICATIONS_SPEC_TEMPLATE.md#optional-crossref-audit) for single-DOI checks and interpreting results.
 
 Publication lists and detail pages share annotated bylines and resource links. Jekyll generates the citation and a downloadable BibTeX entry from the same metadata. Imported slides_url and bibtex_url map to slidesurl and bibtexurl. Supplied BibTeX links override generation.
 

@@ -47,6 +47,9 @@ test("Crossref proposals are gated by DOI and title, and preserve online and iss
   const result = compareRecord(paper, { ...record, page: "12–23.e2" });
   assert.deepEqual(result.review, []);
   assert.deepEqual(result.proposed, { volume: "1", first_page: "12", last_page: "23.e2" });
+  const assigned = { ...paper, citation_date: undefined, issue_date: "2026-01" };
+  assert.deepEqual(compareRecord(assigned, record).review, []);
+  assert.deepEqual(compareRecord({ ...assigned, issue_date: "2026-02" }, record).review, ["issue date differs"]);
   const changed = compareRecord({ ...paper, citation_date: undefined },
     { ...record, author: record.author.toReversed(), page: "101", "article-number": "101" });
   assert.deepEqual(changed.proposed, { volume: "1", article_number: "101" });

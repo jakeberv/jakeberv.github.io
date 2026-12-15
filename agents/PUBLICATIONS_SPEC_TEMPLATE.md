@@ -57,9 +57,16 @@ Publication pages use `_includes/publication-metadata.html` to emit Highwire cit
 
 ### Optional Crossref audit
 
-Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. The command reads public DOI metadata and never writes to the collection. Builds do not call Crossref.
+Run `npm run audit:publications` to check public records or `npm run audit:publications -- 10.1111/2041-210x.70442` for one DOI. Use `npm run --silent audit:publications -- --json` for structured results. This local command uses DataCite when Crossref returns a 404. No audit runs during a build, deployment or scheduled workflow. Neither mode edits files.
 
-Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. Missing DOIs, works outside Crossref and discrepancies are review items. Request failures return a nonzero exit status.
+Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. When an issue date is recorded, compare the print date against that assignment. Missing DOIs and discrepancies are review items. Source validation errors and failures of the main metadata requests return a nonzero exit status.
+
+For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, and a `reports` array. Single-DOI and standard JSON reports remain arrays.
+
+- Review missing relationships and corresponding author credits. An unmatched news item can be a standalone report.
+- Check registry preprint relations and inspect journal candidates for preprints. For non-software records without a DOI, check title candidates too. The search requires a matching first surname and substantial title overlap, so renamed papers may be missed. Verify before replacing a preprint or adding a DOI.
+- Review the current CRAN Task View version separately from the cited historical version.
+- The detailed JSON includes archive titles and years from DataCite and local PDF signature checks. HTTP 404 and 410 responses and absent files are reported as `missing`. Timeouts, access challenges and missing PDF signatures are `unverified`. Resource warnings are advisory. Reachability alone cannot verify licensing, availability of every file or scientific relevance.
 
 ### Offline checks
 
@@ -264,4 +271,4 @@ Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas 
 
 ### Related work
 
-Store related_publications as a list of exact canonical publication permalinks on each referring news or research record. Both directions render from these references only when released. A publication can also specify software_id (a card anchor on /software/) and software_role. Use preprint_doi on a journal record for a verified earlier version. Publication DOIs and their aliases must be unique. The built metadata check verifies reciprocal links. Links within authored prose may still cite a specific external edition.
+Store related_publications as a list of exact canonical publication permalinks on each referring news or research record. Both directions render from these references only when released. A publication can also specify software_id (a card anchor on /software/) and software_role. Use preprint_doi on a journal article or chapter for a verified earlier version. A chapter without a DOI keeps its published landing page as the primary link. Publication DOIs and their aliases must be unique. The built metadata check verifies reciprocal links. Links within authored prose may still cite a specific external edition.
