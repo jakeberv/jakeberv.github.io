@@ -1,7 +1,7 @@
-version: 7
+version: 8
 canonical_name: research_method_tags
 description: Canonical, method-first tag registry for landing-page summaries, publication tagging, faceted filtering, and method crosswalks.
-last_updated: 2026-07-23
+last_updated: 2026-12-15
 
 registry_rules:
   source_of_truth: true
@@ -454,6 +454,16 @@ tags:
     aliases: [SNP genotyping, ddRAD workflows, RADseq population genomics]
     keywords: [SNP, ddRAD, RADseq, genotyping]
     priority: core
+  - id: genome_environment_association
+    label: Genome–Environment Association
+    method_family: population_genomic_inference
+    scope: population_scale
+    analysis_type: inference
+    data_modalities: [sequence_data, ecological_data]
+    aliases: [GEA, genotype-environment association]
+    keywords: [environmental gradients, latent factor mixed models, redundancy analysis]
+    usage_notes: Use for direct tests of associations between genomic variation and environmental predictors.
+    priority: supporting
   - id: gene_flow_secondary_contact
     label: Gene-Flow and Secondary-Contact Inference
     method_family: population_genomic_inference
@@ -952,6 +962,7 @@ quick_tag_sets:
   biogeography_page_core_tags:
     - continental_population_genomics
     - snp_ddrad_population_genomics
+    - genome_environment_association
     - coalescent_inference
     - population_structure_admixture
     - introgression_hybridization
@@ -1001,6 +1012,8 @@ software_to_tag_map:
   PhyLUCE:
     - phyluce_pipeline
     - uce_phylogenomics
+  LFMM2:
+    - genome_environment_association
   STRUCTURE:
     - population_structure_admixture
   OUwie:

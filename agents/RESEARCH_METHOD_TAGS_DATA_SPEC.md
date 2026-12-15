@@ -51,6 +51,8 @@ Recommended fields in `_publications/*.md`:
 - `method_tags` (array of tag IDs)
 - `method_tag_confidence` (`high` | `medium` | `low`, optional)
 
+Use `genome_environment_association` for explicit tests of relationships between genomic variants and environmental predictors. Assign `population_structure_admixture` and `ordination_pca` independently when the study reports these analyses. Environmental PCA alone does not establish that genomic structure was examined with PCA.
+
 ## Maintenance rules
 - Keep IDs stable; treat renames as migrations.
 - If adding/removing method families or tags, update:
