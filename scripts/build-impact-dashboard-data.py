@@ -358,9 +358,9 @@ class PublicationRegistry:
             return True
 
         # Try the complete title first. A year may belong to the paper, or
-        # follow a notice label as in "Study–CORRIGENDUM (2026)".
+        # follow a notice label as in "Study–CORRIGENDUM (2026)."
         candidates = [key]
-        year = re.search(r"\(\d{4}\)$", title)
+        year = re.search(r"\(\d{4}\)\W*\Z", title)
         if year:
             candidates.append(normalize_text(title[:year.start()]))
         for candidate in candidates:

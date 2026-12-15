@@ -147,6 +147,30 @@ test("year-stamped correction suffixes are filtered from Scholar and Altmetric",
   assert.deepEqual(report.tracked_dois, ["10.1234/independent", "10.1234/other"]);
 });
 
+test("trailing punctuation after a notice year cannot expose withheld titles or URLs", t => {
+  const { write, read, csv, build } = fixture(t);
+  const notices = [
+    "Hidden study–CORRIGENDUM (2026).",
+    "Correction to: Hidden study (2026).",
+    "Upcoming study — Erratum (2026)…",
+    "Hidden study: Correction (2026).”",
+  ];
+  write("_data/scholar_metrics.json", JSON.stringify({
+    publications: notices.map((title, i) => ({ title, citations: 0, url: "https://example.org/private/" + i })),
+  }));
+  notices.forEach((title, i) => csv("private" + i, "10.1234/private" + i, title));
+  csv("ordinary", "10.1234/ordinary", "Hidden study (2026).");
+  csv("public", "10.1234/public", "Public study–CORRIGENDUM (2026).");
+  csv("other", "10.1234/other", "Hidden study–CORRIGENDUM (2026). Additional research");
+  const dashboard = build();
+  const report = read("impact_reconciliation.json");
+  assert.deepEqual(report.scholar_unmatched, []);
+  assert.deepEqual(report.scholar_ignored_non_research, []);
+  assert.doesNotMatch(JSON.stringify(report), /private/);
+  assert.deepEqual(dashboard.mentions.map(m => m.source_file), ["ordinary.csv", "other.csv", "public.csv"]);
+  assert.equal(dashboard.mentions.at(-1).title, "Public study–CORRIGENDUM (2026).");
+});
+
 test("a fuzzy Scholar match cannot reappear in reconciliation when withheld", t => {
   const { paper, write, read, build } = fixture(t);
   paper("variant", "Rates of change in time and space", "date: 2026-05-01");
