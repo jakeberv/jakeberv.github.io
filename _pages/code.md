@@ -1,4 +1,5 @@
 ---
+sitemap: false
 permalink: /code/
 title: "Code"
 search: false

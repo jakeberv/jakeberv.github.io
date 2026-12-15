@@ -10,8 +10,6 @@ search_type: News
 
 <div class="news-page" data-news-page data-news-scroll-on-click="false">
 
-{% capture _news_feed %}{{ '/feed/news.xml' | relative_url }}{% endcapture %}
-<link rel="alternate" type="application/atom+xml" title="News — {{ site.title }}" href="{{ _news_feed }}">
 <link rel="stylesheet" href="{{ '/assets/css/news-filters.css' | relative_url }}">
 
 {% assign news_items = site.news

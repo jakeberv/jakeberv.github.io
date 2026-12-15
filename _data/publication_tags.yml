@@ -5,8 +5,8 @@
 # type: article
 # tags: [birds, phylogenomics, macroevolution]
 
-version: 3
-updated: 2026-07-23
+version: 4
+updated: 2026-12-15
 
 usage_rules:
   tags_per_item: "3-5 recommended"
@@ -80,6 +80,11 @@ tags:
     label: Phylogenomics
     group: methods
     description: Genome-scale phylogenetic inference.
+
+  - slug: population-genomics
+    label: Population Genomics
+    group: methods
+    description: Genome-wide variation within and among populations and its relationship to environmental conditions.
 
   - slug: phylogeography
     label: Phylogeography

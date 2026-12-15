@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2024-06-24-napc-phenotypic-integration/
 title: "Talk: Phenotypic Integration at the North American Paleontological Congress"
 date: 2024-06-21
 layout: archive

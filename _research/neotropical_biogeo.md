@@ -91,7 +91,7 @@ header:
 </section>
 
 <p class="biogeo-actions biogeo-actions--return">
-  <a class="btn--research" href="https://www.jakeberv.com/research">Return to Research Home</a>
+  <a class="btn--research" href="/research/">Return to Research Home</a>
 </p>
 
 </div>

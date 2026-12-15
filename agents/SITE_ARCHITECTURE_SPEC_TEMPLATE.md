@@ -180,12 +180,17 @@ Notes:
 ## 8) SEO and metadata
 - Global metadata source:
 - Structured data includes:
-- Feed behavior:
-- Robots/sitemap behavior:
+- The source template at `feed.xml` owns the original Atom address and combines the 20 newest eligible news and publication records. IDs follow the collection feeds. `jekyll-feed` skips existing files and continues to generate `/feed/news.xml` and `/feed/publications.xml`. Advertise all three in the page head and footer.
+- Keep `jekyll-sitemap` generation enabled. Exclude HTML redirects, the error page and unused `/code/`, `/collaborators/`, `/posts/` and `/talks-archive/` pages with `sitemap: false`. Revisit that setting when adding public content to those routes. Preserve the existing public paths.
+
+The custom 404 page links directly to the homepage, research, publications, topics and news. Keep the error response at its original URL and avoid third-party recovery scripts.
 
 ## 9) Operational checks
 - Local build passes:
-- Broken links check:
+- Run `npm run check:site-artifact` after a production build with the same `SITE_DATE`. The CLI passes eligible records and their aliases and topics from `scripts/site-routes.mjs` to `scripts/qa/validate-site-links.py`. The six palette builds use the inventory check separately.
+- Check local HTML links and fragments offline, including directory indexes and extensionless publications. Allow the browser’s special `#top` target and leave the separately deployed `/bifrost/` documentation to live checks.
+- Validate sitemap targets, canonical URLs, redirect destinations, bidirectional publication topic links, Atom discovery, stable IDs shared across feeds and the latest eligible records. Test release boundaries without hard-coded page totals.
+- `scripts/deployment-state.mjs --verify` is an optional post-deployment check. Set `GITHUB_SHA` to the deployed commit in its checkout. Verify the route fingerprint before probing public URLs, including up to two current entries per collection. Leave this network check outside the build.
 - Collection item lint checks:
 - Data freshness checks:
 - Known risks:

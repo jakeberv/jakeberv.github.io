@@ -866,6 +866,21 @@
    Scoped to .pubs-page to avoid affecting other archive pages
    ========================================================================== */
 
+.publication-topics {
+  nav, h2 { scroll-margin-top: 96px; }
+  nav ul {
+    columns: 2 15rem;
+    padding: 0;
+    list-style: none;
+  }
+  nav li { break-inside: avoid; }
+  li { margin-bottom: .45rem; }
+  small { color: var(--site-text-muted); }
+  section small { display: block; }
+  section > a { font-size: .8rem; }
+  h2:target { color: var(--global-link-color); }
+}
+
 .pubs-page {
   --pub-title-size: .9rem;
   --pub-text-size: .71rem;

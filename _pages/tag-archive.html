@@ -1,18 +1,43 @@
 ---
 layout: archive
 permalink: /tags/
-title: "Posts by Tags"
+title: "Publications by topic"
+description: "Browse Jacob Berv’s publications by taxon, research method, evolutionary process and environmental context."
 author_profile: true
 search: false
 ---
 
-{% include base_path %}
-{% include group-by-array collection=site.posts field="tags" %}
+{% assign papers = site.publications | where_exp: "p", "p.date <= site.time" | sort: "date" | reverse %}
+{% assign topics = site.data.publication_tags.tags | sort: "label" %}
+<div class="publication-topics">
+  <p><a href="{{ '/publications/' | relative_url }}">View all publications by year</a></p>
+  <nav id="topic-index" aria-label="Publication topics">
+    <ul>
+      {% for topic in topics %}
+        {% assign matches = papers | where_exp: "p", "p.tags contains topic.slug" %}
+        {% if matches.size > 0 %}
+          <li><a href="#{{ topic.slug }}">{{ topic.label | escape_once }}</a> <small>({{ matches.size }})</small></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
 
-{% for tag in group_names %}
-  {% assign posts = group_items[forloop.index0] %}
-  <h2 id="{{ tag | slugify }}" class="archive__subtitle">{{ tag }}</h2>
-  {% for post in posts %}
-    {% include archive-single.html %}
+  {% for topic in topics %}
+    {% assign matches = papers | where_exp: "p", "p.tags contains topic.slug" %}
+    {% if matches.size > 0 %}
+      <section aria-labelledby="{{ topic.slug }}">
+        <h2 id="{{ topic.slug }}" class="archive__subtitle">{{ topic.label | escape_once }}</h2>
+        <ul>
+          {% for paper in matches %}
+            {% assign year = paper.date | date: "%Y" %}
+            <li>
+              <a href="{{ paper.url | relative_url }}">{{ paper.title | strip_html | escape_once }}</a>
+              <small>{{ paper.venue | escape_once }} · {{ paper.citation_date | default: year | slice: 0, 4 }}</small>
+            </li>
+          {% endfor %}
+        </ul>
+        <a href="#topic-index">Back to topics</a>
+      </section>
+    {% endif %}
   {% endfor %}
-{% endfor %}
+</div>

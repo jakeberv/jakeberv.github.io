@@ -32,7 +32,7 @@ search_type: Software
 
       <div class="software-actions">
         📦 <a href="https://github.com/jakeberv/bifrost">Repository</a> &nbsp;•&nbsp;
-        📖 <a href="https://jakeberv.com/bifrost">Documentation (pkgdown)</a> &nbsp;•&nbsp;
+        📖 <a href="https://jakeberv.com/bifrost/">Documentation (pkgdown)</a> &nbsp;•&nbsp;
         📄 <a href="https://jakeberv.com/bifrost/articles/jaw-shape-vignette.html">Getting Started vignette</a> &nbsp;•&nbsp;
         📄 <a href="https://doi.org/10.1111/2041-210x.70442">Software paper: Berv et al. (2026), <em>Methods in Ecology and Evolution</em></a> &nbsp;•&nbsp;
         📄 <a href="https://doi.org/10.1038/s41559-026-03110-5">Empirical application: Berv et al. (2026), <em>Nature Ecology &amp; Evolution</em></a> (<a href="https://rdcu.be/fuxB1">free access</a>)

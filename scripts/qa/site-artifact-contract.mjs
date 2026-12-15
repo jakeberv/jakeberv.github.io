@@ -1,4 +1,6 @@
-import { siteRoutes } from "../site-routes.mjs";
+import { spawnSync } from "node:child_process";
+import { parse } from "yaml";
+import { collectionEntries, siteDate, siteRoutes } from "../site-routes.mjs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -137,8 +139,27 @@ export async function validateSiteArtifact({
   return validateArtifactInventory({ files, expectedRoutes });
 }
 
+export function validateSiteLinks(siteDirectory, origin, records) {
+  const checker = path.join(defaultRepositoryRoot, "scripts/qa/validate-site-links.py");
+  const result = spawnSync("python3", [checker, siteDirectory], {
+    input: JSON.stringify({ origin, records }), encoding: "utf8",
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw contractError(result.stderr.trim().split("\\n"));
+  return result.stdout.trim();
+}
+
 async function main() {
   const result = await validateSiteArtifact();
+  const config = parse(await readFile(path.join(defaultRepositoryRoot, "_config.yml"), "utf8"));
+  const date = process.env.SITE_DATE || siteDate();
+  const records = ["news", "publications"].flatMap(collection =>
+    collectionEntries(defaultRepositoryRoot, "_" + collection, date).map(
+      ({ url, route, aliases, eligible, date, metadata }) =>
+        ({ collection, url, route, aliases, eligible, date, tags: metadata.tags ?? [] }),
+    ),
+  );
+  console.log(validateSiteLinks(path.join(defaultRepositoryRoot, "_site"), config.url, records));
   console.log(`Site artifact contract passed: ${result.files} files, ${result.routes.length} HTML routes.`);
 }
 

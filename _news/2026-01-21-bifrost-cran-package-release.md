@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /news/2025-01-15-bifrost-cran-package-release/
 title: "bifrost R Package Released on CRAN"
 date: 2026-01-21
 layout: archive

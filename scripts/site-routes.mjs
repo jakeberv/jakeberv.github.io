@@ -43,8 +43,15 @@ export function collectionEntries(directory, collection, asOf) {
     const pattern = news ? /^\/news\/[\w-]+\/$/ : /^\/publication\/[\w-]+$/;
     if (!pattern.test(url)) throw new Error(source + ": invalid or missing permalink " + url);
     const route = url.slice(1) + (news ? "index.html" : ".html");
+    const aliases = [metadata.redirect_from ?? []].flat().map(alias => {
+      const allowed = news ? /^\/news\/[\w-]+\/$/ : /^\/publication\/(?:[\w-]+\/)*[\w-]+$/;
+      if (typeof alias !== "string" || !allowed.test(alias)) {
+        throw new Error(source + ": invalid redirect_from " + alias);
+      }
+      return alias.slice(1) + (news ? "index.html" : ".html");
+    });
     return {
-      file, source, route, date, raw, metadata, url,
+      file, source, route, date, raw, metadata, url, aliases,
       eligible: metadata.published !== false && date <= asOf,
       searchable: metadata.search !== false,
       type: validateType(metadata.search_type ?? (news ? "News" : "Publications"), source),
@@ -77,11 +84,12 @@ export function siteRoutes(directory = root, asOf = process.env.SITE_DATE || sit
   for (const collection of ["_news", "_publications"]) {
     for (const item of collectionEntries(directory, collection, asOf)) {
       reserve(item.route);
+      item.aliases.forEach(reserve);
       if (!item.eligible) {
         excluded.push(item.source);
         continue;
       }
-      html.push(item.route);
+      html.push(item.route, ...item.aliases);
       if (item.searchable) types.set(item.route, item.type);
     }
   }

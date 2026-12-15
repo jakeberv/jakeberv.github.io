@@ -30,8 +30,6 @@ search_description: "Publications, preprints, and interdisciplinary research out
 
 {% include publications-interdisciplinarity-braid.html methods=site.data.research_method_tags publication_tags=site.data.publication_tags %}
 
-{% capture _pubs_feed %}{{ '/feed/publications.xml' | relative_url }}{% endcapture %}
-<link rel="alternate" type="application/atom+xml" title="Publications — {{ site.title }}" href="{{ _pubs_feed }}">
 
 {% if author.googlescholar %}
 <p>You can also find my articles on <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">my Google Scholar profile</a>.</p>
@@ -44,7 +42,7 @@ search_description: "Publications, preprints, and interdisciplinary research out
 {% assign groups = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
 
 {% if groups.size > 0 %}
-<p class="pubs-jump">Jump to:
+<p class="pubs-jump"><a href="{{ site.tag_archive.path | relative_url }}">Browse by topic</a> · Jump to year
 {% for y in groups %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
 </p>
 {% endif %}

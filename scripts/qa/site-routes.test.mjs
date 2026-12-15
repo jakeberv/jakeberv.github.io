@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
 import { siteRoutes, siteDate, buildOverlay } from "../site-routes.mjs";
-import { fingerprint, needsBuild } from "../deployment-state.mjs";
+import { fingerprint, needsBuild, verifyDeployment } from "../deployment-state.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(path.join(tmpdir(), "site-routes-"));
@@ -126,4 +126,46 @@ test("the Jekyll overlay keeps eligible Altmetric files and excludes withheld so
   const { exclude } = parse(buildOverlay(root, "2026-04-30", path.join(root, "mentions.json")));
   assert.ok(exclude.includes("data/altmetric/raw/later.csv"));
   assert.ok(!exclude.includes("data/altmetric/raw/open.csv"));
+});
+
+test("historical paths follow their destination's release date and never enter search", t => {
+  const { root, write } = fixture(t);
+  write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: /news/original/\n---\n");
+  write("_publications/2024-preprint.md",
+    "---\ndate: 2026-05-01\npermalink: /publication/paper\nredirect_from: [/publication/1/old, /publication/earlier]\n---\n");
+  const before = siteRoutes(root, "2026-04-30");
+  const after = siteRoutes(root, "2026-05-01");
+  for (const alias of ["news/original/index.html", "publication/1/old.html", "publication/earlier.html"]) {
+    assert.ok(!before.html.includes(alias));
+    assert.ok(after.html.includes(alias));
+    assert.ok(!after.search.includes(alias));
+  }
+  for (const alias of ["/news/../", "https://example.org", "/publication/wrong"]) {
+    write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: " + alias + "\n---\n");
+    assert.throws(() => siteRoutes(root, "2026-04-30"), /invalid redirect_from/);
+  }
+  write("_news/2026-05-01-new.md", "---\ndate: 2026-05-01\nredirect_from: /news/2026-01-01-early/\n---\n");
+  assert.throws(() => siteRoutes(root, "2026-04-30"), /duplicate expected HTML route/);
+});
+
+test("live probes require the deployed version and sample only released URLs", async t => {
+  const { root } = fixture(t);
+  const paths = [];
+  const get = async url => {
+    const { pathname } = new URL(url);
+    paths.push(pathname);
+    return new Response(pathname === "/deployment-version.txt" ? "expected" : "ok");
+  };
+  await assert.rejects(verifyDeployment("stale", root, "2026-04-30", get), /deployed revision/);
+  assert.deepEqual(paths, ["/deployment-version.txt"]);
+  await verifyDeployment("expected", root, "2026-04-30", get);
+  assert.ok(paths.includes("/news/2026-01-01-early/"));
+  assert.ok(!paths.includes("/publication/old_ID"));
+  assert.ok(!paths.includes("/news/2026-05-01-new/"));
+  await verifyDeployment("expected", root, "2026-05-01", get);
+  assert.ok(paths.includes("/publication/old_ID"));
+  assert.ok(paths.includes("/news/2026-05-01-new/"));
+  assert.ok(!paths.includes("/news/2025-01-01-draft/"));
+  const broken = url => url.endsWith("/tags/") ? new Response("", { status: 404 }) : get(url);
+  await assert.rejects(verifyDeployment("expected", root, "2026-05-01", broken), /tags.*HTTP 404/);
 });
