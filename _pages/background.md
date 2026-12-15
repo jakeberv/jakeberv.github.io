@@ -7,21 +7,34 @@ search_type: Pages
 
 {::options parse_block_html="true" /}
 
+{% include appointment.html %}
+{% assign fellowship = site.data.appointments.michigan %}
 <div class="bg-page">
 
 <div class="bg-current">
 <div class="bg-current__text" markdown="1">
 <p class="bg-kicker">Current</p>
 
+{% if appointment_id == "michigan" %}
 Jake is currently supported by an
-[Eric and Wendy Schmidt AI in Science Postdoctoral Fellowship](https://midas.umich.edu/news/michigan-institute-for-data-science-announces-new-fellows/)
-at the University of Michigan.
+[Eric and Wendy Schmidt AI in Science Postdoctoral Fellowship]({{ fellowship.program_url }})
+at the {{ fellowship.institution }}.
+{% else %}
+Since {{ appointment.display_start }}, Jake has been an **{{ appointment.title }}** in the {{ appointment.department }}, {{ appointment.college }}, at the {{ appointment.institution }}. He leads the {{ site.data.lab.name }}.
+{% endif %}
 </div>
 
+{% if appointment_id == "michigan" %}
 <div class="bg-current__logo">
 <a href="https://www.schmidtsciences.org/" target="_blank" rel="noopener">
 <img src="/images/SchmidtSciencesLogo.png" alt="Schmidt Sciences Logo" loading="lazy" decoding="async">
 </a>
+{% else %}
+<div class="bg-current__logo bg-current__logo--charlotte">
+<a href="https://www.charlotte.edu/">
+<img src="{{ '/images/unc-charlotte.png' | relative_url }}" alt="{{ appointment.short_name }}" width="1331" height="681" decoding="async">
+</a>
+{% endif %}
 </div>
 </div>
 
@@ -31,6 +44,15 @@ at the University of Michigan.
 <p class="bg-kicker">Previously</p>
 
 <ul class="bg-timeline">
+{% unless appointment_id == "michigan" %}
+<li class="bg-item">
+<div class="bg-when">{{ fellowship.display_dates }}</div>
+<div class="bg-what" markdown="1">
+**{{ fellowship.title }}**, {{ fellowship.institution }} — <a href="{{ fellowship.program_url }}">program</a>.
+</div>
+</li>
+{% endunless %}
+
 <li class="bg-item">
 <div class="bg-when">2019–2023</div>
 <div class="bg-what" markdown="1">
@@ -80,11 +102,15 @@ As a graduate student, Jake investigated several <a href="https://jakeberv.com/p
 <p class="bg-kicker">Affiliations</p>
 
 <ul class="bg-affiliations">
+{% if appointment.department_url %}
+<li><a href="{{ appointment.department_url }}">{{ appointment.department }}</a></li>
+{% else %}
 <li><a href="https://lsa.umich.edu/eeb/people/postdoctoral-fellows/jacob-berv.html" target="_blank" rel="noopener">Department of Ecology and Evolutionary Biology</a></li>
 <li><a href="https://lsa.umich.edu/earth/research/paleontology.html" target="_blank" rel="noopener">Earth and Environmental Sciences</a></li>
 <li><a href="https://lsa.umich.edu/ummz" target="_blank" rel="noopener">Museum of Zoology</a></li>
 <li><a href="https://midas.umich.edu/" target="_blank" rel="noopener">Institute for Data Science</a></li>
 <li><a href="http://bcweeks.weebly.com/" target="_blank" rel="noopener">School for Environment and Sustainability</a></li>
+{% endif %}
 </ul>
 </div>
 
