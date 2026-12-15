@@ -357,22 +357,27 @@ class PublicationRegistry:
         if key in self.withheld_titles:
             return True
 
-        # Compare complete titles before removing optional Scholar metadata.
-        # A trailing year can be part of the paper's actual title.
-        base = re.sub(
-            r"^(?:peer review report for|(?:correction|corrigendum|erratum)(?: to)?) "
-            r"| (?:correction|corrigendum|erratum)$",
-            "", key,
-        )
-        if base == key:
-            return False
-        if base in self.withheld_titles:
-            return True
-        if key.startswith("peer review report for "):
-            base = re.sub(r" version \d+ peer review .*$", "", base)
-        elif re.search(r"\(\d{4}\)$", title):
-            base = base.rsplit(" ", 1)[0]
-        return base in self.withheld_titles
+        # Try the complete title first. A year may belong to the paper, or
+        # follow a notice label as in "Study–CORRIGENDUM (2026)".
+        candidates = [key]
+        year = re.search(r"\(\d{4}\)$", title)
+        if year:
+            candidates.append(normalize_text(title[:year.start()]))
+        for candidate in candidates:
+            base = re.sub(
+                r"^(?:peer review report for|(?:correction|corrigendum|erratum)(?: to)?) "
+                r"| (?:correction|corrigendum|erratum)$",
+                "", candidate,
+            )
+            if base == candidate:
+                continue  # Never remove a year alone from an ordinary title.
+            if base in self.withheld_titles:
+                return True
+            if candidate.startswith("peer review report for "):
+                base = re.sub(r" version \d+ peer review .*$", "", base)
+                if base in self.withheld_titles:
+                    return True
+        return False
 
 
 def load_publications(repo_root: Path) -> PublicationRegistry:

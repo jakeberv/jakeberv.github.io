@@ -124,6 +124,29 @@ test("Scholar checks withheld matches before classifying low-citation correction
   assert.doesNotMatch(JSON.stringify(report), /example\.org|Rates of change|Hidden study/);
 });
 
+test("year-stamped correction suffixes are filtered from Scholar and Altmetric", t => {
+  const { paper, csv, write, read, build } = fixture(t);
+  paper("dated", "Annual survey (2024)", "date: 2027-01-01");
+  const withheld = [
+    "Hidden study–CORRIGENDUM (2026)",
+    "Hidden study — Erratum (2025)",
+    "Upcoming study: Correction (2026)",
+    "Annual survey (2024)–CORRIGENDUM (2026)",
+  ];
+  write("_data/scholar_metrics.json", JSON.stringify({
+    publications: withheld.map(title => ({ title, citations: 0 })),
+  }));
+  withheld.forEach((title, i) => csv("notice" + i, "10.1234/notice" + i, title));
+  csv("public", "10.1234/independent", "Public study–CORRIGENDUM (2026)");
+  csv("ordinary", "10.1234/other", "Hidden study (2026)");
+  const dashboard = build();
+  const report = read("impact_reconciliation.json");
+  assert.deepEqual(report.scholar_unmatched, []);
+  assert.deepEqual(report.scholar_ignored_non_research, []);
+  assert.deepEqual(dashboard.mentions.map(m => m.source_file), ["ordinary.csv", "public.csv"]);
+  assert.deepEqual(report.tracked_dois, ["10.1234/independent", "10.1234/other"]);
+});
+
 test("a fuzzy Scholar match cannot reappear in reconciliation when withheld", t => {
   const { paper, write, read, build } = fixture(t);
   paper("variant", "Rates of change in time and space", "date: 2026-05-01");
