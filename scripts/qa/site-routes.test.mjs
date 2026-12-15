@@ -10,10 +10,11 @@ import { fingerprint, needsBuild, verifyDeployment } from "../deployment-state.m
 function fixture(t) {
   const root = mkdtempSync(path.join(tmpdir(), "site-routes-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const dir of ["_news", "_publications", "scripts/qa"]) {
+  for (const dir of ["_data", "_news", "_publications", "scripts/qa"]) {
     mkdirSync(path.join(root, dir), { recursive: true });
   }
   const write = (name, text) => writeFileSync(path.join(root, name), text);
+  write("_data/appointments.yml", "baseline: {}\n");
   write("_config.yml", "exclude: [scripts, agents]\n");
   write("scripts/qa/expected-html-routes.txt", "index.html\r\nnews/index.html\r\n");
   write("scripts/qa/expected-search-routes.txt", "Pages index.html\r\nNews news/index.html\r\n");

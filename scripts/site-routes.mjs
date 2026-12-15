@@ -28,6 +28,26 @@ function day(value, source) {
   return value;
 }
 
+// The first profile is the undated baseline. Keep later switches explicit
+// and ordered so a typo cannot quietly select the wrong public contact.
+function activeAppointment(directory, asOf) {
+  const source = "_data/appointments.yml";
+  const profiles = parse(readFileSync(path.join(directory, source), "utf8"));
+  const entries = Object.entries(profiles);
+  if (!entries.length || entries[0][1].effective_date != null) {
+    throw new Error(source + ": expected an undated baseline profile");
+  }
+  let active = entries[0][0];
+  let previous = "";
+  for (const [id, profile] of entries.slice(1)) {
+    const start = day(profile.effective_date, source + ": " + id);
+    if (start <= previous) throw new Error(source + ": activation dates must increase");
+    if (start <= asOf) active = id;
+    previous = start;
+  }
+  return active;
+}
+
 export function collectionEntries(directory, collection, asOf) {
   day(asOf, "Build date");
   const folder = path.join(directory, collection);
@@ -93,13 +113,13 @@ export function siteRoutes(directory = root, asOf = process.env.SITE_DATE || sit
       if (item.searchable) types.set(item.route, item.type);
     }
   }
-  return { html: html.sort(), search: [...types.keys()].sort(), types, excluded };
+  return { appointmentId: activeAppointment(directory, asOf), html: html.sort(), search: [...types.keys()].sort(), types, excluded };
 }
 
 // Jekyll 3 suppresses future output files but can still expose documents in
 // Liquid collections and Atom feeds. Exclude them before Jekyll reads them.
 export function buildOverlay(directory, asOf, mentionsPath) {
-  const { excluded } = siteRoutes(directory, asOf);
+  const { excluded, appointmentId } = siteRoutes(directory, asOf);
   // Jekyll copies raw CSVs as static files. Only publish sources present
   // in the freshly filtered export when a publication is withheld.
   if (excluded.some(file => file.startsWith("_publications/"))) {
@@ -114,7 +134,7 @@ export function buildOverlay(directory, asOf, mentionsPath) {
       excluded.push(raw);
     }
   }
-  return stringify({ exclude: [...readConfig(directory).exclude, ...excluded] });
+  return stringify({ appointment_id: appointmentId, exclude: [...readConfig(directory).exclude, ...excluded] });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
