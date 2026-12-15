@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
-modified: 2026-07-11
+modified: 2026-12-15
 search: false
 ---
 
@@ -49,7 +49,8 @@ You can manage cookies and tracking behavior through your browser settings.
 
 ### Contact
 
-Questions about this policy can be sent to [jberv@umich.edu](mailto:jberv@umich.edu).
+{% include appointment.html %}
+Questions about this policy can be sent to [{{ appointment.email }}](mailto:{{ appointment.email }}).
 
 ### Future review note
 

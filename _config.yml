@@ -11,7 +11,7 @@ site_theme               : "default" # Options: default, air, sunrise, mint, dir
 title                    : "Jacob S. Berv, PhD"
 title_separator          : "-"
 name                     : &name "Jacob S. Berv"
-description              : &description "Evolutionary Biologist and Schmidt AI in Science Fellow at the University of Michigan"
+description              : "Evolutionary Biologist"
 url                      : https://jakeberv.com # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "jakeberv/jakeberv.github.io"
@@ -89,8 +89,6 @@ author:
   avatar           : "profile.png"
   pronouns         :
   bio              : "Evolutionary Biologist and barbeque enthusiast"
-  location         : "Ann Arbor, Michigan"
-  employer         : "University of Michigan"
   academia         :
   arxiv            :
   inspire-hep      :
@@ -100,7 +98,6 @@ author:
   semantic         :
   ssrn             :
   zotero           :
-  email            : "jberv@umich.edu"
   researchgate     : 
   uri              :
   artstation       :

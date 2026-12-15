@@ -1,0 +1,15 @@
+{%- comment -%}Preview and deployment pin the active profile. Plain Jekyll builds use site time.{%- endcomment -%}
+{%- assign appointment_id = site.appointment_id -%}
+{%- unless appointment_id -%}
+  {%- assign today = site.time | date: "%Y-%m-%d" -%}
+  {%- for entry in site.data.appointments -%}
+    {%- if forloop.first or entry[1].effective_date <= today -%}
+      {%- assign appointment_id = entry[0] -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+{%- assign appointment = site.data.appointments[appointment_id] -%}
+{%- assign profile_description = appointment.description -%}
+{%- if appointment_id == site.data.lab.appointment -%}
+  {%- assign profile_description = profile_description | append: ", leading the " | append: site.data.lab.name | append: "." -%}
+{%- endif -%}
