@@ -2313,7 +2313,7 @@
   --unc-gold: #a49665;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 14.5rem);
+  grid-template-columns: minmax(0, 1fr) min(30%, 14.5rem);
   gap: 0.72rem 1.3rem;
   align-items: center;
   margin: 0 0 1.2rem 0;
@@ -2384,6 +2384,15 @@
 
 .unc-lab-announcement__recruiting {
   color: rgba(238, 236, 226, 0.82);
+}
+
+.unc-lab-announcement .unc-lab-announcement__contact {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: #f1e6b2;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
 }
 
 .unc-lab-announcement__art {
@@ -2496,6 +2505,23 @@
   background: var(--site-surface-overlay);
   box-shadow: 0 8px 20px var(--site-shadow-color);
 }
+
+@media (min-width: 901px) {
+  .bg-current--charlotte {
+    grid-template-columns: minmax(0, 1fr) 204px;
+  }
+}
+
+.bg-current__logo--charlotte {
+  justify-self: center;
+  width: 100%;
+  border-radius: 6px;
+  align-self: center;
+  background: #fff;
+  padding: 20px;
+}
+
+.bg-current__logo--charlotte p { margin: 0; }
 
 .bg-current__logo a{ display: block; }
 .bg-current__logo img{

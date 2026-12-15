@@ -5,11 +5,11 @@ import { collectionEntries, siteDate, siteRoutes } from "./site-routes.mjs";
 
 const origin = "https://jakeberv.com";
 
-// The same revision can produce different pages when a publication date arrives.
+// The same revision can produce different pages when a page or appointment becomes current.
 // Publish only a digest, never the names or dates of upcoming entries.
 export function fingerprint(sha, routes) {
   if (!sha) throw new Error("Missing GitHub commit SHA");
-  return createHash("sha256").update(JSON.stringify([sha, routes.html, routes.search])).digest("hex");
+  return createHash("sha256").update(JSON.stringify([sha, routes.html, routes.search, routes.appointment.id])).digest("hex");
 }
 
 export async function needsBuild(expected, get = fetch) {
@@ -28,7 +28,7 @@ export async function needsBuild(expected, get = fetch) {
 // Opt-in after deployment. Keep network probes out of the artifact tests.
 export async function verifyDeployment(version, root, date, get = fetch) {
   if (await needsBuild(version, get)) {
-    throw new Error("Cannot confirm the deployed revision and eligible routes.");
+    throw new Error("Cannot confirm the deployed revision, profile and eligible routes.");
   }
   const paths = ["/", "/tags/", "/sitemap.xml", "/feed.xml", "/bifrost/"];
   for (const collection of ["news", "publications"]) {
@@ -54,7 +54,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const version = fingerprint(process.env.GITHUB_SHA, siteRoutes(root, date));
   if (process.argv[2] === "--check") {
     const build = await needsBuild(version);
-    console.log(build ? "Deployment needed." : "Live commit and eligible routes are current.");
+    console.log(build ? "Deployment needed." : "Live commit, profile and eligible routes are current.");
     appendFileSync(process.env.GITHUB_OUTPUT, "build=" + build + "\n");
   } else if (process.argv[2] === "--verify") {
     const count = await verifyDeployment(version, root, date);

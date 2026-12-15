@@ -2,6 +2,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+import { siteRoutes } from "../site-routes.mjs";
 import { validateBuiltPublications } from "./publication-metadata.mjs";
 
 const modulePath = fileURLToPath(import.meta.url);
@@ -151,10 +153,42 @@ export function parseArguments(argv) {
   return options;
 }
 
+async function validateAppointment({ siteDirectory = path.join(repoRoot, "_site") }) {
+  const data = async name => parse(await readFile(path.join(repoRoot, "_data", name + ".yml"), "utf8"));
+  const [profiles, lab] = await Promise.all([data("appointments"), data("lab")]);
+  const { id } = siteRoutes(repoRoot).appointment;
+  const active = profiles[id];
+  const [home, background, terms] = await Promise.all(["", "background", "terms"].map(
+    page => readFile(path.join(siteDirectory, page, "index.html"), "utf8"),
+  ));
+  const errors = [];
+  const contact = 'href="mailto:' + active.email + '"';
+  for (const [page, html] of Object.entries({ home, background, terms })) {
+    if (!html.includes(contact) || Object.values(profiles).some(
+      p => p.email !== active.email && html.includes("mailto:" + p.email),
+    )) errors.push(page + ": incorrect profile email");
+  }
+  const announcement = home.match(/<section class="unc-lab-announcement"[\s\S]*?<\/section>/)?.[0] ?? "";
+  if (!home.includes(active.location) || !announcement.includes(lab.name) ||
+      announcement.includes(profiles[lab.appointment].display_start) !== (id !== lab.appointment) ||
+      announcement.includes(contact) !== lab.recruiting) errors.push("home: incorrect profile or lab announcement");
+  for (const field of ["description", "og:description", "twitter:description", "description[content]"]) {
+    if (!background.includes('"' + field + '" content="' + active.description)) {
+      errors.push("background: incorrect " + field);
+    }
+  }
+  if (background.includes("/images/unc-charlotte.png") !== (id === "charlotte") ||
+      background.includes(profiles.michigan.display_dates) !== (id !== "michigan")) {
+    errors.push("background: incorrect appointment logo or fellowship history");
+  }
+  if (errors.length) throw contractError(errors);
+}
+
 async function main() {
   const options = parseArguments(process.argv.slice(2));
   if (!Object.hasOwn(options, "expectedGa4Id")) options.expectedGa4Id = await readConfiguredGa4Id();
   const result = await validateBuiltIntegrations(options);
+  await validateAppointment(options);
   const publications = await validateBuiltPublications(options);
   console.log(`Verified metadata for ${publications} publications.`);
   console.log(

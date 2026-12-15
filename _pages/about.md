@@ -40,12 +40,24 @@ header:
   </figure>
 </div>
 
+{% include appointment.html %}
+{% assign lab = site.data.lab %}
+{% assign host = site.data.appointments[lab.appointment] %}
 <section class="unc-lab-announcement" aria-labelledby="unc-lab-announcement-title">
   <div class="unc-lab-announcement__copy">
-    <p class="unc-lab-announcement__eyebrow">New lab &middot; January 2027</p>
-    <h2 id="unc-lab-announcement-title" class="unc-lab-announcement__title">Berv Lab launching at UNC Charlotte</h2>
-    <p class="unc-lab-announcement__text">Jake Berv will start a new Biodiversity Informatics lab in the Department of Bioinformatics and Genomics at UNC Charlotte in January 2027.</p>
-    <p class="unc-lab-announcement__recruiting">Prospective students, postdocs, and collaborators are welcome to get in touch.</p>
+    {% if appointment_id == lab.appointment %}
+    <p class="unc-lab-announcement__eyebrow">{{ host.short_name }}</p>
+    <h2 id="unc-lab-announcement-title" class="unc-lab-announcement__title">{{ lab.name }}</h2>
+    <p class="unc-lab-announcement__text">The {{ lab.name }} is based in the {{ host.department }} at the {{ host.institution }}.</p>
+    {% else %}
+    <p class="unc-lab-announcement__eyebrow">New lab &middot; {{ host.display_start }}</p>
+    <h2 id="unc-lab-announcement-title" class="unc-lab-announcement__title">{{ lab.name }} launching at {{ host.short_name }}</h2>
+    <p class="unc-lab-announcement__text">Jake Berv will establish the {{ lab.name }} in the {{ host.department }} at the {{ host.institution }} in {{ host.display_start }}.</p>
+    {% endif %}
+    {% if lab.recruiting %}
+    <p class="unc-lab-announcement__recruiting">We are actively recruiting {{ lab.opportunities }}.</p>
+    <a class="unc-lab-announcement__contact" href="mailto:{{ appointment.email }}">Get in touch <span aria-hidden="true">&rarr;</span></a>
+    {% endif %}
   </div>
   <svg class="unc-lab-announcement__art" viewBox="0 0 300 220" aria-hidden="true" focusable="false">
     <path class="unc-lab-announcement__arc" d="M24 168 C86 118 164 91 274 88" />
