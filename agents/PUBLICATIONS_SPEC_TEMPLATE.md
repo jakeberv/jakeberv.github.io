@@ -42,6 +42,15 @@ Recommended (but historically used in many files):
 
 ---
 
+## Citation metadata and descriptions
+
+Publication pages use `_includes/publication-metadata.html` to emit Highwire citation tags and Schema.org JSON-LD. The ordered `authors` list supplies one tag and one structured entry per author. Mark group names in `organization_authors` using the exact same spelling. Contribution asterisks belong only in the visible byline.
+
+- `date` controls site release and sorting. Set `citation_year` when the bibliographic year differs. Keep existing permalinks.
+- Journal articles can carry `volume`, `issue`, and either `first_page` and `last_page` or `article_number`. Store these as strings to retain letters and zeroes. Chapters can include `book_title`. A thesis uses `venue` as its institution.
+- Use `link` for the record or publisher, `paperurl` for a PDF endpoint and `free_access_url` for an alternative reading link. Omit unavailable fields.
+- `_includes/publication-description.html` uses a curated description or excerpt, then a plain-text preview of the first 32 words of the abstract, then the title. Open Graph, Twitter and Pagefind share this fallback. `search_description` can override Pagefind separately.
+
 ## Strongly recommended fields (for future flexibility)
 These are optional today, but recommended for **new** entries:
 

@@ -1,0 +1,5 @@
+{%- assign summary = page.description | default: page.excerpt | markdownify | strip_html | normalize_whitespace -%}
+{%- if summary == "" -%}
+  {%- assign summary = page.abstract | default: page.title | markdownify | strip_html | normalize_whitespace | truncatewords: 32, "…" -%}
+{%- endif -%}
+{{- summary | escape_once -}}

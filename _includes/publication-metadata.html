@@ -1,0 +1,74 @@
+{% assign work_title = page.title | strip_html | normalize_whitespace %}
+{% assign work_date = page.date | date: "%Y-%m-%d" %}
+{% assign citation_date = page.citation_year | default: work_date | replace: "-", "/" %}
+{% assign work_type = "ScholarlyArticle" %}
+{% case page.type %}
+  {% when "chapter" %}{% assign work_type = "Chapter" %}
+  {% when "thesis" %}{% assign work_type = "Thesis" %}
+  {% when "software" %}{% assign work_type = "CreativeWork" %}
+{% endcase %}
+{% assign pdf = page.paperurl | default: "" | strip %}
+{% if pdf contains "doi.org/" %}{% assign pdf = "" %}{% endif %}
+{% if pdf != "" %}{% assign pdf = pdf | absolute_url %}{% endif %}
+
+<meta name="citation_title" content="{{ work_title | escape_once }}">
+{% for name in page.authors %}
+  {% assign author_name = name | remove: "*." | remove: "*" | strip %}
+  {% unless author_name == "et al." %}
+  <meta name="citation_author" content="{{ author_name | escape_once }}">
+  {% endunless %}
+{% endfor %}
+<meta name="citation_publication_date" content="{{ citation_date }}">
+<meta name="citation_abstract_html_url" content="{{ page.url | absolute_url | escape_once }}">
+{% if page.type == "article" %}<meta name="citation_journal_title" content="{{ page.venue | escape_once }}">{% endif %}
+{% if page.type == "thesis" %}<meta name="citation_dissertation_institution" content="{{ page.venue | escape_once }}">{% endif %}
+{% if page.book_title %}<meta name="citation_inbook_title" content="{{ page.book_title | escape_once }}">{% endif %}
+{% if page.doi %}<meta name="citation_doi" content="{{ page.doi | escape_once }}">{% endif %}
+{% if page.volume %}<meta name="citation_volume" content="{{ page.volume | escape_once }}">{% endif %}
+{% if page.issue %}<meta name="citation_issue" content="{{ page.issue | escape_once }}">{% endif %}
+{% if page.first_page %}<meta name="citation_firstpage" content="{{ page.first_page | escape_once }}">{% endif %}
+{% if page.last_page %}<meta name="citation_lastpage" content="{{ page.last_page | escape_once }}">{% endif %}
+{% if page.article_number %}<meta name="citation_article_number" content="{{ page.article_number | escape_once }}">{% endif %}
+{% if pdf != "" %}<meta name="citation_pdf_url" content="{{ pdf | escape_once }}">{% endif %}
+
+{% capture work_json %}
+{
+  "@context": "https://schema.org",
+  "@type": {{ work_type | jsonify }},
+  "name": {{ work_title | jsonify }},
+  "author": [
+    {% assign emitted = false %}
+    {% for name in page.authors %}
+      {% assign author_name = name | remove: "*." | remove: "*" | strip %}
+      {% unless author_name == "et al." %}
+        {% if emitted %},{% endif %}
+        {"@type": "{% if page.organization_authors contains name %}Organization{% else %}Person{% endif %}", "name": {{ author_name | jsonify }}}
+        {% assign emitted = true %}
+      {% endunless %}
+    {% endfor %}
+  ],
+  "datePublished": {{ page.citation_year | default: work_date | append: "" | jsonify }},
+  {% if page.modified %}"dateModified": {{ page.modified | date_to_xmlschema | jsonify }},{% endif %}
+  {% if page.abstract %}"abstract": {{ page.abstract | markdownify | strip_html | normalize_whitespace | jsonify }},{% endif %}
+  {% if page.type == "article" or page.type == "chapter" %}
+  "isPartOf": {
+    {% if page.issue %}"@type": "PublicationIssue", "issueNumber": {{ page.issue | jsonify }}, "isPartOf": { {% endif %}
+    {% if page.volume %}"@type": "PublicationVolume", "volumeNumber": {{ page.volume | jsonify }}, "isPartOf": { {% endif %}
+    "@type": "{% if page.type == 'chapter' %}Book{% else %}Periodical{% endif %}",
+    "name": {{ page.book_title | default: page.venue | jsonify }}
+    {% if page.volume %} }{% endif %}
+    {% if page.issue %} }{% endif %}
+  },
+  {% elsif page.venue %}
+  "publisher": {"@type": "Organization", "name": {{ page.venue | jsonify }}},
+  {% endif %}
+  {% if page.first_page %}"pageStart": {{ page.first_page | jsonify }},{% endif %}
+  {% if page.last_page %}"pageEnd": {{ page.last_page | jsonify }},{% endif %}
+  {% if page.article_number %}"pagination": {{ page.article_number | jsonify }},{% endif %}
+  {% if page.doi %}"identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }}},{% endif %}
+  {% if page.link %}"sameAs": [{{ page.link | jsonify }}],{% endif %}
+  {% if pdf != "" %}"encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": {{ pdf | jsonify }}},{% endif %}
+  "url": {{ page.url | absolute_url | jsonify }}
+}
+{% endcapture %}
+<script type="application/ld+json">{{ work_json | replace: '<', '\u003c' }}</script>
