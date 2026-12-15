@@ -66,7 +66,7 @@ The summary counts restricted links without listing them. It omits missing DOIs 
 
 Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. When an issue date is recorded, compare the print date against that assignment. Missing DOIs and discrepancies are review items. Source validation errors and failures of the main metadata requests return a nonzero exit status.
 
-For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, a `linkSummary` and a `reports` array. Single-DOI and standard JSON reports remain arrays.
+For a wider review run `npm run audit:publications -- --maintenance`. Add a DOI to limit requests to one public paper. A filtered summary omits collection-wide relationship issues. The full `--maintenance --json` output contains collection `issues`, unmatched publication news in `unmatched`, a `linkSummary` and a `reports` array. Single-DOI and standard JSON reports remain arrays.
 
 - Review missing relationships and corresponding author credits. An unmatched news item can be a standalone report.
 - Check registry preprint relations and inspect journal candidates for preprints. For non-software records without a DOI, check title candidates too. The search requires a matching first surname and substantial title overlap, so renamed papers may be missed. Verify before replacing a preprint or adding a DOI.
@@ -272,7 +272,7 @@ citation: "..."
 
 ### Authorship evidence
 
-Store unmarked names in published order. Contribution lists use exact matches and can overlap. Use the paper’s byline and contact notes, and keep advisee designations curated by the site owner. The Prum and Hughes papers retain their existing shared-first labels. Berv & Field and Balakrishnan report equal contribution. Keep consortium names intact in `organization_authors` and retain the complete byline even when the index shortens it. An omitted role means unrecorded.
+Store unmarked names in published order. Contribution lists use exact matches and can overlap. The CSV and TSV importer accepts `shared_first` as a boolean. When true, `equal_contrib` must contain at least two leading authors in byline order. Use the paper’s byline and contact notes, and keep advisee designations curated by the site owner. The Prum and Hughes papers retain their existing shared-first labels. Berv & Field and Balakrishnan report equal contribution. Keep consortium names intact in `organization_authors` and retain the complete byline even when the index shortens it. An omitted role means unrecorded.
 
 ### Resource actions and publication status
 

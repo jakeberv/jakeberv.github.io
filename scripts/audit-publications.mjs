@@ -339,7 +339,7 @@ async function main(args) {
     }
     if (paper.doi) await delay(1000);
   }
-  if (summary) return console.log(auditSummary(reports, entries, collection.issues));
+  if (summary) return console.log(auditSummary(reports, entries, collection ? collection.issues : []));
   if (maintenance) {
     const counts = linkSummary(reports);
     if (collection) collection.linkSummary = counts;

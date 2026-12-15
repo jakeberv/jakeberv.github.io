@@ -45,6 +45,8 @@ const publicationHeaders = [
   "github",
   "featured",
   "student_authors",
+  "equal_contrib",
+  "shared_first",
   "category",
 ];
 
@@ -73,6 +75,8 @@ const validPublication = {
   github: "https://github.com/example/repository",
   featured: "true",
   student_authors: "Doe, J.",
+  equal_contrib: "Doe, J.|Berv, J. S.",
+  shared_first: "true",
   category: "peer-reviewed",
 };
 
@@ -123,7 +127,7 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   const csvOutput = path.join(temp, "csv-output");
   const tsvOutput = path.join(temp, "tsv-output");
   const chapter = {
-    ...validPublication, type: "chapter", url_slug: "Chapter", article_number: "",
+    ...validPublication, type: "chapter", url_slug: "Chapter", article_number: "", shared_first: "false",
     first_page: "01", last_page: "19", book_title: "Birds", editors: "A, J.|B, K.",
   };
   writeTable(csv, publicationHeaders, [validPublication, chapter], { bom: true });
@@ -139,11 +143,14 @@ test("publication CSV and TSV inputs generate identical site-compatible Markdown
   const tsvMarkdown = fs.readFileSync(path.join(tsvOutput, filename), "utf8");
   assert.equal(csvMarkdown, tsvMarkdown);
   const article = parse(csvMarkdown.split("---")[1]);
+  assert.equal(article.shared_first, true);
+  assert.deepEqual(article.equal_contrib, article.authors);
   for (const field of ["citation_date", "volume", "issue", "article_number"]) {
     assert.equal(article[field], validPublication[field]);
   }
   const book = parse(fs.readFileSync(path.join(tsvOutput, "2026-07-10-Chapter.md"), "utf8").split("---")[1]);
   assert.equal(book.book_title, chapter.book_title);
+  assert.equal(book.shared_first, false);
   assert.deepEqual(book.editors, chapter.editors.split("|"));
   assert.deepEqual([book.first_page, book.last_page], [chapter.first_page, chapter.last_page]);
   assert.match(csvMarkdown, /^---\ntitle: "Birds, trees & a \\"quoted\\" result"$/m);

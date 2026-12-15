@@ -33,10 +33,10 @@ pub_date,title,venue,url_slug,type,tags,authors,abstract,method_families,method_
 Optional columns are:
 
 ```text
-excerpt,paper_url,link,slides_url,bibtex_url,doi,github,featured,student_authors,equal_contrib,corresponding_author,organization_authors,category,citation_date,volume,issue,first_page,last_page,article_number,book_title,editors,version
+excerpt,paper_url,link,slides_url,bibtex_url,doi,github,featured,student_authors,equal_contrib,shared_first,corresponding_author,organization_authors,category,citation_date,volume,issue,first_page,last_page,article_number,book_title,editors,version
 ```
 
-Use an exact `YYYY-MM-DD` for `pub_date` and slugs containing only letters, digits, `_`, and `-`. Separate authors, editors, author role lists, tags, method families and method tags with `|`. Use the exact author names in role lists. `featured` accepts only `true` or `false` and defaults to `false`. `category` defaults to `manuscripts`.
+Use an exact `YYYY-MM-DD` for `pub_date` and slugs containing only letters, digits, `_`, and `-`. Separate authors, editors, author role lists, tags, method families and method tags with `|`. Use the exact author names in role lists. Set `shared_first` to `true` only when `equal_contrib` lists at least two leading authors in byline order and the paper credits shared first authorship. Leave it blank or use `false` for ordinary equal contribution. `featured` accepts only `true` or `false` and defaults to `false`. `category` defaults to `manuscripts`.
 
 The snake-case input fields `slides_url` and `bibtex_url` render as `slidesurl` and `bibtexurl` in generated front matter, matching the supported AcademicPages publication action contract.
 
