@@ -122,7 +122,7 @@ The shared browser bundle follows the AcademicPages v0.9 asset model with local 
 - `npm run check:comments:built` verifies that the default production site emits no comment UI or provider requests.
 - `npm run check:icons` verifies the Font Awesome version, assets, delivery, markup, and icon-name contract.
 - `npm run check:integrations` verifies analytics dispatch, author-profile hooks, X presentation, and modern sharing.
-- `npm run check:integrations:built` verifies analytics and sharing in the rendered production site.
+- `npm run check:integrations:built` verifies analytics, sharing, publication metadata and local publication PDFs in the rendered production site.
 - `npm run check:js` verifies the committed bundle without rewriting it.
 - `npm run check:scientific` verifies the opt-in MathJax, Mermaid, and Plotly runtime contract.
 - `npm run check:search` verifies the Pagefind dependency, indexing markers, metadata, exclusions, modal, theme, preview, and workflow contracts.

@@ -20,8 +20,8 @@ Your publications index page groups and renders items from the `publications` co
   - `free_access_url` (optional; free-to-read publisher or SharedIt link rendered separately from the PDF action)
   - `code` (optional; code icon)
   - `github` (optional; GitHub icon)
-  - `authors`, `student_authors`, `equal_contrib` (optional; structured author line + contribution markers/notes)
-  - `type`, `tags` (optional; topic line, with duplicate `type` values removed from displayed tags)
+  - `authors` with optional contribution markers in `student_authors` and `equal_contrib`
+  - `type`, `tags` (topic line, with duplicate `type` values removed from displayed tags)
   - `abstract` (optional; displayed in a collapsible `<details>` block)
 
 ✅ **Compatibility rule:** keep existing fields (`citation`, `link`, `paperurl`, `code`, `github`) even if you add new structured fields.
@@ -35,7 +35,9 @@ These should always be present for consistent site behavior:
 - `collection: publications` *(string; required for the collection)*
 - `permalink` *(string; stable URL for the paper page)*
 - `date` *(YYYY-MM-DD)*
-- `venue` *(string; journal / outlet name)*
+- `venue` *(string, journal or outlet name)*
+- `type` *(one of `article`, `preprint`, `chapter`, `software` or `thesis`)*
+- `authors` *(ordered list of names for public records)*
 
 Recommended (but historically used in many files):
 - `citation` *(string; HTML allowed)*
@@ -58,11 +60,13 @@ Run `npm run audit:publications` to check public records or `npm run audit:publi
 
 Review `proposed` fields against the published paper. The audit checks DOI and normalized title before suggesting volume, issue, pages or article number. It compares ordered surnames and first initials, venue, release dates and print years. Verify changed names and contribution marks manually. Online and issue dates may legitimately differ. Missing DOIs, works outside Crossref and discrepancies are review items. Request failures return a nonzero exit status.
 
-## Strongly recommended fields (for future flexibility)
-These are optional today, but recommended for **new** entries:
+### Offline checks
+
+`npm test` checks public source records and exercises the audit with fixtures. After the production build, `npm run check:integrations:built` checks every eligible page against its front matter, verifies shared descriptions, compares the citation tags and JSON-LD, and reads the signature of each local PDF in the built site. Both use the same `SITE_DATE` cutoff as the route manifest. External PDF checks cover URL format only. Confirm publisher access when curating the record.
+
+## Additional fields
 
 ### Identity & classification
-- `type` *(string; e.g., `article`, `preprint`, `chapter`, `dataset`, `software`, `thesis`)*
 - `tags` *(list of topical slugs from `_data/publication_tags.yml`; do not repeat `type` or venue/platform labels)*
 - `featured` *(boolean; for homepage/featured sections later)*
 
@@ -198,7 +202,7 @@ citation: "AUTHORS (YEAR). TITLE. <i>JOURNAL</i>. https://doi.org/DOI"
 
 # New structured fields (recommended)
 doi: "DOI_GOES_HERE"                             # bare DOI string
-type: article                                    # article | preprint | chapter | dataset | software | thesis
+type: article                                    # article | preprint | chapter | software | thesis
 tags: [TAG1, TAG2]                               # avoid repeating `type` in tags
 featured: false
 
@@ -240,8 +244,8 @@ Recommended citation: AUTHORS (YEAR). TITLE. JOURNAL. [DOI](https://doi.org/DOI)
 
 ---
 
-## Minimal example (legacy compatibility only)
-At minimum, this will render correctly in your current publications list:
+## Legacy list example
+The list renderer accepts this older format. Add a type, full authors and taxonomy fields before publishing. Use an explicit bare DOI for citation tags and the audit.
 
 ```yaml
 ---
