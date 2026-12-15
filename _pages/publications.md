@@ -44,7 +44,7 @@ search_description: "Publications, preprints, and interdisciplinary research out
 {% assign groups = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
 
 {% if groups.size > 0 %}
-<p class="pubs-jump">Jump to:
+<p class="pubs-jump"><a href="{{ site.tag_archive.path | relative_url }}">Browse by topic</a> · Jump to year
 {% for y in groups %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
 </p>
 {% endif %}

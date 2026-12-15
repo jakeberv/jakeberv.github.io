@@ -40,3 +40,7 @@ Expected behavior:
 ## Maintenance
 - If a genuinely new topical area is needed, first add a new tag slug in `_data/publication_tags.yml`, then use it in publication front matter.
 - If tag policy changes, update this file and `agents/INDEX.md` in the same change.
+
+## Topic archive
+
+The publications page links to `/tags/`. The archive uses the canonical labels above and lists only topics used by released publications. Each `/tags/#slug` target lists matching publications by descending site date, with bibliographic years from the citation metadata. Preserve the fragment IDs when revising labels. The archive stays out of Pagefind so results point to the original papers.
