@@ -1,0 +1,20 @@
+{% assign paper = include.paper %}
+{% for action in site.data.publication_actions %}
+  {% assign target = paper[action.field] %}
+  {% assign label = paper.resource_labels[action.field] | default: action.label %}
+  {% if action.field == "link" and paper.doi %}
+    {% assign target = paper.doi | prepend: "https://doi.org/" %}
+    {% assign label = "DOI" %}
+  {% elsif action.field == "slidesurl" %}
+    {% assign target = target | default: paper.slides_url %}
+  {% endif %}
+  {% if target %}
+    <a href="{{ target | escape_once }}" class="pub-action" title="{{ label | escape_once }}" target="_blank" rel="noopener"><i class="{{ action.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ label | escape_once }}</span></a>
+  {% endif %}
+{% endfor %}
+{% assign bib_url = paper.bibtexurl | default: paper.bibtex_url %}
+{% unless bib_url %}
+  {% capture bib %}{% include publication-bibtex.html paper=paper %}{% endcapture %}
+  {% assign bib_url = bib | strip | cgi_escape | replace: "%26", "%5C%26" | replace: "%25", "%5C%25" | replace: "+", "%20" | prepend: "data:application/x-bibtex;charset=utf-8," %}
+{% endunless %}
+<a class="pub-action" title="Download BibTeX" href="{{ bib_url | escape_once }}" download="{{ paper.url | split: '/' | last }}.bib"><i class="fa-solid fa-fw fa-file-lines" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>BibTeX</span></a>

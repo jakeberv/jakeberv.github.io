@@ -14,7 +14,6 @@ Your publications index page groups and renders items from the `publications` co
   - `title` (required)
   - `date` (required; also used for year grouping)
   - `doi` (optional but preferred; drives DOI text/link and Altmetric badge)
-  - `citation` (optional but widely used; currently rendered as HTML)
   - `link` (optional; used as fallback external link, and DOI fallback source when it is a `doi.org` URL)
   - `paperurl` (optional; PDF icon in list/card contexts, and compact `PDF` text link in single-page citation header contexts)
   - `free_access_url` (optional; free-to-read publisher or SharedIt link rendered separately from the PDF action)
@@ -24,7 +23,7 @@ Your publications index page groups and renders items from the `publications` co
   - `type`, `tags` (topic line, with duplicate `type` values removed from displayed tags)
   - `abstract` (optional; displayed in a collapsible `<details>` block)
 
-✅ **Compatibility rule:** keep existing fields (`citation`, `link`, `paperurl`, `code`, `github`) even if you add new structured fields.
+The list and detail view share the byline and action includes. Both read the original publication fields.
 
 ---
 
@@ -39,8 +38,7 @@ These should always be present for consistent site behavior:
 - `type` *(one of `article`, `preprint`, `chapter`, `software` or `thesis`)*
 - `authors` *(ordered list of names for public records)*
 
-Recommended (but historically used in many files):
-- `citation` *(string; HTML allowed)*
+Optional fields include editors, version, award, abstract_label and resource_labels.
 
 ---
 
@@ -136,10 +134,9 @@ Rendering note:
 ---
 
 ## Backwards compatibility notes (important)
-### 1) Keep `citation` as-is
-Many existing pages use `citation` with HTML (e.g., bolding your name). Keep that working.
+### 1) One source for citation and display
 
-Later, you can migrate to structured citations, but don’t remove `citation` until templates stop depending on it.
+The annotated byline and the plain recommended citation serve different purposes. Render the byline with advisee, contribution and correspondence notes. Keep those annotations out of citations and exports. Shortened consortium bylines retain the group and a full author list. Derive BibTeX from the complete byline, including corporate authors. The permalink supplies the key. A supplied BibTeX URL takes precedence. The legacy citation column is accepted by the spreadsheet importer and is no longer required or copied to the body.
 
 ### 2) Keep `doi` + `link` compatibility for DOI/Altmetric and external-link rendering
 The current include resolves DOI in this order:
@@ -156,19 +153,17 @@ If DOI does not resolve but `link` exists, the list renders a generic external l
 ### 3) Keep `paperurl`, `code`, `github`
 Even if you add `pdf`, `repo`, etc., keep the legacy keys for existing templates.
 
-### 4) Prefer repository-mirrored PDFs for `paperurl`
-For consistency with current entries, prefer:
-- `paperurl: /files/pdf/papers/<FILE>.pdf`
+### 4) PDF availability
 
-This avoids brittle publisher/session URLs and keeps download buttons stable.
+Keep stable publisher links for published PDFs and preserve authorized local files. Review rights and version before adding a local copy.
 
 ### 5) Keep free-access links distinct from the PDF action
 - Use `free_access_url` for a publisher-provided free-to-read or SharedIt link.
 - `paperurl` remains the PDF-labelled action; when both fields are present, the renderer shows separate `PDF` and `Free access` links.
 
-### 6) Prefer compact link labels over raw long URL text in body citation prose
-- For body-level "Recommended citation" lines, prefer markdown links such as `[DOI](https://doi.org/...)` over bare URL text.
-- This improves mobile rendering stability and avoids horizontal overflow from long unbroken URL strings.
+### 6) Body content
+
+The layout prints the front matter abstract once. Use abstract_label for a summary and reserve the Markdown body for additional material.
 
 ---
 
@@ -201,8 +196,6 @@ free_access_url: ""                              # optional publisher/SharedIt f
 code: "URL_TO_CODE_OR_REPO"
 github: "URL_TO_GITHUB_REPO"
 
-# Existing citation string (HTML allowed; keep for compatibility)
-citation: "AUTHORS (YEAR). TITLE. <i>JOURNAL</i>. https://doi.org/DOI"
 
 # New structured fields (recommended)
 doi: "DOI_GOES_HERE"                             # bare DOI string
@@ -236,15 +229,7 @@ project_url: ""
 ```
 
 ### Body content (optional)
-You can keep the body minimal, or include a download button and a “recommended citation” section.
-
-Example body:
-
-```markdown
-Download paper here: URL_TO_PDF
-
-Recommended citation: AUTHORS (YEAR). TITLE. JOURNAL. [DOI](https://doi.org/DOI)
-```
+Leave empty when there is no extra commentary. Do not repeat the citation, resource actions or abstract.
 
 ---
 

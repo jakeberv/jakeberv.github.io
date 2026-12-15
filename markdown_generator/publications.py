@@ -30,7 +30,6 @@ REQUIRED_FIELDS = {
     "pub_date",
     "title",
     "venue",
-    "citation",
     "url_slug",
     "type",
     "tags",
@@ -41,6 +40,10 @@ REQUIRED_FIELDS = {
     "method_tag_confidence",
 }
 OPTIONAL_FIELDS = {
+    "citation",  # Accepted for older spreadsheets. Display is generated from metadata.
+    "equal_contrib",
+    "corresponding_author",
+    "organization_authors",
     "excerpt",
     "paper_url",
     "link",
@@ -55,7 +58,7 @@ OPTIONAL_FIELDS = {
 SCHEMA = TableSchema(
     required_fields=REQUIRED_FIELDS,
     optional_fields=OPTIONAL_FIELDS,
-    list_fields={"tags", "authors", "method_families", "method_tags", "student_authors"},
+    list_fields={"tags", "authors", "method_families", "method_tags", "student_authors", "equal_contrib", "corresponding_author", "organization_authors"},
     boolean_fields={"featured"},
     choices={"method_tag_confidence": {"high", "medium", "low"}},
     date_field="pub_date",
@@ -83,8 +86,9 @@ def render_publication(row: Dict[str, object]) -> Document:
     ]
     lines.extend(yaml_list("tags", row["tags"]))
     lines.extend(yaml_list("authors", row["authors"]))
-    if row.get("student_authors"):
-        lines.extend(yaml_list("student_authors", row["student_authors"]))
+    for role in ("student_authors", "equal_contrib", "corresponding_author", "organization_authors"):
+        if row.get(role):
+            lines.extend(yaml_list(role, row[role]))
     lines.extend(yaml_block("abstract", str(row["abstract"])))
     lines.extend(yaml_list("method_families", row["method_families"]))
     lines.extend(yaml_list("method_tags", row["method_tags"]))
@@ -102,21 +106,8 @@ def render_publication(row: Dict[str, object]) -> Document:
     for input_key, output_key in scalar_fields:
         if row.get(input_key):
             lines.append(f"{output_key}: {yaml_scalar(row[input_key])}")
-    lines.extend([f"citation: {yaml_scalar(row['citation'])}", "---", ""])
-
-    body = []
-    if row.get("paper_url"):
-        body.append(f"[Download paper here]({row['paper_url']}){{: .btn--research}}")
-    if row.get("link") and row.get("link") != row.get("paper_url"):
-        body.append(f"[View publication]({row['link']}){{: .btn--research}}")
-    if row.get("slides_url"):
-        body.append(f"[View slides]({row['slides_url']}){{: .btn--research}}")
-    if row.get("bibtex_url"):
-        body.append(f"[Download BibTeX]({row['bibtex_url']}){{: .btn--research}}")
-    if row.get("excerpt"):
-        body.extend(["", str(row["excerpt"])])
-    body.extend(["", f"Recommended citation: {row['citation']}"])
-    content = "\n".join(lines + body).rstrip() + "\n"
+    lines.append("---")
+    content = "\n".join(lines) + "\n"
     return Document(filename, content, int(row["_row_number"]))
 
 

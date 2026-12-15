@@ -125,16 +125,41 @@ export function validatePage(p, html, base) {
   }
 }
 
+function validateDisplay(p, html, index) {
+  assert.equal(html.match(/class="publication-citation"/g)?.length, 1, "expected one citation");
+  assert.equal(html.match(/Recommended citation/gi)?.length, 1, "duplicate citation in body");
+  const byline = html.match(/<div class="publication-detail">([\s\S]*?)<nav/)[1];
+  for (const role of ["student_authors", "equal_contrib", "corresponding_author"]) {
+    for (const name of p[role] || []) assert.ok(decode(byline).includes(name), "missing credit for " + name);
+  }
+  const actions = html.match(/<nav class="publication-actions"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const targets = [...actions.matchAll(/href="([^"]+)"/g)].map(match => decode(match[1]));
+  assert.equal(new Set(targets).size, targets.length, "duplicate resource link");
+  for (const url of [p.paperurl, p.free_access_url, p.data_url, p.supplement_url, p.github, p.code, p.project_url]) {
+    if (url) assert.ok(targets.includes(url) && index.includes(url), "missing resource " + url);
+  }
+  if (!p.bibtexurl && !p.bibtex_url) {
+    const bib = targets.find(url => url.startsWith("data:application/x-bibtex"));
+    assert.ok(bib && index.includes(bib), "missing BibTeX download");
+    const entry = decodeURIComponent(bib.slice(bib.indexOf(",") + 1));
+    assert.ok(entry.includes("year = {" + (p.citation_date || p.date).slice(0, 4) + "}"));
+    assert.equal(entry.match(/  author = \{(.+)\},/)[1].split(" and ").length, p.authors.length);
+  }
+}
+
 export async function validateBuiltPublications({ siteDirectory = path.join(root, "_site") } = {}) {
   const config = parse(await readFile(path.join(root, "_config.yml"), "utf8"));
   const base = config.url + (config.baseurl || "");
   const entries = collectionEntries(root, "_publications", process.env.SITE_DATE || siteDate());
+  const index = decode(await readFile(path.join(siteDirectory, "publications/index.html"), "utf8"));
   let count = 0;
   for (const { metadata, eligible, route, source } of entries) {
     if (!eligible) continue;
     try {
       validateSource(metadata);
-      validatePage(metadata, await readFile(path.join(siteDirectory, route), "utf8"), base);
+      const html = await readFile(path.join(siteDirectory, route), "utf8");
+      validatePage(metadata, html, base);
+      validateDisplay(metadata, html, index);
       if (metadata.paperurl?.startsWith("/")) {
         const file = await open(path.join(siteDirectory, new URL(metadata.paperurl, base).pathname), "r");
         try {

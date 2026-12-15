@@ -161,13 +161,10 @@ test("publication free-access links remain distinct from PDF links", () => {
   );
   const single = fs.readFileSync(path.join(repoRoot, "_layouts/single.html"), "utf8");
 
-  assert.ok(archive.includes("{% if post.free_access_url %}"));
-  assert.ok(archive.includes('href="{{ post.free_access_url }}"'));
-  assert.ok(archive.includes('title="Free access"'));
-  assert.ok(archive.includes('<span class="sr-only">Free access</span>'));
-  assert.ok(single.includes("page.free_access_url"));
-  assert.ok(single.includes('href="{{ page.free_access_url }}"'));
-  assert.ok(single.includes("<u>Free access</u>"));
+  const actions = fs.readFileSync(path.join(repoRoot, "_data/publication_actions.yml"), "utf8");
+  assert.match(actions, /field: paperurl, label: PDF/);
+  assert.match(actions, /field: free_access_url, label: Free access/);
+  for (const template of [single, archive]) assert.match(template, /include publication-actions.html/);
 });
 
 test("publication taxonomies expose the new reusable topic and method tags", () => {

@@ -44,7 +44,12 @@ layout: default
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.collection == "publications" and page.venue %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ bibliographic_date | slice: 0, 4 }}</p>
+          <div class="publication-detail">
+            {% include publication-byline.html paper=page full=true %}
+            <p class="publication-venue"><i>{{ page.venue | escape_once }}</i> · {{ bibliographic_date | slice: 0, 4 }}{% if page.type == "preprint" %} · Preprint{% endif %}</p>
+            {% if page.award %}<p><strong>{{ page.award | escape_once }}</strong></p>{% endif %}
+            <nav class="publication-actions" aria-label="Publication resources">{% include publication-actions.html paper=page full=true %}</nav>
+          </div>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date and page.read_time %}
@@ -57,11 +62,12 @@ layout: default
         {% endif %}
         
              
+        {% unless page.collection == "publications" %}
         {% assign publication_slides_url = page.slidesurl | default: page.slides_url %}
         {% if page.citation or page.paperurl or page.free_access_url or publication_slides_url or page.bibtexurl %}
           <p>{% if page.citation %}Recommended citation: {{ page.citation }} {% endif %}{% if page.paperurl %}<a href="{{ page.paperurl }}"><u>PDF</u></a>{% endif %}{% if page.free_access_url %}{% if page.paperurl %} · {% endif %}<a href="{{ page.free_access_url }}" target="_blank" rel="noopener"><u>Free access</u></a>{% endif %}{% if publication_slides_url %}{% if page.paperurl or page.free_access_url %} · {% endif %}<a href="{{ publication_slides_url }}"><u>Slides</u></a>{% endif %}{% if page.bibtexurl %}{% if page.paperurl or page.free_access_url or publication_slides_url %} · {% endif %}<a href="{{ page.bibtexurl }}"><u>BibTeX</u></a>{% endif %}</p>
         {% endif %}
-    
+        {% endunless %}
         </header>
       {% endunless %}
 
@@ -74,8 +80,17 @@ layout: default
             </nav>
           </aside>
         {% endif %}
-        {{ content }}
+        {% if page.collection == "publications" %}
+          {% if page.abstract %}
+            <h2>{{ page.abstract_label | default: "Abstract" }}</h2>
+            {{ page.abstract | markdownify }}
+          {% endif %}
+          {{ content }}
+          {% include publication-citation.html %}
+        {% else %}
+          {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% endif %}
       </section>
 
       <footer class="page__meta">
