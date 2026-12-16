@@ -280,6 +280,8 @@ Use the existing single fields for primary links. Use `resource_labels` to custo
 
 Choose distinct icons in `_data/publication_actions.yml`. A field's optional `description` supplies a longer accessible name on cards. A paper's custom label takes precedence. Keep full labels on detail pages and use separate icons for earlier preprints and BibTeX downloads.
 
+On the publications index, link the title to the detail page once. Show the first three available resources in field order, followed by the BibTeX icon. Put any remaining icons on a second row inside a native disclosure with the hidden count. Keep this disclosure independent of the abstract. Detail pages show all resources without the disclosure.
+
 A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
 
 Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas and Weeks preprints remain accessible at their existing paths. Direct the main PDF action to the selected version and keep free-reading links separate.
