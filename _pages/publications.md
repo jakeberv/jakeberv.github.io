@@ -25,10 +25,8 @@ search_description: "Publications, preprints, and interdisciplinary research out
       <img src="/images/research/science_advances.jpg" alt="Science Advances cover">
     </a>
   </figure>
+  <a class="pub-braid-link" id="publications-interdisciplinarity-braid" href="{{ '/research/#publications-interdisciplinarity-braid' | relative_url }}">Explore how research methods connect across publications&nbsp;<span aria-hidden="true">→</span></a>
 </div>
-
-{% include publications-interdisciplinarity-braid.html methods=site.data.research_method_tags publication_tags=site.data.publication_tags %}
-
 
 {% if author.googlescholar %}
 <p>You can also find my articles on <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">my Google Scholar profile</a>.</p>

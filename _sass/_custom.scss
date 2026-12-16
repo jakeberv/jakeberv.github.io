@@ -1249,8 +1249,18 @@
 
   /* Cover shelf */
   .pub-covers-wrap {
-    margin: 0 0 1.05rem 0;
+    margin: 0 0 .7rem;
     padding-left: .12rem;
+  }
+
+  .pub-braid-link {
+    display: inline-block;
+    margin-top: .4rem;
+    font-size: .8rem;
+    line-height: 1.4;
+    scroll-margin-top: 100px;
+    text-wrap: balance;
+    text-underline-offset: .18em;
   }
 
   .pub-kicker {
@@ -1264,6 +1274,7 @@
 
   .pub-covers {
     margin: 0;
+    flex-wrap: nowrap;
     display: flex;
     gap: .28rem;
     overflow-x: auto;
@@ -1284,7 +1295,8 @@
   }
 
   .pub-covers a {
-    flex: 0 0 158px;
+    flex: 0 1 158px;
+    min-width: 0;
     scroll-snap-align: start;
     text-decoration: none;
   }

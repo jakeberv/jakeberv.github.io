@@ -6,7 +6,8 @@
 <section id="publications-interdisciplinarity-braid" class="pub-braid-panel" aria-label="Interdisciplinarity braid across publications">
   <style>
     .pub-braid-panel {
-      margin: 1.3rem 0 1.45rem;
+      margin: .9rem 0;
+      scroll-margin-top: 100px;
       padding: 0.65rem;
       border: 1px solid var(--site-border-subtle);
       border-radius: 16px;
@@ -18,16 +19,6 @@
       display: grid;
       gap: 0.22rem;
       margin-bottom: 0.4rem;
-    }
-
-    .pub-braid-panel__kicker {
-      margin: 0;
-      font-size: 0.61rem;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--site-text-muted);
     }
 
     .pub-braid-panel__title {
@@ -193,7 +184,9 @@
         padding-left: 0.3rem;
         padding-right: 0.3rem;
       }
+    }
 
+    @media (max-width: 1279px) {
       .pub-braid-stats {
         flex-wrap: wrap;
         overflow-x: visible;
@@ -210,9 +203,8 @@
   </style>
 
   <div class="pub-braid-panel__header">
-    <p class="pub-braid-panel__kicker">Methods Synthesis</p>
-    <h3 class="pub-braid-panel__title">Interdisciplinarity Braid Across Publications</h3>
-    <p class="pub-braid-panel__copy">This panel shows how Jacob Berv’s publications connect inference scale to method families and then to research focus areas. It summarizes the interdisciplinary structure of the published portfolio in a single view. Wider flows indicate the connections that recur most frequently across studies.</p>
+    <h4 class="pub-braid-panel__title">Interdisciplinarity Braid Across Publications</h4>
+    <p class="pub-braid-panel__copy">Follow a ribbon from the scale of inference on the left through a family of methods to a research focus on the right. Wider ribbons show connections that recur more often across my papers.</p>
   </div>
 
   <div class="pub-braid-toolbar">
@@ -237,7 +229,7 @@
   </ul>
 
   <p class="pub-braid-panel__note">Construction rule: each publication contributes total weight 1.0, split evenly across observed theme-group x method-family combinations and method-family x scope combinations. &ldquo;Methods-Oriented&rdquo; is a research focus area, while method families are technical workflows from <code>method_tags</code>.</p>
-  <p class="pub-braid-panel__xref">For pairwise method-family co-use, see the <a href="{{ '/research/#method-co-use-network' | relative_url }}">Method Co-Use Network on the Research page</a>.</p>
+  <p class="pub-braid-panel__xref">See which methods appear together in the <a href="#method-co-use-network">Method Co-Use Network</a>.</p>
 
   <script>
     (() => {
@@ -542,16 +534,15 @@
       const compactViewport = window.matchMedia("(max-width: 1080px)").matches;
       const narrowViewport = window.matchMedia("(max-width: 720px)").matches;
       const labelScale = narrowViewport ? 1.31 : (compactViewport ? 0.9 : 1);
-      const sideInset = narrowViewport ? 0 : (compactViewport ? 12 : 0);
-      const narrowSpread = narrowViewport ? 34 : 0;
+      const sideInset = narrowViewport ? 60 : (compactViewport ? 12 : 0);
       const groupWrapChars = narrowViewport ? 14 : (compactViewport ? 16 : 18);
       const chartTop = 64;
       const chartBottom = 866;
       const chartHeight = chartBottom - chartTop;
 
-      const xGroup = 1260 - sideInset + narrowSpread;
+      const xGroup = 1260 - sideInset;
       const xFamily = 760;
-      const xScope = 250 + sideInset - narrowSpread;
+      const xScope = 250 + sideInset;
       const barWidth = 30;
 
       const gapGroup = 18;

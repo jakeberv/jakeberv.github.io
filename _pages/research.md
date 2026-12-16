@@ -12,17 +12,17 @@ header:
 <div class="research-page">
 
 <div class="research-figure research-figure--hero">
-  <img src="/images/research/tree-of-life_systems.jpg" alt="The Evogeneao Tree of Life" loading="lazy" decoding="async" />
+  <img src="/images/research/tree-of-life_systems.jpg" width="3358" height="1574" alt="The Evogeneao Tree of Life" loading="lazy" decoding="async" />
   <p class="research-caption">A simplified tree of life (evogeneao.com), depicting major events in Earth's history. Major lineages I have studied in published or ongoing research are highlighted in grey.</p>
 </div>
 
 <section class="research-field-strip" aria-label="Field context photos">
   <div class="research-figure research-figure--field">
-    <img src="/images/research/fieldwork-manaus-photo.jpg" alt="Field work outside Manaus" loading="lazy" decoding="async" />
+    <img src="/images/research/fieldwork-manaus-photo.jpg" width="1200" height="900" alt="Field work outside Manaus" loading="lazy" decoding="async" />
     <p class="research-caption">Field work outside Manaus, Brazil.</p>
   </div>
   <div class="research-figure research-figure--field">
-    <img src="/images/research/fieldwork-binoculars-photo.jpg" alt="Bird survey fieldwork portrait" loading="lazy" decoding="async" />
+    <img src="/images/research/fieldwork-binoculars-photo.jpg" width="1200" height="900" alt="Bird survey fieldwork portrait" loading="lazy" decoding="async" />
     <p class="research-caption">Bird survey fieldwork portrait.</p>
   </div>
 </section>
@@ -65,8 +65,9 @@ header:
 
 <h3 class="research-areas-title">Methods &amp; Techniques</h3>
 
-<p class="research-lead">Many of my research projects employ a wide variety of techniques that come from different disciplines. You can explore some of these techniques and how I apply them in my work here: </p>
+<p class="research-lead">My research combines methods from several disciplines. Explore how I use them across studies, then browse individual techniques and the papers that use them.</p>
 
+{% include publications-interdisciplinarity-braid.html methods=site.data.research_method_tags publication_tags=site.data.publication_tags %}
 {% include research-method-explorer.html methods=site.data.research_method_tags %}
 {% include research-method-network.html methods=site.data.research_method_tags %}
 
