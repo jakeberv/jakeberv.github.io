@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { compareRecord, dataCiteRecord, linkStatus } from "../audit-publications.mjs";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
-import { validatePage, validateSource } from "./publication-metadata.mjs";
+import { validateCardActions, validatePage, validateSource } from "./publication-metadata.mjs";
 
 const base = "https://example.org";
 const paper = {
@@ -23,6 +23,23 @@ test("public bylines and locators satisfy the metadata contract", () => {
   for (const { metadata, eligible, file } of entries) {
     if (eligible) assert.doesNotThrow(() => validateSource(metadata), file);
   }
+});
+
+test("publication cards reserve a visible citation and count only additional resources", () => {
+  const glyphs = new Map(["pdf", "database", "github", "quote", "paperclip"].map(icon => ["fa-" + icon, icon]));
+  const link = (name, label = name) => `<a class="pub-action" title="${label}"${name === 'quote' ? ' download="paper.bib"' : ''}>
+    <i class="fa-solid fa-${name} fa-fw"></i><span class="sr-only">${label}</span></a>`;
+  const primary = '<div class="pub-actions-primary">' + ["pdf", "github", "database", "quote"].map(name => link(name)).join("") + '</div>';
+  const more = '<details class="pub-more"><summary><span aria-hidden="true">1</span></summary>' +
+    '<div class="pub-actions-extra">' + link("paperclip") + '</div></details>';
+  validateCardActions(primary, glyphs);
+  validateCardActions(primary + more, glyphs);
+  assert.throws(() => validateCardActions(primary + more.replace(">1<", ">2<"), glyphs), /resource count/);
+  assert.throws(() => validateCardActions(primary.replace("download=", "name="), glyphs), /BibTeX/);
+  assert.throws(() => validateCardActions(primary.replace(">pdf<", "><"), glyphs), /description/);
+  // Font Awesome aliases can have different names but render the same glyph.
+  glyphs.set("fa-paperclip", "quote");
+  assert.throws(() => validateCardActions(primary + more, glyphs), /duplicate resource icon/);
 });
 
 test("source checks reject truncated bylines, invalid overrides and conflicting locators", () => {

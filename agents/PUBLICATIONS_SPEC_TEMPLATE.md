@@ -284,6 +284,8 @@ On the publications index, link the title to the detail page once. Show the firs
 
 Keep the card controls icon-only by default. Hover or keyboard focus reveals their accessible names and Escape dismisses the hint. On narrow or touch screens the information button toggles descriptions for that paper without intercepting a link tap. Preserve native link titles as a fallback when scripting is disabled.
 
+The rendered publication check verifies the visible citation, disclosure count, descriptions and icons. It compares the compiled Font Awesome characters within each card so that aliases for the same symbol cannot silently reintroduce identical icons.
+
 A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
 
 Keep historical PDF addresses stable. The superseded Berv 2022, bifrost, Thomas and Weeks preprints remain accessible at their existing paths. Direct the main PDF action to the selected version and keep free-reading links separate.

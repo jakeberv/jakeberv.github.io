@@ -139,8 +139,35 @@ export function validatePage(p, html, base) {
   }
 }
 
-function validateDisplay(p, html, card) {
+export function validateCardActions(card, glyphs) {
+  const primary = card.match(/<div class="pub-actions-primary">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const more = card.match(/<details class="pub-more">([\s\S]*?)<\/details>/)?.[1];
+  const links = card.match(/<a class="pub-action"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  const visible = primary.match(/class="pub-action"/g)?.length ?? 0;
+  const extra = links.length - visible;
+  assert.match(primary, /download="[^"]+\.bib"/, "missing visible BibTeX download");
+  assert.equal(visible, Math.min(4, links.length), "incorrect visible resource count");
+  assert.equal(more !== undefined, extra > 0, "unexpected resource disclosure");
+  if (more) {
+    const count = more.match(/<summary>\s*<span aria-hidden="true">(\d+)<\/span>/)?.[1];
+    assert.equal(Number(count), extra, "incorrect additional resource count");
+    assert.equal(more.match(/class="pub-action"/g)?.length, extra, "missing resources in disclosure");
+  }
+  const used = new Set();
+  for (const link of links) {
+    const label = link.match(/<span class="sr-only">([^<]+)<\/span>/)?.[1];
+    assert.ok(label?.trim(), "missing resource description");
+    const [, family, icon] = link.match(/<i class="(fa-solid|fa-brands) (fa-[\w-]+) /) ?? [];
+    assert.ok(glyphs.has(icon), "missing resource icon " + icon);
+    const key = family + glyphs.get(icon);
+    assert.ok(!used.has(key), "duplicate resource icon for " + label);
+    used.add(key);
+  }
+}
+
+function validateDisplay(p, html, card, glyphs) {
   assert.ok(card, "missing publication card");
+  validateCardActions(card, glyphs);
   assert.equal(html.match(/class="publication-citation"/g)?.length, 1, "expected one citation");
   assert.equal(html.match(/Recommended citation/gi)?.length, 1, "duplicate citation in body");
   const byline = html.match(/<div class="publication-detail">([\s\S]*?)<nav/)[1];
@@ -181,6 +208,10 @@ export async function validateBuiltPublications({ siteDirectory = path.join(root
   const { issues, links } = publicationLinks(root, date, entries);
   assert.deepEqual(issues, [], "publication relationships");
   const index = decode(await readFile(path.join(siteDirectory, "publications/index.html"), "utf8"));
+  // Different Font Awesome class names can map to the same character.
+  const css = await readFile(path.join(siteDirectory, "assets/css/fontawesome.css"), "utf8");
+  const glyphs = new Map(Array.from(css.matchAll(/\.(fa-[\w-]+)\s*\{\s*--fa:\s*"([^"]+)"/g),
+    match => [match[1], match[2]]));
   const cards = index.match(/<article class="pub-entry[\s\S]*?<\/article>/g) || [];
   let count = 0;
   for (const { metadata, eligible, route, source } of entries) {
@@ -191,7 +222,7 @@ export async function validateBuiltPublications({ siteDirectory = path.join(root
       validatePage(metadata, html, base);
       const card = cards.find(item => item.includes('href="' + base + metadata.permalink + '"') ||
         item.includes('href="' + metadata.permalink + '"'));
-      validateDisplay(metadata, html, card);
+      validateDisplay(metadata, html, card, glyphs);
       for (const url of links.get(metadata.permalink)) {
         const referrer = await readFile(path.join(siteDirectory, url.split("#")[0], "index.html"), "utf8");
         assert.ok(html.includes('href="' + url + '"') && referrer.includes('href="' + metadata.permalink + '"'),
