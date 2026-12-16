@@ -3,7 +3,9 @@
   {% comment %}The list already shows the DOI or publisher link beside the venue.{% endcomment %}
   {% if action.field == "link" and include.full != true %}{% continue %}{% endif %}
   {% assign target = paper[action.field] %}
-  {% assign label = paper.resource_labels[action.field] | default: action.label %}
+  {% assign custom_label = paper.resource_labels[action.field] %}
+  {% assign label = custom_label | default: action.label %}
+  {% assign description = custom_label | default: action.description %}
   {% if action.field == "link" and paper.doi %}
     {% assign target = paper.doi | prepend: "https://doi.org/" %}
     {% assign label = "DOI" %}
@@ -11,21 +13,23 @@
     {% assign target = target | default: paper.slides_url %}
   {% endif %}
   {% if target %}
-    <a href="{{ target | escape_once }}" class="pub-action" title="{{ label | escape_once }}" target="_blank" rel="noopener"><i class="{{ action.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ label | escape_once }}</span></a>
+    {% include publication-action.html url=target label=label description=description icon=action.icon full=include.full external=true %}
   {% endif %}
 {% endfor %}
 {% if paper.preprint_doi %}
-  <a class="pub-action" title="Earlier preprint" href="https://doi.org/{{ paper.preprint_doi | escape_once }}"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>Earlier preprint</span></a>
+  {% assign preprint_url = paper.preprint_doi | prepend: "https://doi.org/" %}
+  {% include publication-action.html url=preprint_url label="Earlier preprint" icon="fa-solid fa-clock-rotate-left" full=include.full %}
 {% endif %}
 {% for item in paper.resources %}
   {% assign field = item.kind %}
   {% if field == "data" or field == "supplement" %}{% assign field = field | append: "_url" %}{% endif %}
   {% assign style = site.data.publication_actions | where: "field", field | first %}
-  <a href="{{ item.url | escape_once }}" class="pub-action" title="{{ item.label | escape_once }}" target="_blank" rel="noopener"><i class="{{ style.icon }} fa-fw" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>{{ item.label | escape_once }}</span></a>
+  {% include publication-action.html url=item.url label=item.label icon=style.icon full=include.full external=true %}
 {% endfor %}
 {% assign bib_url = paper.bibtexurl | default: paper.bibtex_url %}
 {% unless bib_url %}
   {% capture bib %}{% include publication-bibtex.html paper=paper %}{% endcapture %}
   {% assign bib_url = bib | strip | cgi_escape | replace: "%26", "%5C%26" | replace: "%25", "%5C%25" | replace: "+", "%20" | prepend: "data:application/x-bibtex;charset=utf-8," %}
 {% endunless %}
-<a class="pub-action" title="Download BibTeX" href="{{ bib_url | escape_once }}" download="{{ paper.url | split: '/' | last }}.bib"><i class="fa-solid fa-fw fa-file-lines" aria-hidden="true"></i> <span{% unless include.full %} class="sr-only"{% endunless %}>BibTeX</span></a>
+{% assign filename = paper.url | split: '/' | last | append: ".bib" %}
+{% include publication-action.html url=bib_url label="BibTeX" description="Download BibTeX citation" icon="fa-solid fa-quote-right" full=include.full download=filename %}

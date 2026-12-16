@@ -163,7 +163,7 @@ The current include resolves DOI in this order:
 - `post.doi` (preferred)
 - derived from `post.link` only when `link` is a `doi.org` URL
 
-If DOI resolves, the list renders DOI text/link, DOI icon, and Altmetric badge.
+If DOI resolves, the list renders the DOI link beside the venue and an Altmetric badge. The DOI action appears only on the detail page.
 If DOI does not resolve but `link` exists, the list renders a generic external link.
 
 **Recommendation:**  
@@ -276,7 +276,15 @@ Store unmarked names in published order. Contribution lists use exact matches an
 
 ### Resource actions and publication status
 
-Use the existing single fields for primary links. Use resource_labels to customize a primary label. Add further destinations to resources, an ordered list of objects with kind, label and an HTTPS url. Supported kinds are data, code, software, supplement, archive and link. Distinguish reused software or input data from outputs. Both views use the shared action include and the rendered contract rejects duplicate destinations.
+Use the existing single fields for primary links. Use `resource_labels` to customize a primary label. Add further destinations to `resources`, an ordered list of objects with `kind`, `label` and an HTTPS `url`. Supported kinds are `data`, `code`, `software`, `supplement`, `figures`, `archive` and `link`. Use `figures` for a separate figure collection. Distinguish reused software or input data from outputs. Both views use the shared action include and the rendered contract rejects duplicate destinations.
+
+Choose distinct icons in `_data/publication_actions.yml`. A field's optional `description` supplies a longer accessible name on cards. A paper's custom label takes precedence. Keep full labels on detail pages and use separate icons for earlier preprints and BibTeX downloads.
+
+On the publications index, link the title to the detail page once. Show every resource icon directly in a compact row with BibTeX last. Allow wrapping only when the available width is insufficient. Keep full text labels on detail pages.
+
+Hover or keyboard focus shows the resource description. Escape dismisses the hint. Preserve native link titles as a fallback when scripting is disabled.
+
+The rendered publication check verifies the single group of links, citation, descriptions and icons. It compares the compiled Font Awesome characters within each card so that aliases for the same symbol cannot silently reintroduce identical icons.
 
 A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
 

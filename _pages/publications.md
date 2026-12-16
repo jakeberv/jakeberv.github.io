@@ -3,7 +3,6 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
-read_more: "enabled"
 search_type: Publications
 search_description: "Publications, preprints, and interdisciplinary research outputs by Jacob S. Berv."
 ---
@@ -57,6 +56,7 @@ search_description: "Publications, preprints, and interdisciplinary research out
 {% endfor %}
 </div>
 
+<script type="module" src="{{ base_path }}/assets/js/publication-actions.js"></script>
 <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
 
 <hr>

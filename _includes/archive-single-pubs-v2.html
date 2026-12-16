@@ -65,12 +65,9 @@
         </p>
       {% endif %}
 
-      <p class="pub-entry__actions">
+      <div class="pub-entry__actions" role="group" aria-label="Publication resources">
         {% include publication-actions.html paper=post %}
-        {% if site.read_more == "enabled" or page.read_more == "enabled" %}
-          <a href="{{ base_path }}{{ post.url }}" class="pub-action pub-action--readmore" rel="permalink"><span>Read more</span></a>
-        {% endif %}
-      </p>
+      </div>
 
       {% if post.abstract %}
         <details class="pub-entry__abstract">

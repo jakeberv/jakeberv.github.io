@@ -1095,62 +1095,62 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .08rem .24rem;
-    font-size: var(--pub-text-size);
-    margin-top: .04rem;
+    margin: .04rem 0 .1rem;
   }
 
   .pub-action {
+    position: relative;
+    scroll-margin-top: 100px;
     display: inline-flex;
     align-items: center;
-    justify-content: flex-start;
-    width: auto;
-    height: auto;
-    text-decoration: none;
-    color: var(--global-link-color);
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     border: 0;
-    background: transparent;
-    padding: 0;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--global-link-color);
+    text-decoration: none;
+  }
+
+  @media (any-pointer: coarse) {
+    .pub-action { width: 28px; height: 30px; }
   }
 
   .pub-action:hover {
     color: var(--global-link-color);
+    background: var(--site-surface-raised);
     text-decoration: none;
   }
 
-  .pub-action .fa-solid,
-  .pub-action .fa-brands {
-    opacity: .88;
-    transform: translateY(0);
-    transition: opacity .12s ease, transform .12s ease;
-    font-size: .66rem;
+  .pub-action:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: -1px;
   }
 
-  .pub-action:hover .fa-solid,
-  .pub-action:hover .fa-brands {
-    opacity: 1;
-    transform: translateY(-.5px);
+  .pub-hint {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(calc(-50% + var(--hint-shift, 0px)));
+    width: max-content;
+    max-width: min(260px, 90vw);
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: var(--viz-tooltip-bg);
+    color: var(--viz-tooltip-text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
-  .pub-action--readmore {
-    width: auto;
-    height: auto;
-    border: 0;
-    background: transparent;
-    text-decoration: none;
-    padding: 0;
-    margin-left: .08rem;
-  }
-
-  .pub-action--readmore span {
-    font-size: var(--pub-aux-size);
-    letter-spacing: .01em;
-    border-bottom: 1px solid var(--site-border-strong);
-  }
-
-  .pub-action--readmore:hover span {
-    border-bottom-color: currentColor;
-  }
+  .pub-hint--below { bottom: auto; top: 100%; }
 
   .pub-entry__abstract {
     margin-top: .02rem;

@@ -1,12 +1,13 @@
 - { field: link, label: Publisher, icon: fa-solid fa-link }
-- { field: paperurl, label: PDF, icon: fa-solid fa-file-pdf }
-- { field: free_access_url, label: Free access, icon: fa-solid fa-unlock }
-- { field: code, label: Code, icon: fa-solid fa-code }
-- { field: github, label: GitHub, icon: fa-brands fa-github }
-- { field: data_url, label: Data, icon: fa-solid fa-database }
-- { field: supplement_url, label: Supplement, icon: fa-solid fa-file-alt }
+- { field: paperurl, label: PDF, description: Open full text (PDF), icon: fa-solid fa-file-pdf }
+- { field: free_access_url, label: Free access, description: Read full text for free, icon: fa-solid fa-unlock }
+- { field: code, label: Code, description: Source code, icon: fa-solid fa-code }
+- { field: github, label: GitHub, description: View repository on GitHub, icon: fa-brands fa-github }
+- { field: data_url, label: Data, description: Research data, icon: fa-solid fa-database }
+- { field: supplement_url, label: Supplement, description: Supplementary material, icon: fa-solid fa-paperclip }
 - { field: project_url, label: Project, icon: fa-solid fa-globe }
-- { field: slidesurl, label: Slides, icon: fa-solid fa-images }
+- { field: slidesurl, label: Slides, icon: fa-solid fa-person-chalkboard }
 - { field: video_url, label: Video, icon: fa-solid fa-play-circle }
-- { field: archive, label: Archive, icon: fa-solid fa-file-lines }
-- { field: software, label: Software, icon: fa-solid fa-code }
+- { field: archive, label: Archive, icon: fa-solid fa-box-archive }
+- { field: software, label: Software, icon: fa-solid fa-cube }
+- { field: figures, label: Figures, icon: fa-solid fa-images }

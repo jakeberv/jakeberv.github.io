@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { compareRecord, dataCiteRecord, linkStatus } from "../audit-publications.mjs";
 import { collectionEntries, siteDate } from "../site-routes.mjs";
-import { validatePage, validateSource } from "./publication-metadata.mjs";
+import { validateCardActions, validatePage, validateSource } from "./publication-metadata.mjs";
 
 const base = "https://example.org";
 const paper = {
@@ -23,6 +23,23 @@ test("public bylines and locators satisfy the metadata contract", () => {
   for (const { metadata, eligible, file } of entries) {
     if (eligible) assert.doesNotThrow(() => validateSource(metadata), file);
   }
+});
+
+test("publication cards show every resource in one group with BibTeX last", () => {
+  const glyphs = new Map(["pdf", "database", "github", "quote", "paperclip"].map(icon => ["fa-" + icon, icon]));
+  const link = name => `<a class="pub-action"${name === "quote" ? ' download="paper.bib"' : ""}>
+    <i class="fa-solid fa-${name} fa-fw"></i><span class="sr-only">${name}</span></a>`;
+  const row = icons => '<div class="pub-entry__actions">' + icons.map(link).join("") + '</div>';
+  const card = row(["pdf", "github", "database", "paperclip", "quote"]);
+  validateCardActions(card, glyphs);
+  validateCardActions(row(["quote"]), glyphs);
+  assert.throws(() => validateCardActions(row(["quote", "pdf"]), glyphs), /BibTeX/);
+  assert.throws(() => validateCardActions(card + row(["github"]), glyphs), /one resource row/);
+  assert.throws(() => validateCardActions(card.replace(">pdf<", "><"), glyphs), /description/);
+  assert.throws(() => validateCardActions(card.replace(link("pdf"), "<details>" + link("pdf") + "</details>"), glyphs), /visible/);
+  // Font Awesome aliases can have different names but render the same glyph.
+  glyphs.set("fa-paperclip", "quote");
+  assert.throws(() => validateCardActions(card, glyphs), /duplicate resource icon/);
 });
 
 test("source checks reject truncated bylines, invalid overrides and conflicting locators", () => {
