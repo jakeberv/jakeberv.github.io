@@ -38,7 +38,7 @@ This directory contains spec templates and process guides for bot-assisted and h
   Use for canonical publication tag taxonomy and `type` vs `tags` usage rules.
 
 - [`agents/PUBLICATIONS_INTERDISCIPLINARITY_BRAID_SPEC.md`](PUBLICATIONS_INTERDISCIPLINARITY_BRAID_SPEC.md)  
-  Use for the `/publications/` interdisciplinarity braid panel (theme-group -> method-family -> scale flow visualization).
+  Use for the `/research/` interdisciplinarity braid (inference scale → method family → research focus) and its link from Publications.
 
 - [`agents/NEWS_SPEC_TEMPLATE.md`](NEWS_SPEC_TEMPLATE.md)  
   Use for `_news` item structure and excerpt conventions.

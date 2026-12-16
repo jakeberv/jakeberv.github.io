@@ -2,11 +2,12 @@
 
 Canonical feature files:
 - `_includes/publications-interdisciplinarity-braid.html`
-- `_pages/publications.md` (include insertion point)
+- `_pages/research.md` (include insertion point)
+- `_pages/publications.md` (link beneath Selected Covers)
 - `_data/publications_interdisciplinarity_stats.json` (generated, gitignored stat-pill values)
 
 ## Purpose
-- Provide a portfolio-level visual summary of methodological interdisciplinarity on `/publications/`.
+- Summarize how methods connect across publications in Methods & Techniques on `/research/`.
 - Show flow from inference scales -> method families -> research focus areas.
 - Keep outputs fully data-driven from canonical publication and method tag front matter.
 
@@ -27,7 +28,7 @@ Canonical feature files:
   - not committed to version control
 
 ## Rendering behavior
-- Panel is rendered on `/publications/` via include:
+- Render the panel above the methods explorer and co-use network on `/research/` via include:
   - `{% include publications-interdisciplinarity-braid.html methods=site.data.research_method_tags publication_tags=site.data.publication_tags %}`
 - Panel includes anchor id for deep-linking:
   - `#publications-interdisciplinarity-braid`
@@ -41,7 +42,7 @@ Canonical feature files:
   - `Download SVG` action button for presentation export
   - SVG braid visualization
   - right-column terminology override: publication group slug `methods` is rendered as `Methods-Oriented`
-  - cross-link to `/research/#method-co-use-network`
+  - same-page link to `#method-co-use-network`
 
 ## Accessibility and responsiveness
 - Include root section has an explicit aria-label.
@@ -71,8 +72,8 @@ Canonical feature files:
 ## Validation checklist
 - `npm run build:publication-stats` generates current values from published entries through the site date using the same eligibility rules as the route checks. No committed snapshot is required.
 - `bundle exec jekyll build` succeeds without Liquid/JS syntax errors.
-- `/publications/` renders the braid panel before yearly publication lists.
+- `/publications/#publications-interdisciplinarity-braid` lands on the link beneath Selected Covers. It opens the braid on Research.
 - With current dataset, panel shows non-empty stats and non-empty flows.
 - Download button exports a valid SVG in both order states.
-- `/research/` panel cross-links to `/publications/#publications-interdisciplinarity-braid`.
+- The network links back to `#publications-interdisciplinarity-braid` on Research.
 - If no qualifying records exist, panel fails gracefully (empty-state text, no JS error).
