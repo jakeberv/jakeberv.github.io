@@ -1094,6 +1094,7 @@
   .pub-entry__actions {
     --action-size: 32px;
     --action-gap: 3px;
+    position: relative;
     display: flow-root;
     margin: .25rem 0 .12rem;
   }
@@ -1118,7 +1119,10 @@
   }
 
   .pub-action,
-  .pub-more > summary {
+  .pub-more > summary,
+  .pub-info {
+    position: relative;
+    scroll-margin-top: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1149,6 +1153,8 @@
   .pub-more[open] > summary i { transform: rotate(180deg); }
 
   .pub-action:hover,
+  .pub-info:hover,
+  .pub-info[aria-pressed="true"],
   .pub-more > summary:hover,
   .pub-more[open] > summary {
     color: var(--global-link-color);
@@ -1157,17 +1163,79 @@
   }
 
   .pub-action:focus-visible,
+  .pub-info:focus-visible,
   .pub-more > summary:focus-visible {
     outline: 2px solid var(--global-link-color);
     outline-offset: 1px;
+  }
+
+  .pub-hint {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(calc(-50% + var(--hint-shift, 0px)));
+    width: max-content;
+    max-width: min(260px, 90vw);
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: var(--viz-tooltip-bg);
+    color: var(--viz-tooltip-text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pub-hint--below { bottom: auto; top: 100%; }
+
+  .pub-info {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--site-text-muted);
+    cursor: pointer;
+    background: transparent;
   }
 
   @media (max-width: 700px), (any-pointer: coarse) {
     .pub-entry__actions {
       --action-size: 44px;
       --action-gap: 2px;
+      padding-right: var(--action-size);
     }
+    .pub-info:not([hidden]) { display: flex; }
     .pub-action { font-size: 18px; }
+  }
+
+  /* On touch screens, reveal names on demand without intercepting link taps. */
+  .show-descriptions {
+    padding-right: var(--action-size);
+    .pub-info { display: flex; }
+    .pub-actions-primary,
+    .pub-actions-extra { float: none; flex-direction: column; }
+    .pub-action, .pub-more > summary {
+      width: 100%;
+      height: auto;
+      min-height: var(--action-size);
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 4px 10px;
+      text-align: left;
+    }
+    .pub-action span {
+      color: var(--site-text-strong);
+      font-size: 15px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .pub-more > summary { border: 0; border-radius: 6px; }
+    .pub-more > summary span[aria-hidden] { display: none; }
   }
 
   .pub-entry__abstract {
