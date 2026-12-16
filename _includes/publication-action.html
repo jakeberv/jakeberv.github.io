@@ -1,0 +1,11 @@
+{%- assign description = include.description | default: include.label -%}
+{%- if include.url contains "doi.org/10.5061/dryad." -%}
+  {%- assign description = description | append: " · Dryad" -%}
+{%- elsif include.url contains "doi.org/10.5281/zenodo." -%}
+  {%- assign description = description | append: " · Zenodo" -%}
+{%- endif -%}
+<a class="pub-action" href="{{ include.url | escape_once }}" title="{{ description | escape_once }}"
+  {% if include.download %}download="{{ include.download | escape_once }}"{% elsif include.external %}target="_blank" rel="noopener"{% endif %}>
+  <i class="{{ include.icon }} fa-fw" aria-hidden="true"></i>
+  {% if include.full %}<span>{{ include.label | escape_once }}</span>{% else %}<span class="sr-only">{{ description | escape_once }}</span>{% endif %}
+</a>

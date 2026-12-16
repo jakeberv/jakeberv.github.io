@@ -60,7 +60,7 @@ export function validateSource(p) {
   if (p.resources !== undefined) {
     assert.ok(Array.isArray(p.resources), "expected a resource list");
     for (const { kind, label, url } of p.resources) {
-      assert.ok(["data", "code", "software", "supplement", "archive", "link"].includes(kind), "invalid resource kind");
+      assert.ok(["data", "code", "software", "supplement", "figures", "archive", "link"].includes(kind), "invalid resource kind");
       assert.ok(label?.trim(), "missing resource label");
       assert.equal(new URL(url).protocol, "https:", "use HTTPS for external resources");
     }
