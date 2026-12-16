@@ -280,11 +280,11 @@ Use the existing single fields for primary links. Use `resource_labels` to custo
 
 Choose distinct icons in `_data/publication_actions.yml`. A field's optional `description` supplies a longer accessible name on cards. A paper's custom label takes precedence. Keep full labels on detail pages and use separate icons for earlier preprints and BibTeX downloads.
 
-On the publications index, link the title to the detail page once. Show the first three available resources in field order, followed by the BibTeX icon. Put any remaining icons on a second row inside a native disclosure with the hidden count. Keep this disclosure independent of the abstract. Detail pages show all resources without the disclosure.
+On the publications index, link the title to the detail page once. Show every resource icon directly in a compact row with BibTeX last. Allow wrapping only when the available width is insufficient. Keep full text labels on detail pages.
 
-Keep the card controls icon-only by default. Hover or keyboard focus reveals their accessible names and Escape dismisses the hint. On narrow or touch screens the information button toggles descriptions for that paper without intercepting a link tap. Preserve native link titles as a fallback when scripting is disabled.
+Hover or keyboard focus shows the resource description. Escape dismisses the hint. Preserve native link titles as a fallback when scripting is disabled.
 
-The rendered publication check verifies the visible citation, disclosure count, descriptions and icons. It compares the compiled Font Awesome characters within each card so that aliases for the same symbol cannot silently reintroduce identical icons.
+The rendered publication check verifies the single group of links, citation, descriptions and icons. It compares the compiled Font Awesome characters within each card so that aliases for the same symbol cannot silently reintroduce identical icons.
 
 A preprint may have an accepted_venue and a public status_source. Retain the preprint DOI, title and date until the journal record is verified. Remove the in-press fields at that point. The optional issue_date (YYYY-MM) records print assignment independently of release and citation dates. For bifrost the Crossref citation uses 2026 and the issue is January 2027.
 

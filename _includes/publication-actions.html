@@ -1,5 +1,4 @@
 {% assign paper = include.paper %}
-{% assign links = "" | split: "" %}
 {% for action in site.data.publication_actions %}
   {% comment %}The list already shows the DOI or publisher link beside the venue.{% endcomment %}
   {% if action.field == "link" and include.full != true %}{% continue %}{% endif %}
@@ -14,21 +13,18 @@
     {% assign target = target | default: paper.slides_url %}
   {% endif %}
   {% if target %}
-    {% capture resource %}{% include publication-action.html url=target label=label description=description icon=action.icon full=include.full external=true %}{% endcapture %}
-    {% assign links = links | push: resource %}
+    {% include publication-action.html url=target label=label description=description icon=action.icon full=include.full external=true %}
   {% endif %}
 {% endfor %}
 {% if paper.preprint_doi %}
   {% assign preprint_url = paper.preprint_doi | prepend: "https://doi.org/" %}
-  {% capture resource %}{% include publication-action.html url=preprint_url label="Earlier preprint" icon="fa-solid fa-clock-rotate-left" full=include.full %}{% endcapture %}
-  {% assign links = links | push: resource %}
+  {% include publication-action.html url=preprint_url label="Earlier preprint" icon="fa-solid fa-clock-rotate-left" full=include.full %}
 {% endif %}
 {% for item in paper.resources %}
   {% assign field = item.kind %}
   {% if field == "data" or field == "supplement" %}{% assign field = field | append: "_url" %}{% endif %}
   {% assign style = site.data.publication_actions | where: "field", field | first %}
-  {% capture resource %}{% include publication-action.html url=item.url label=item.label icon=style.icon full=include.full external=true %}{% endcapture %}
-  {% assign links = links | push: resource %}
+  {% include publication-action.html url=item.url label=item.label icon=style.icon full=include.full external=true %}
 {% endfor %}
 {% assign bib_url = paper.bibtexurl | default: paper.bibtex_url %}
 {% unless bib_url %}
@@ -36,27 +32,4 @@
   {% assign bib_url = bib | strip | cgi_escape | replace: "%26", "%5C%26" | replace: "%25", "%5C%25" | replace: "+", "%20" | prepend: "data:application/x-bibtex;charset=utf-8," %}
 {% endunless %}
 {% assign filename = paper.url | split: '/' | last | append: ".bib" %}
-{% capture citation_link %}{% include publication-action.html url=bib_url label="BibTeX" description="Download BibTeX citation" icon="fa-solid fa-quote-right" full=include.full download=filename %}{% endcapture %}
-{% if include.full %}
-  {{ links | join: "" }}
-  {{ citation_link }}
-{% else %}
-  {% comment %}Reserve the fourth slot for the citation, even on resource-heavy cards.{% endcomment %}
-  <div class="pub-actions-primary">
-    {% for resource in links limit:3 %}{{ resource }}{% endfor %}
-    {{ citation_link }}
-  </div>
-  {% if links.size > 3 %}
-    {% assign extra_count = links.size | minus: 3 %}
-    <details class="pub-more">
-      <summary>
-        <span aria-hidden="true">{{ extra_count }}</span>
-        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-        <span class="sr-only">{{ extra_count }} more resource{% if extra_count != 1 %}s{% endif %}</span>
-      </summary>
-      <div class="pub-actions-extra">
-        {% for resource in links offset:3 %}{{ resource }}{% endfor %}
-      </div>
-    </details>
-  {% endif %}
-{% endif %}
+{% include publication-action.html url=bib_url label="BibTeX" description="Download BibTeX citation" icon="fa-solid fa-quote-right" full=include.full download=filename %}

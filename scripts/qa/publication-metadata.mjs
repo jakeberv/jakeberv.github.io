@@ -140,19 +140,11 @@ export function validatePage(p, html, base) {
 }
 
 export function validateCardActions(card, glyphs) {
-  const primary = card.match(/<div class="pub-actions-primary">([\s\S]*?)<\/div>/)?.[1] ?? "";
-  const more = card.match(/<details class="pub-more">([\s\S]*?)<\/details>/)?.[1];
-  const links = card.match(/<a class="pub-action"[^>]*>[\s\S]*?<\/a>/g) ?? [];
-  const visible = primary.match(/class="pub-action"/g)?.length ?? 0;
-  const extra = links.length - visible;
-  assert.match(primary, /download="[^"]+\.bib"/, "missing visible BibTeX download");
-  assert.equal(visible, Math.min(4, links.length), "incorrect visible resource count");
-  assert.equal(more !== undefined, extra > 0, "unexpected resource disclosure");
-  if (more) {
-    const count = more.match(/<summary>\s*<span aria-hidden="true">(\d+)<\/span>/)?.[1];
-    assert.equal(Number(count), extra, "incorrect additional resource count");
-    assert.equal(more.match(/class="pub-action"/g)?.length, extra, "missing resources in disclosure");
-  }
+  const row = card.match(/<div class="pub-entry__actions"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const links = row.match(/<a class="pub-action"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  assert.equal(links.length, card.match(/class="pub-action"/g)?.length, "expected one resource row");
+  assert.doesNotMatch(row, /<(?:details|button|br)\b/, "resources must be directly visible");
+  assert.match(links.at(-1) ?? "", /download="[^"]+\.bib"/, "expected BibTeX at the end of the row");
   const used = new Set();
   for (const link of links) {
     const label = link.match(/<span class="sr-only">([^<]+)<\/span>/)?.[1];
