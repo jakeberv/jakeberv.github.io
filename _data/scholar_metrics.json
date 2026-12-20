@@ -4,20 +4,20 @@
   "email_domain": "@umich.edu",
   "h_index": 13,
   "i10_index": 15,
-  "citations": 2962,
+  "citations": 2971,
   "cites_per_year": {
-    "2015": 13,
+    "2015": 14,
     "2016": 109,
     "2017": 211,
     "2018": 225,
     "2019": 282,
     "2020": 318,
     "2021": 317,
-    "2022": 321,
-    "2023": 264,
+    "2022": 322,
+    "2023": 263,
     "2024": 274,
-    "2025": 260,
-    "2026": 299
+    "2025": 254,
+    "2026": 312
   },
   "interests": [
     "Speciation",
@@ -68,14 +68,14 @@
       "scholar_id": "7isF9EEAAAAJ"
     },
     {
-      "name": "Kristof Zyskowski",
-      "affiliation": "Yale University, Peabody Museum of Natural History",
-      "scholar_id": "aEmILscAAAAJ"
-    },
-    {
       "name": "David Fouhey",
       "affiliation": "New York University",
       "scholar_id": "FLcpd34AAAAJ"
+    },
+    {
+      "name": "Kristof Zyskowski",
+      "affiliation": "Yale University, Peabody Museum of Natural History",
+      "scholar_id": "aEmILscAAAAJ"
     },
     {
       "name": "Camila C. Ribas",
@@ -238,6 +238,11 @@
       "scholar_id": "WhHTPMQAAAAJ"
     },
     {
+      "name": "Zhizhuo Zhou",
+      "affiliation": "Stanford University",
+      "scholar_id": "WjZyzbYAAAAJ"
+    },
+    {
       "name": "Elisa Bonaccorso",
       "affiliation": "Colegio de Ciencias Biológicas y Ambientales, Universidad San Francisco de Quito",
       "scholar_id": "vfgVDMsAAAAJ"
@@ -246,11 +251,6 @@
       "name": "Jimmy A. McGuire",
       "affiliation": "Professor of Integrative Biology, UC Berkeley",
       "scholar_id": "5wcNxu0AAAAJ"
-    },
-    {
-      "name": "Zhizhuo Zhou",
-      "affiliation": "Stanford University",
-      "scholar_id": "WjZyzbYAAAAJ"
     },
     {
       "name": "Michael Landis",
@@ -659,6 +659,6 @@
       "url": "https://www.academia.edu/download/39047832/Prum_et_al._2015_Nature.pdf"
     }
   ],
-  "generated_at": 1797164023,
+  "generated_at": 1797739033,
   "proxy_mode": "free"
 }
